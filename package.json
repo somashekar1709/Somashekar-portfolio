@@ -1,0 +1,18 @@
+{
+  "name": "somz-frames-portfolio",
+  "version": "1.0.0",
+  "description": "Modern dark-themed portfolio for Somashekar (@somz.frames), Instagram video editor.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "video-editor",
+    "instagram-reels",
+    "somz-frames",
+    "tailwind"
+  ],
+  "author": "Somashekar (@somz.frames)",
+  "license": "MIT"
+}
