@@ -7,37 +7,45 @@
     "style": "Visual rhythm & sound sync",
     "description": "Official reel from @somz.frames. Travel and lifestyle moments edited with crisp pacing and smooth audio sync.",
     "reelUrl": "https://www.instagram.com/reel/Dgwca61xz2q/",
-    "instagramUrl": "https://www.instagram.com/reel/Dgwca61xz2q/"
+    "instagramUrl": "https://www.instagram.com/reel/Dgwca61xz2q/",
+    "videoUrl": "assets/reels/Dgwca61xz2q.mp4",
+    "posterUrl": "assets/reels/Dgwca61xz2q.jpg"
   },
   {
     "id": 2,
-    "title": "Where every corner glows with faith ✨",
-    "category": "Travel",
-    "categories": ["Travel", "Cinematic"],
-    "style": "Atmospheric pacing & cinematic grade",
-    "description": "Official reel from @somz.frames. Atmospheric visual storytelling with moody color grading and calm pacing.",
-    "reelUrl": "https://www.instagram.com/reel/DgcvAMzND1F/",
-    "instagramUrl": "https://www.instagram.com/reel/DgcvAMzND1F/"
-  },
-  {
-    "id": 3,
     "title": "\"The Jailer returns.\"🔥",
     "category": "Fast-Cut",
     "categories": ["Fast-Cut", "Beat Sync"],
     "style": "High-impact cuts & sound design",
     "description": "Official reel from @somz.frames. High-energy edit with punchy transitions and tight beat synchronization.",
     "reelUrl": "https://www.instagram.com/reel/Der-5lQT5IO/",
-    "instagramUrl": "https://www.instagram.com/reel/Der-5lQT5IO/"
+    "instagramUrl": "https://www.instagram.com/reel/Der-5lQT5IO/",
+    "videoUrl": "assets/reels/Der-5lQT5IO.mp4",
+    "posterUrl": "assets/reels/Der-5lQT5IO.jpg"
   },
   {
-    "id": 4,
+    "id": 3,
     "title": "Radhimaa… in every frame. ✨",
     "category": "Cinematic",
     "categories": ["Cinematic", "Beat Sync"],
     "style": "Visual rhythm & sound sync",
     "description": "Official reel from @somz.frames. High-production cinematic pacing, dynamic transitions, and immersive sound design.",
     "reelUrl": "https://www.instagram.com/reel/DcgzfVwKgC0/",
-    "instagramUrl": "https://www.instagram.com/reel/DcgzfVwKgC0/"
+    "instagramUrl": "https://www.instagram.com/reel/DcgzfVwKgC0/",
+    "videoUrl": "assets/reels/DcgzfVwKgC0.mp4",
+    "posterUrl": null
+  },
+  {
+    "id": 4,
+    "title": "Where every corner glows with faith ✨",
+    "category": "Travel",
+    "categories": ["Travel", "Cinematic"],
+    "style": "Atmospheric pacing & cinematic grade",
+    "description": "Official reel from @somz.frames. Atmospheric visual storytelling with moody color grading and calm pacing.",
+    "reelUrl": "https://www.instagram.com/reel/DgcvAMzND1F/",
+    "instagramUrl": "https://www.instagram.com/reel/DgcvAMzND1F/",
+    "videoUrl": null,
+    "posterUrl": "assets/reels/DgcvAMzND1F.jpg"
   },
   {
     "id": 5,
@@ -47,7 +55,9 @@
     "style": "Fast-cut pacing & color polish",
     "description": "Official reel from @somz.frames. Precision beat-matched cutting, speed ramping, and punchy visual hooks.",
     "reelUrl": "https://www.instagram.com/reel/DbSUDCeuWIe/",
-    "instagramUrl": "https://www.instagram.com/reel/DbSUDCeuWIe/"
+    "instagramUrl": "https://www.instagram.com/reel/DbSUDCeuWIe/",
+    "videoUrl": null,
+    "posterUrl": "assets/reels/DbSUDCeuWIe.jpg"
   },
   {
     "id": 6,
@@ -57,6 +67,8 @@
     "style": "Dynamic speed ramp & polish",
     "description": "Official reel from @somz.frames. Fast-cut rhythmic edits crafted in CapCut for maximum retention.",
     "reelUrl": "https://www.instagram.com/reel/DYktW24TLvh/",
-    "instagramUrl": "https://www.instagram.com/reel/DYktW24TLvh/"
+    "instagramUrl": "https://www.instagram.com/reel/DYktW24TLvh/",
+    "videoUrl": null,
+    "posterUrl": null
   }
 ]

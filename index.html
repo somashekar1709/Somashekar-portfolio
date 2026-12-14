@@ -9,10 +9,10 @@
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
 
-  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <!-- Google Fonts: Inter (Tight Grotesque Sans) & Playfair Display (Editorial Serif matching graphic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,8 +22,9 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['Outfit', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
           },
           colors: {
             surface: {
@@ -66,6 +67,10 @@
 
   <style>
     /* Custom cinematic scrollbar */
+    .font-display {
+      letter-spacing: -0.04em;
+    }
+
     ::-webkit-scrollbar {
       width: 8px;
     }
@@ -90,14 +95,27 @@
 
     /* Glassmorphic card styling */
     .glass-card {
-      background: rgba(18, 20, 28, 0.7);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(12, 13, 18, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease-out;
     }
     .glass-card:hover {
-      border-color: rgba(168, 85, 247, 0.35);
-      box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.15);
+      border-color: rgba(255, 84, 38, 0.38);
+      box-shadow: 0 18px 42px -14px rgba(255, 69, 24, 0.16), 0 8px 24px -10px rgba(168, 85, 247, 0.14);
+    }
+
+    /* 35mm Cinema Film Grain Overlay */
+    .film-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    /* Soft Edge Mask for Cinematic Wallpapers */
+    .bg-art-mask {
+      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, rgba(0,0,0,0.4) 70%, transparent 100%);
+      mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, rgba(0,0,0,0.4) 70%, transparent 100%);
     }
 
     /* Reel 9:16 aspect ratio container */
@@ -269,16 +287,39 @@
     <div id="scrollProgressTimeline" class="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-amber-400 w-0 transition-all duration-150 shadow-[0_0_12px_rgba(236,72,153,0.8)]"></div>
   </div>
 
-  <!-- Custom Cinematic Follower Cursor (Desktop Only) -->
-  <div id="customCursorDot" class="custom-cursor-dot hidden md:block"></div>
-  <div id="customCursorRing" class="custom-cursor-ring hidden md:block"></div>
+  <!-- Clean Obsidian Cinematic Backdrop with Smooth Scroll-Animated Lights & Parallax Grid -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#050507]">
+    <div id="ambientRedGlow" class="absolute -top-24 left-[12%] w-[720px] h-[540px] bg-[#ff3b0a]/20 rounded-full blur-[150px] will-change-transform"></div>
+    <div id="ambientPurpleGlow" class="absolute top-[40%] right-[8%] w-[620px] h-[540px] bg-purple-600/18 rounded-full blur-[160px] will-change-transform"></div>
+    <div id="ambientAmberGlow" class="absolute -bottom-32 left-[35%] w-[560px] h-[460px] bg-pink-600/14 rounded-full blur-[160px] will-change-transform"></div>
+    <div id="bgGridParallax" class="absolute -inset-y-24 inset-x-0 bg-grid opacity-55 will-change-transform"></div>
 
-  <!-- Ambient Cinematic Glows -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-purple-600/15 rounded-full blur-[140px]"></div>
-    <div class="absolute top-[45%] -left-32 w-[500px] h-[500px] bg-pink-600/10 rounded-full blur-[140px]"></div>
-    <div class="absolute bottom-10 -right-32 w-[550px] h-[550px] bg-amber-500/10 rounded-full blur-[150px]"></div>
-    <div class="absolute inset-0 bg-grid opacity-80"></div>
+    <!-- Subtle Editorial Side Frame Ticks (Parallax on Scroll) -->
+    <div id="bgTimelineLeft" class="hidden xl:flex fixed left-5 top-0 bottom-0 flex-col justify-between py-24 opacity-25 will-change-transform">
+      <span class="w-3 h-[1px] bg-white"></span>
+      <span class="w-1.5 h-[1px] bg-white"></span>
+      <span class="w-3 h-[1px] bg-orange-400"></span>
+      <span class="w-1.5 h-[1px] bg-white"></span>
+      <span class="w-3 h-[1px] bg-white"></span>
+    </div>
+    <div id="bgTimelineRight" class="hidden xl:flex fixed right-5 top-0 bottom-0 flex-col justify-between items-end py-24 opacity-25 will-change-transform">
+      <span class="w-3 h-[1px] bg-white"></span>
+      <span class="w-1.5 h-[1px] bg-white"></span>
+      <span class="w-3 h-[1px] bg-purple-400"></span>
+      <span class="w-1.5 h-[1px] bg-white"></span>
+      <span class="w-3 h-[1px] bg-white"></span>
+    </div>
+
+    <!-- Scroll-Driven Moving Background Photo ("editing is a Drug!") -->
+    <div id="bgEditingGraphicWrap" class="absolute inset-0 flex items-center justify-center will-change-transform">
+      <img id="bgEditingGraphic"
+           src="assets/editing-drug-bg.png"
+           alt=""
+           aria-hidden="true"
+           class="w-[290px] sm:w-[400px] lg:w-[480px] h-auto select-none opacity-[0.17] sm:opacity-[0.21] drop-shadow-[0_0_45px_rgba(255,69,24,0.20)] transition-opacity duration-700" />
+    </div>
+
+    <div class="absolute inset-0 film-grain opacity-45"></div>
   </div>
 
   <!-- FIXED TOP NAVBAR -->
@@ -315,7 +356,7 @@
            class="group relative inline-flex items-center gap-2 px-4 py-2 rounded-full font-medium text-sm text-white overflow-hidden shadow-lg shadow-pink-500/20 hover:shadow-pink-500/35 transition-all duration-300 active:scale-95">
           <span class="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 transition-all duration-300 group-hover:opacity-90"></span>
           <span class="relative flex items-center gap-2">
-            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
             <span>Instagram</span>
             <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
           </span>
@@ -358,25 +399,7 @@
   <main class="relative z-10 pt-20">
 
     <!-- HERO SECTION -->
-    <section id="hero" class="min-h-[92vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative">
-      
-      <!-- Floating Telemetry Pills (Cinematic Movement) -->
-      <div class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-white/10 text-[11px] font-mono text-zinc-300 float-slow absolute left-8 xl:left-24 top-28 shadow-2xl z-20 pointer-events-none">
-        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-        <span class="text-red-400 font-bold">REC</span>
-        <span>4K 60FPS · ISO 400</span>
-      </div>
-
-      <div class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-white/10 text-[11px] font-mono text-zinc-300 float-reverse absolute right-8 xl:right-24 top-36 shadow-2xl z-20 pointer-events-none">
-        <i data-lucide="scissors" class="w-3.5 h-3.5 text-pink-400"></i>
-        <span>CAPCUT · 9:16 VERTICAL</span>
-      </div>
-
-      <div class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-white/10 text-[11px] font-mono text-zinc-300 float-slow absolute left-12 xl:left-28 bottom-24 shadow-2xl z-20 pointer-events-none">
-        <i data-lucide="activity" class="w-3.5 h-3.5 text-purple-400"></i>
-        <span>BEAT SYNC & SOUND DESIGN</span>
-      </div>
-
+    <section id="hero" class="min-h-[92vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative overflow-hidden">
       <div class="max-w-4xl mx-auto text-center reveal relative z-10" id="hero-content">
         
         <!-- Status Pill -->
@@ -388,12 +411,12 @@
           <span>Reels & Video Editor · Open for Collaborations</span>
         </div>
 
-        <!-- Big Headline with Bold Gradient Accent & Staggered Reveal -->
-        <h1 id="hero-headline" class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6 text-white overflow-hidden">
+        <!-- Big Headline with Tight Grotesque Sans + Editorial Serif -->
+        <h1 id="hero-headline" class="font-display text-4xl sm:text-6xl md:text-7xl font-black tracking-[-0.045em] leading-[1.06] mb-6 text-[#f5efe0] overflow-hidden pb-1">
           <span class="inline-block hero-word">Crafting</span>
           <span class="inline-block hero-word">stories</span>
           <br class="hidden sm:inline" />
-          <span class="inline-block hero-word text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-amber-400 animate-gradient-x">
+          <span class="inline-block hero-word font-serif italic font-bold tracking-[-0.02em] text-transparent bg-clip-text bg-gradient-to-r from-[#f5efe0] via-[#ff5c28] to-pink-400 animate-gradient-x">
             through the edit.
           </span>
         </h1>
@@ -411,8 +434,8 @@
             <span>View my edits</span>
           </a>
           <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl glass-card text-zinc-200 hover:text-white font-semibold text-sm hover:border-pink-500/50 transition duration-300 active:scale-95">
-            <i data-lucide="instagram" class="w-4 h-4 text-pink-400"></i>
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl glass-card text-zinc-200 hover:text-white font-semibold text-sm hover:border-orange-500/50 transition duration-300 active:scale-95">
+            <svg class="w-4 h-4 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
             <span>Follow on Instagram</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-400"></i>
           </a>
@@ -447,7 +470,7 @@
       <!-- Section Header -->
       <div class="flex flex-col items-center text-center mb-14">
         <span class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-2">Behind The Screen</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">About Somashekar</h2>
+        <h2 class="font-display text-3xl sm:text-4xl font-black tracking-[-0.04em] text-white">About <span class="font-serif font-bold tracking-[-0.02em]">Somashekar</span></h2>
         <div class="w-16 h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full mt-3"></div>
       </div>
 
@@ -582,13 +605,24 @@
       </div>
     </section>
 
+    <!-- CINEMATIC MANIFESTO PARALLAX INTERLUDE ("TRUST THE PROCESS") -->
+    <section id="manifesto" class="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
+      <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-black aspect-[16/7] min-h-[200px] sm:min-h-[280px]">
+        <img id="manifestoParallaxImg"
+             src="assets/trust-process-bg.jpg"
+             alt="Trust the Process"
+             class="absolute inset-0 w-full h-full object-cover object-center will-change-transform" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none"></div>
+      </div>
+    </section>
+
     <!-- FEATURED EDITS SECTION (REELS SHOWCASE) -->
     <section id="edits" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
       
       <!-- Section Header -->
       <div class="flex flex-col items-center text-center mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-pink-400 mb-2">Portfolio</span>
-        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white">Featured Reels & Edits</h2>
+        <h2 class="font-display text-3xl sm:text-5xl font-black tracking-[-0.04em] text-white">Featured Reels &amp; <span class="font-serif font-bold tracking-[-0.02em]">Edits</span></h2>
         <p class="text-zinc-400 text-sm sm:text-base max-w-xl mt-3">
           Direct reels and visual edits automatically synced from <a href="https://www.instagram.com/somz.frames" target="_blank" class="text-pink-400 hover:underline">@somz.frames</a>.
         </p>
@@ -687,7 +721,7 @@
       </div>
 
       <!-- Edits Grid (Dynamically Populated from EDITS_DATA array) -->
-      <div id="edits-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      <div id="edits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
         <!-- Rendered by JavaScript -->
       </div>
 
@@ -717,7 +751,7 @@
       <!-- Section Header -->
       <div class="flex flex-col items-center text-center mb-14">
         <span class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">Toolkit & Craft</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">Skills & Editing Arsenal</h2>
+        <h2 class="font-display text-3xl sm:text-4xl font-black tracking-[-0.04em] text-white">Skills &amp; Editing <span class="font-serif font-bold tracking-[-0.02em]">Arsenal</span></h2>
         <p class="text-zinc-400 text-sm sm:text-base max-w-xl mt-3">
           The software, techniques, and formats I use to build dynamic video edits.
         </p>
@@ -797,14 +831,14 @@
           
           <div class="space-y-3">
             <div class="p-3 rounded-lg bg-white/[0.02] border border-white/5 flex items-center gap-3">
-              <i data-lucide="instagram" class="w-5 h-5 text-pink-400"></i>
+              <svg class="w-5 h-5 text-pink-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
               <div>
                 <div class="text-sm font-semibold text-white">Instagram Reels</div>
                 <div class="text-[11px] text-zinc-400">9:16 vertical high-retention cuts</div>
               </div>
             </div>
             <div class="p-3 rounded-lg bg-white/[0.02] border border-white/5 flex items-center gap-3">
-              <i data-lucide="youtube" class="w-5 h-5 text-red-400"></i>
+              <svg class="w-5 h-5 text-red-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
               <div>
                 <div class="text-sm font-semibold text-white">YouTube Shorts</div>
                 <div class="text-[11px] text-zinc-400">Punchy hooks & crisp pacing</div>
@@ -834,8 +868,8 @@
 
         <span class="text-xs font-bold uppercase tracking-widest text-pink-400 mb-2 inline-block">Work Together</span>
         
-        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white mb-4 tracking-tight">
-          Let's collaborate on your next reel.
+        <h2 class="font-display text-3xl sm:text-5xl font-black tracking-[-0.04em] text-white mb-4">
+          Let's collaborate on your <span class="font-serif font-bold tracking-[-0.02em]">next reel.</span>
         </h2>
 
         <p class="text-zinc-300 text-sm sm:text-base max-w-xl mx-auto mb-10 leading-relaxed">
@@ -859,8 +893,8 @@
           
           <!-- Instagram Direct Button -->
           <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-             class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white font-bold text-sm shadow-xl shadow-pink-500/25 hover:shadow-pink-500/40 hover:scale-[1.02] active:scale-95 transition-all">
-            <i data-lucide="instagram" class="w-4 h-4"></i>
+             class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#ff4518] via-pink-600 to-purple-600 text-white font-bold text-sm shadow-xl shadow-orange-500/20 hover:shadow-orange-500/35 hover:scale-[1.02] active:scale-95 transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
             <span>DM on Instagram</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-75"></i>
           </a>
@@ -877,7 +911,7 @@
         <!-- Contact Placeholders -->
         <div class="flex flex-wrap justify-center items-center gap-6 text-xs text-zinc-400 pt-6 border-t border-white/5">
           <div class="flex items-center gap-1.5">
-            <i data-lucide="instagram" class="w-3.5 h-3.5 text-pink-400"></i>
+            <svg class="w-3.5 h-3.5 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
             <span>Instagram: <strong class="text-zinc-200">@somz.frames</strong></span>
           </div>
           <div class="flex items-center gap-1.5">
@@ -925,7 +959,7 @@
       <div class="flex items-center gap-3">
         <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
            class="p-2.5 rounded-full glass-card text-zinc-400 hover:text-pink-400 hover:border-pink-500/40 transition duration-200" title="Instagram">
-          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
         </a>
         <a href="#hero" class="p-2.5 rounded-full glass-card text-zinc-400 hover:text-white transition duration-200" title="Back to top">
           <i data-lucide="arrow-up" class="w-4 h-4"></i>
@@ -949,37 +983,45 @@
         style: "Visual rhythm & sound sync",
         description: "Official reel from @somz.frames. Travel and lifestyle moments edited with crisp pacing and smooth audio sync.",
         reelUrl: "https://www.instagram.com/reel/Dgwca61xz2q/",
-        instagramUrl: "https://www.instagram.com/reel/Dgwca61xz2q/"
+        instagramUrl: "https://www.instagram.com/reel/Dgwca61xz2q/",
+        videoUrl: "assets/reels/Dgwca61xz2q.mp4",
+        posterUrl: "assets/reels/Dgwca61xz2q.jpg"
       },
       {
         id: 2,
-        title: "Where every corner glows with faith ✨",
-        category: "Travel",
-        categories: ["Travel", "Cinematic"],
-        style: "Atmospheric pacing & cinematic grade",
-        description: "Official reel from @somz.frames. Atmospheric visual storytelling with moody color grading and calm pacing.",
-        reelUrl: "https://www.instagram.com/reel/DgcvAMzND1F/",
-        instagramUrl: "https://www.instagram.com/reel/DgcvAMzND1F/"
-      },
-      {
-        id: 3,
         title: "\"The Jailer returns.\"🔥",
         category: "Fast-Cut",
         categories: ["Fast-Cut", "Beat Sync"],
         style: "High-impact cuts & sound design",
         description: "Official reel from @somz.frames. High-energy edit with punchy transitions and tight beat synchronization.",
         reelUrl: "https://www.instagram.com/reel/Der-5lQT5IO/",
-        instagramUrl: "https://www.instagram.com/reel/Der-5lQT5IO/"
+        instagramUrl: "https://www.instagram.com/reel/Der-5lQT5IO/",
+        videoUrl: "assets/reels/Der-5lQT5IO.mp4",
+        posterUrl: "assets/reels/Der-5lQT5IO.jpg"
       },
       {
-        id: 4,
+        id: 3,
         title: "Radhimaa… in every frame. ✨",
         category: "Cinematic",
         categories: ["Cinematic", "Beat Sync"],
         style: "Visual rhythm & sound sync",
         description: "Official reel from @somz.frames. High-production cinematic pacing, dynamic transitions, and immersive sound design.",
         reelUrl: "https://www.instagram.com/reel/DcgzfVwKgC0/",
-        instagramUrl: "https://www.instagram.com/reel/DcgzfVwKgC0/"
+        instagramUrl: "https://www.instagram.com/reel/DcgzfVwKgC0/",
+        videoUrl: "assets/reels/DcgzfVwKgC0.mp4",
+        posterUrl: null
+      },
+      {
+        id: 4,
+        title: "Where every corner glows with faith ✨",
+        category: "Travel",
+        categories: ["Travel", "Cinematic"],
+        style: "Atmospheric pacing & cinematic grade",
+        description: "Official reel from @somz.frames. Atmospheric visual storytelling with moody color grading and calm pacing.",
+        reelUrl: "https://www.instagram.com/reel/DgcvAMzND1F/",
+        instagramUrl: "https://www.instagram.com/reel/DgcvAMzND1F/",
+        videoUrl: null,
+        posterUrl: "assets/reels/DgcvAMzND1F.jpg"
       },
       {
         id: 5,
@@ -989,7 +1031,9 @@
         style: "Fast-cut pacing & color polish",
         description: "Official reel from @somz.frames. Precision beat-matched cutting, speed ramping, and punchy visual hooks.",
         reelUrl: "https://www.instagram.com/reel/DbSUDCeuWIe/",
-        instagramUrl: "https://www.instagram.com/reel/DbSUDCeuWIe/"
+        instagramUrl: "https://www.instagram.com/reel/DbSUDCeuWIe/",
+        videoUrl: null,
+        posterUrl: "assets/reels/DbSUDCeuWIe.jpg"
       },
       {
         id: 6,
@@ -999,7 +1043,9 @@
         style: "Dynamic speed ramp & polish",
         description: "Official reel from @somz.frames. Fast-cut rhythmic edits crafted in CapCut for maximum retention.",
         reelUrl: "https://www.instagram.com/reel/DYktW24TLvh/",
-        instagramUrl: "https://www.instagram.com/reel/DYktW24TLvh/"
+        instagramUrl: "https://www.instagram.com/reel/DYktW24TLvh/",
+        videoUrl: null,
+        posterUrl: null
       }
     ];
 
@@ -1183,7 +1229,7 @@
     }
 
     function reelsListChanged(nextReels) {
-      const normalize = (arr) => arr.map(r => `${r.id}|${r.reelUrl}|${r.title}|${r.category}`).join(';;');
+      const normalize = (arr) => arr.map(r => `${r.id}|${r.reelUrl}|${r.videoUrl || ''}|${r.title}|${r.category}`).join(';;');
       return normalize(nextReels) !== normalize(EDITS_DATA);
     }
 
@@ -1262,10 +1308,60 @@
     }
 
     /* =========================================================================
-       2. RENDER REAL REELS CARDS
+       2. RENDER REAL REELS CARDS (CLEAN NATIVE VIDEO AUTOPLAY LIKE ROVERA)
        ========================================================================= */
     const editsGrid = document.getElementById('edits-grid');
     let currentCategory = 'all';
+    let reelVideoObserver = null;
+
+    const ICON_MUTED = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>`;
+    const ICON_UNMUTED = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+
+    function toggleReelMute(btn) {
+      const frame = btn.closest('.reel-media-frame');
+      const video = frame ? frame.querySelector('video.reel-video') : null;
+      if (!video) return;
+
+      const willUnmute = video.muted;
+      document.querySelectorAll('video.reel-video').forEach(v => {
+        if (v !== video) {
+          v.muted = true;
+          const otherBtn = v.closest('.reel-media-frame')?.querySelector('.reel-mute-btn');
+          if (otherBtn) {
+            otherBtn.innerHTML = ICON_MUTED;
+            otherBtn.setAttribute('aria-label', 'Unmute reel audio');
+          }
+        }
+      });
+
+      video.muted = !willUnmute;
+      if (willUnmute && video.paused) {
+        video.play().catch(() => {});
+      }
+      btn.innerHTML = video.muted ? ICON_MUTED : ICON_UNMUTED;
+      btn.setAttribute('aria-label', video.muted ? 'Unmute reel audio' : 'Mute reel audio');
+    }
+
+    function initReelVideoAutoplay() {
+      if (reelVideoObserver) {
+        reelVideoObserver.disconnect();
+      }
+      const videos = document.querySelectorAll('video.reel-video');
+      if (videos.length === 0) return;
+
+      reelVideoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const vid = entry.target;
+          if (entry.isIntersecting) {
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      videos.forEach(v => reelVideoObserver.observe(v));
+    }
 
     function renderEdits(category = 'all') {
       const filtered = category === 'all' 
@@ -1286,8 +1382,7 @@
             <h4 class="text-white font-bold text-lg mb-1">More Reels Coming Soon</h4>
             <p class="text-zinc-400 text-xs mb-4">New visual cuts and reels are posted regularly on Instagram.</p>
             <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold">
-              <i data-lucide="instagram" class="w-4 h-4"></i>
-              <span>Watch on @somz.frames</span>
+              <span>Watch on @somz.frames ↗</span>
             </a>
           </div>
         `;
@@ -1296,73 +1391,87 @@
       }
 
       editsGrid.innerHTML = filtered.map(item => {
-        const embedUrl = getInstagramEmbedUrl(item.reelUrl || item.instagramUrl);
+        const hasVideo = Boolean(item.videoUrl);
+        const hasPoster = Boolean(item.posterUrl);
 
         return `
           <div class="edit-card group glass-card rounded-3xl overflow-hidden border border-white/10 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:border-pink-500/40 shadow-2xl">
             
-            <!-- Real Instagram Reel Embed Frame -->
-            <div class="relative w-full overflow-hidden bg-[#0c0d14] rounded-t-3xl border-b border-white/5 flex items-center justify-center" style="min-height: 520px; height: 570px;">
+            <!-- Clean Full-Bleed 16:9 Native Video Showcase Frame (Rovera Style) -->
+            <div class="reel-media-frame relative w-full aspect-[16/9] overflow-hidden bg-black rounded-t-3xl border-b border-white/5">
               
-              ${embedUrl ? `
-                <!-- Live Instagram Embed Iframe -->
-                <iframe src="${embedUrl}" 
-                        class="w-full h-full border-0 rounded-t-3xl z-10" 
-                        scrolling="no" 
-                        allowtransparency="true" 
-                        allowfullscreen="true"></iframe>
+              ${hasVideo ? `
+                <video class="reel-video w-full h-full object-cover object-center"
+                       loop muted playsinline preload="metadata"
+                       ${hasPoster ? `poster="${item.posterUrl}"` : ''}>
+                  <source src="${item.videoUrl}" type="video/mp4" />
+                </video>
+              ` : hasPoster ? `
+                <img src="${item.posterUrl}"
+                     alt="${item.title}"
+                     loading="lazy"
+                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
               ` : `
-                <!-- Sleek Authentic @somz.frames Fallback Card -->
-                <div class="absolute inset-0 bg-gradient-to-b from-[#161825] via-[#0d0f17] to-[#08090f]"></div>
-                <div class="relative z-20 my-auto text-center py-8">
-                  <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 p-[2px] mb-3">
-                    <div class="w-full h-full bg-[#0d0e15] rounded-[14px] flex items-center justify-center text-white">
-                      <i data-lucide="instagram" class="w-8 h-8 text-pink-400"></i>
-                    </div>
+                <div class="w-full h-full bg-gradient-to-br from-[#161224] via-[#0b0d14] to-[#1a0f1c] flex flex-col items-center justify-center p-6 text-center">
+                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 p-[2px] mb-4 shadow-xl shadow-pink-500/20">
+                    <div class="w-full h-full bg-[#090a0f] rounded-[14px] flex items-center justify-center font-display font-black text-2xl text-white">SZ</div>
                   </div>
-                  <span class="text-sm font-bold text-white">@somz.frames</span>
+                  <div class="font-display font-bold text-white text-base mb-1">${item.title}</div>
+                  <div class="font-mono text-[11px] text-zinc-400">@somz.frames</div>
                 </div>
+              `}
+
+              <!-- Subtle Bottom Gradient Vignette -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none"></div>
+
+              <!-- Top-Right Glass Format Badge -->
+              <span class="absolute top-3.5 right-3.5 z-10 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] uppercase tracking-wider font-medium pointer-events-none">
+                16:9 · ${item.category}
+              </span>
+
+              ${hasVideo ? `
+                <!-- Bottom-Right Circular Mute/Unmute Toggle (Rovera Style) -->
+                <button type="button"
+                        onclick="toggleReelMute(this)"
+                        aria-label="Unmute reel audio"
+                        class="reel-mute-btn absolute bottom-3.5 right-3.5 z-20 w-10 h-10 rounded-full flex items-center justify-center bg-black/60 hover:bg-black/85 backdrop-blur-md border border-white/20 text-amber-400 transition-all shadow-xl cursor-pointer hover:border-amber-400 hover:scale-105 active:scale-95">
+                  ${ICON_MUTED}
+                </button>
+              ` : `
+                <a href="${item.instagramUrl || item.reelUrl}" target="_blank" rel="noopener noreferrer"
+                   class="absolute bottom-3.5 right-3.5 z-20 px-3.5 py-1.5 rounded-full bg-black/65 hover:bg-black/90 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] uppercase tracking-wider transition-all hover:border-pink-400">
+                  Play on IG ↗
+                </a>
               `}
 
             </div>
 
-            <!-- Card Body Details -->
-            <div class="p-5 flex flex-col flex-grow justify-between bg-[#0b0d13]">
+            <!-- Card Body Details (Clean & Minimal) -->
+            <div class="p-5 flex flex-col flex-grow justify-between bg-[#0a0b10]">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-pink-500/10 text-pink-300 border border-pink-500/20">
-                    ${item.category}
-                  </span>
-                  <span class="text-[11px] text-zinc-400 font-mono flex items-center gap-1">
-                    <i data-lucide="video" class="w-3 h-3 text-pink-400"></i>
-                    <span>Instagram Reel</span>
-                  </span>
-                </div>
-
-                <h3 class="font-display font-bold text-lg text-white group-hover:text-pink-400 transition-colors">
+                <h3 class="font-display font-bold text-lg text-white group-hover:text-orange-400 transition-colors">
                   ${item.title}
                 </h3>
-                <p class="text-xs font-medium text-pink-300/80 mt-1">
-                  ${item.style}
-                </p>
-                <p class="text-xs text-zinc-400 mt-2 line-clamp-2 leading-relaxed">
+                <p class="text-xs text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed">
                   ${item.description}
                 </p>
               </div>
 
-              <!-- Action Buttons -->
-              <div class="pt-4 mt-4 border-t border-white/5 flex items-center gap-2">
-                <a href="${item.instagramUrl || item.reelUrl}" target="_blank" rel="noopener noreferrer" 
-                   class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white text-xs font-bold shadow-md shadow-pink-500/20 hover:opacity-95 active:scale-95 transition-all">
-                  <i data-lucide="instagram" class="w-4 h-4"></i>
-                  <span>Watch on Instagram</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-80"></i>
-                </a>
-                ${isStudioMode && isPersistentHost ? `
-                  <button onclick="deleteServerReel('${item.id}')" class="p-2.5 rounded-xl bg-white/5 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 transition" title="Remove Reel">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                  </button>
-                ` : ''}
+              <!-- Action Row -->
+              <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono text-zinc-500">${item.style}</span>
+                <div class="flex items-center gap-2">
+                  <a href="${item.instagramUrl || item.reelUrl}" target="_blank" rel="noopener noreferrer" 
+                     class="inline-flex items-center gap-1.5 py-2 px-4 rounded-full bg-white/10 hover:bg-white text-white hover:text-black text-xs font-semibold transition-all">
+                    <span>Watch</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </a>
+                  ${isStudioMode && isPersistentHost ? `
+                    <button onclick="deleteServerReel('${item.id}')" class="p-2 rounded-full bg-white/5 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 transition" title="Remove Reel">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  ` : ''}
+                </div>
               </div>
 
             </div>
@@ -1371,11 +1480,8 @@
         `;
       }).join('');
 
-      // Re-initialize dynamic Lucide icons inside cards
       lucide.createIcons();
-      if (window.instgrm) {
-        try { window.instgrm.Embeds.process(); } catch(e) {}
-      }
+      initReelVideoAutoplay();
     }
 
     // Filter Buttons Interaction
@@ -1495,6 +1601,122 @@
           heroContent.style.opacity = `${1 - progress * 0.5}`;
         }
       }, { passive: true });
+    }
+
+    /* =========================================================================
+       6B. SMOOTH BACKGROUND SCROLL ANIMATIONS (GLOWS, PARALLAX GRID & TICKS)
+       ========================================================================= */
+    function initScrollBgMotion() {
+      const wrap = document.getElementById('bgEditingGraphicWrap');
+      const redGlow = document.getElementById('ambientRedGlow');
+      const purpleGlow = document.getElementById('ambientPurpleGlow');
+      const amberGlow = document.getElementById('ambientAmberGlow');
+      const grid = document.getElementById('bgGridParallax');
+      const tlLeft = document.getElementById('bgTimelineLeft');
+      const tlRight = document.getElementById('bgTimelineRight');
+
+      let targetP = 0, curP = 0;
+      let targetMX = 0, targetMY = 0, curMX = 0, curMY = 0;
+
+      function updateTarget() {
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        targetP = Math.min(1, Math.max(0, scrollY / maxScroll));
+      }
+
+      window.addEventListener('scroll', updateTarget, { passive: true });
+      window.addEventListener('resize', updateTarget, { passive: true });
+
+      if (!window.matchMedia('(pointer: coarse)').matches) {
+        window.addEventListener('mousemove', (e) => {
+          targetMX = ((e.clientX / window.innerWidth) - 0.5) * 40;
+          targetMY = ((e.clientY / window.innerHeight) - 0.5) * 30;
+        }, { passive: true });
+      }
+
+      function tick() {
+        curP += (targetP - curP) * 0.08;
+        curMX += (targetMX - curMX) * 0.06;
+        curMY += (targetMY - curMY) * 0.06;
+
+        if (wrap) {
+          const wx = Math.sin(curP * Math.PI * 2) * 140 + (curP - 0.5) * 60 + curMX * 0.7;
+          const wy = (0.5 - curP) * 160 + curMY * 0.7;
+          const wrot = -5 + Math.sin(curP * Math.PI * 1.5) * 9;
+          const wscale = 0.94 + Math.sin(curP * Math.PI) * 0.24;
+          wrap.style.transform = `translate3d(${wx.toFixed(2)}px, ${wy.toFixed(2)}px, 0) rotate(${wrot.toFixed(2)}deg) scale(${wscale.toFixed(3)})`;
+        }
+        if (redGlow) {
+          const rx = Math.sin(curP * Math.PI * 1.5) * 240 + curMX;
+          const ry = curP * 340 + curMY;
+          const rs = 1 + Math.sin(curP * Math.PI) * 0.25;
+          redGlow.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) scale(${rs.toFixed(3)})`;
+        }
+        if (purpleGlow) {
+          const px = -Math.sin(curP * Math.PI * 1.4) * 210 - curMX * 0.8;
+          const py = (0.5 - curP) * 280 - curMY * 0.8;
+          const ps = 1.08 - curP * 0.14;
+          purpleGlow.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${ps.toFixed(3)})`;
+        }
+        if (amberGlow) {
+          const ax = Math.cos(curP * Math.PI * 1.2) * 180 + curMX * 0.5;
+          const ay = -curP * 260 + curMY * 0.5;
+          amberGlow.style.transform = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 0)`;
+        }
+        if (grid) {
+          grid.style.transform = `translate3d(0, ${(-curP * 90).toFixed(1)}px, 0)`;
+        }
+        if (tlLeft) {
+          tlLeft.style.transform = `translate3d(0, ${(-curP * 70).toFixed(1)}px, 0)`;
+        }
+        if (tlRight) {
+          tlRight.style.transform = `translate3d(0, ${(curP * 70).toFixed(1)}px, 0)`;
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      updateTarget();
+      requestAnimationFrame(tick);
+    }
+
+    function initCinematicScrollEffects() {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Scrub the Manifesto ("TRUST the PROCESS") banner smoothly on scroll
+      const manifestoImg = document.getElementById('manifestoParallaxImg');
+      if (manifestoImg) {
+        gsap.fromTo(manifestoImg,
+          { scale: 1.28, yPercent: -10 },
+          {
+            scale: 1.0,
+            yPercent: 6,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#manifesto',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7
+            }
+          }
+        );
+      }
+
+      // Stagger Skills cards on scroll into view
+      gsap.from('#skills .glass-card', {
+        y: 28,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '#skills',
+          start: 'top 92%',
+          once: true
+        }
+      });
     }
 
     /* =========================================================================
@@ -1727,9 +1949,9 @@
       initInitialLoader();
       initScrollProgressTimeline();
       initHeroParallaxScroll();
+      initScrollBgMotion();
+      initCinematicScrollEffects();
       initSwipeButton();
-      init3DCardTilt();
-      initCustomCursor();
       lucide.createIcons();
     });
   </script>

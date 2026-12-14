@@ -23,7 +23,10 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.wav': 'audio/wav',
-  '.mp3': 'audio/mpeg'
+  '.mp3': 'audio/mpeg',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.webp': 'image/webp'
 };
 
 function parseBody(req) {
@@ -191,9 +194,9 @@ const server = http.createServer(async (req, res) => {
   const extname = String(path.extname(filePath)).toLowerCase();
   const contentType = MIME_TYPES[extname] || 'application/octet-stream';
 
-  fs.readFile(filePath, (error, content) => {
-    if (error) {
-      if (error.code === 'ENOENT') {
+  fs.stat(filePath, (statErr, stats) => {
+    if (statErr || !stats.isFile()) {
+      if (!statErr || statErr.code === 'ENOENT') {
         if (cachedIndexHtml) {
           res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': 'text/html' });
           res.end(cachedIndexHtml, 'utf-8');
@@ -210,12 +213,41 @@ const server = http.createServer(async (req, res) => {
         });
       } else {
         res.writeHead(500);
-        res.end(`Server Error: ${error.code}`);
+        res.end(`Server Error: ${statErr.code}`);
       }
-    } else {
-      res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': contentType });
-      res.end(content, 'utf-8');
+      return;
     }
+
+    const total = stats.size;
+    const rangeHeader = req.headers.range;
+    if (rangeHeader && (contentType.startsWith('video/') || contentType.startsWith('audio/'))) {
+      const parts = rangeHeader.replace(/bytes=/, '').split('-');
+      const start = parseInt(parts[0], 10);
+      const end = parts[1] ? parseInt(parts[1], 10) : total - 1;
+      if (Number.isNaN(start) || start >= total || end >= total || start > end) {
+        res.writeHead(416, { ...SECURITY_HEADERS, 'Content-Range': `bytes */${total}` });
+        res.end();
+        return;
+      }
+      const chunkSize = end - start + 1;
+      res.writeHead(206, {
+        ...SECURITY_HEADERS,
+        'Content-Range': `bytes ${start}-${end}/${total}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': chunkSize,
+        'Content-Type': contentType
+      });
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
+
+    res.writeHead(200, {
+      ...SECURITY_HEADERS,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': total,
+      'Content-Type': contentType
+    });
+    fs.createReadStream(filePath).pipe(res);
   });
 });
 
