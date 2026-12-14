@@ -43,6 +43,14 @@ function parseBody(req) {
   });
 }
 
+const INDEX_HTML_PATH = path.join(__dirname, 'index.html');
+let cachedIndexHtml = null;
+try {
+  if (fs.existsSync(INDEX_HTML_PATH)) {
+    cachedIndexHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+  }
+} catch (e) {}
+
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
@@ -174,14 +182,23 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Static File Serving
-  const safePath = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, '');
-  const filePath = path.join(__dirname, safePath);
+  if (reqPath.includes('..')) {
+    res.writeHead(403, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain' });
+    res.end('Forbidden');
+    return;
+  }
+  const filePath = path.join(__dirname, reqPath);
   const extname = String(path.extname(filePath)).toLowerCase();
   const contentType = MIME_TYPES[extname] || 'application/octet-stream';
 
   fs.readFile(filePath, (error, content) => {
     if (error) {
       if (error.code === 'ENOENT') {
+        if (cachedIndexHtml) {
+          res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': 'text/html' });
+          res.end(cachedIndexHtml, 'utf-8');
+          return;
+        }
         fs.readFile(path.join(__dirname, 'index.html'), (err, indexContent) => {
           if (err) {
             res.writeHead(500);
