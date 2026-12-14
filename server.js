@@ -68,6 +68,12 @@ const server = http.createServer(async (req, res) => {
 
   // 2. POST /api/reels (Publish a new reel permanently to local reels.json)
   if (reqPath === '/api/reels' && req.method === 'POST') {
+    if (process.env.VERCEL) {
+      return sendJson(res, 501, {
+        persistent: false,
+        error: 'Read-only serverless deployment. Use Behold.so Auto-Sync (BEHOLD_FEED_URL) or IG_ACCESS_TOKEN in Vercel Environment Variables.'
+      });
+    }
     try {
       const body = await parseBody(req);
       if (!body.reelUrl) {
@@ -95,6 +101,9 @@ const server = http.createServer(async (req, res) => {
 
   // 3. DELETE /api/reels?id=...
   if (reqPath === '/api/reels' && req.method === 'DELETE') {
+    if (process.env.VERCEL) {
+      return sendJson(res, 501, { persistent: false, error: 'Cannot delete on read-only Vercel deployment.' });
+    }
     const idParam = urlObj.searchParams.get('id');
     const reels = getLocalReels();
     const filtered = reels.filter(r => String(r.id) !== String(idParam));
@@ -105,15 +114,24 @@ const server = http.createServer(async (req, res) => {
   // 4. GET /api/config & POST /api/config
   if (reqPath === '/api/config' && req.method === 'GET') {
     const config = getConfig();
+    const envBehold = process.env.BEHOLD_FEED_URL || '';
+    const hasIgToken = Boolean(process.env.IG_ACCESS_TOKEN);
     return sendJson(res, 200, {
-      ...config,
-      hasIgToken: Boolean(process.env.IG_ACCESS_TOKEN),
-      autoSyncConfigured: Boolean(process.env.BEHOLD_FEED_URL || config.beholdFeedUrl || process.env.IG_ACCESS_TOKEN),
-      persistent: true
+      instagramHandle: config.instagramHandle || 'somz.frames',
+      beholdFeedUrl: envBehold || config.beholdFeedUrl || '',
+      hasIgToken,
+      autoSyncConfigured: Boolean(envBehold || config.beholdFeedUrl || hasIgToken),
+      persistent: !process.env.VERCEL
     });
   }
 
   if (reqPath === '/api/config' && req.method === 'POST') {
+    if (process.env.VERCEL) {
+      return sendJson(res, 501, {
+        persistent: false,
+        error: 'On Vercel, set BEHOLD_FEED_URL or IG_ACCESS_TOKEN in Project Settings -> Environment Variables.'
+      });
+    }
     try {
       const body = await parseBody(req);
       const current = getConfig();
