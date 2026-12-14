@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Somashekar | @somz.frames — Video Editor & Visual Storyteller</title>
-  <meta name="description" content="Portfolio of Somashekar (@somz.frames) — Instagram video editor crafting scroll-stopping reels, cinematic travel edits, and fast-cut visual stories." />
-  
+  <meta name="description" content="Interactive portfolio of Somashekar (@somz.frames) — Video editor crafting scroll-stopping reels, beat-synced cuts, and cinematic stories in CapCut." />
+
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
 
-  <!-- Google Fonts: Inter (Tight Grotesque Sans) & Playfair Display (Editorial Serif matching graphic) -->
+  <!-- Google Fonts: Inter + Playfair Display + Space Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,29 +25,16 @@
             sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             display: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            mono: ['"Space Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
-            surface: {
-              DEFAULT: '#090a0f',
-              card: '#12141c',
-              border: '#1f2433',
-              hover: '#191d29'
-            },
+            obsidian: '#06070a',
+            editorial: '#f4f2ed',
             accent: {
+              ember: '#ff4d1c',
+              gold: '#e0a938',
               purple: '#a855f7',
               pink: '#ec4899',
-              amber: '#f59e0b',
-              blue: '#3b82f6'
-            }
-          },
-          animation: {
-            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'gradient-x': 'gradient-x 8s ease infinite',
-          },
-          keyframes: {
-            'gradient-x': {
-              '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
-              '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
             }
           }
         }
@@ -58,20 +45,17 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Instagram Embed Script -->
-  <script async src="//www.instagram.com/embed.js"></script>
-
-  <!-- GSAP, ScrollTrigger & Lenis Smooth Scroll CDN -->
+  <!-- GSAP, ScrollTrigger & Lenis Smooth Scroll -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <style>
-    /* Custom cinematic scrollbar & cross-device overflow safety */
     html,
     body {
       overflow-x: clip;
       max-width: 100%;
+      background-color: #06070a;
     }
 
     button,
@@ -81,97 +65,121 @@
     }
 
     .font-display {
-      letter-spacing: -0.04em;
+      letter-spacing: -0.045em;
     }
 
     ::-webkit-scrollbar {
-      width: 8px;
+      width: 7px;
+      height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #090a0f;
+      background: #06070a;
     }
     ::-webkit-scrollbar-thumb {
-      background: #232839;
-      border-radius: 4px;
+      background: #272936;
+      border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #a855f7;
+      background: #ff4d1c;
     }
 
-    /* Ambient background grid */
+    /* Ambient Studio Grid */
     .bg-grid {
-      background-size: 40px 40px;
-      background-image: 
+      background-size: 44px 44px;
+      background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     }
 
-    /* Glassmorphic card styling (GPU-fast without heavy per-card backdrop blur overdraw) */
-    .glass-card {
-      background: rgba(14, 15, 22, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    /* Dot-matrix architectural background for telemetry strip (STTHIRA inspired) */
+    .dot-grid-subtle {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* Iridescent Ember/Purple CTA Pill Border (Pinterest Pin inspired) */
+    .pill-iridescent {
+      position: relative;
+      background: linear-gradient(90deg, #a855f7, #ec4899, #ff5e26, #e0a938);
+      padding: 1.5px;
+      border-radius: 9999px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .pill-iridescent > span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #090a0f;
+      border-radius: 9999px;
+      transition: background 0.25s ease;
     }
     @media (hover: hover) {
-      .glass-card:hover {
-        border-color: rgba(255, 84, 38, 0.38);
-        box-shadow: 0 18px 42px -14px rgba(255, 69, 24, 0.16), 0 8px 24px -10px rgba(168, 85, 247, 0.14);
+      .pill-iridescent:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 28px -8px rgba(236, 72, 153, 0.45);
+      }
+      .pill-iridescent:hover > span {
+        background: rgba(18, 16, 26, 0.82);
       }
     }
 
-    /* Soft Edge Mask for Cinematic Wallpapers */
-    .bg-art-mask {
-      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, rgba(0,0,0,0.4) 70%, transparent 100%);
-      mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, rgba(0,0,0,0.4) 70%, transparent 100%);
+    /* GPU-fast Dark Glass Surfaces */
+    .glass-card {
+      background: rgba(13, 14, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    @media (hover: hover) {
+      .glass-card:hover {
+        border-color: rgba(255, 92, 40, 0.38);
+        box-shadow: 0 18px 42px -14px rgba(255, 77, 28, 0.16), 0 8px 24px -10px rgba(168, 85, 247, 0.14);
+      }
     }
 
-    /* Reel 9:16 aspect ratio container */
-    .reel-aspect {
-      aspect-ratio: 9 / 16;
+    /* Horizontal Filmstrip (hide native scrollbar while keeping smooth drag/swipe) */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
-    /* Scroll reveal transitions */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Editorial Light Chapter Rows */
+    .process-row {
+      transition: background-color 0.28s ease, padding-left 0.28s ease;
     }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
+    .process-row.is-active {
+      background-color: rgba(10, 11, 16, 0.045);
     }
 
-    /* Floating telemetry keyframes */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-12px) rotate(1deg); }
+    /* Interactive CapCut Rhythm Timeline Pulse */
+    @keyframes playheadMove {
+      0% { left: 4%; }
+      100% { left: 94%; }
     }
-    @keyframes floatReverse {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(12px) rotate(-1deg); }
+    .sim-playhead {
+      animation: playheadMove 3.2s linear infinite;
     }
-    .float-slow {
-      animation: floatSlow 6s ease-in-out infinite;
-    }
-    .float-reverse {
-      animation: floatReverse 7s ease-in-out infinite;
+    .sim-playhead.is-raw {
+      animation-duration: 6.5s;
     }
 
-    /* Swipe Button (Cinematic swipe to action — touch + desktop responsive) */
+    /* Swipe Button (Touch & Pointer Unified) */
     .swipe-button-container {
       position: relative;
       width: 100%;
-      height: 56px;
+      height: 58px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(16px);
+      background: #0c0d13;
+      border: 1px solid rgba(15, 16, 22, 0.14);
       padding: 4px;
       user-select: none;
       -webkit-user-select: none;
       touch-action: pan-y;
       overflow: hidden;
-      box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.35);
     }
     .swipe-button-track {
       position: relative;
@@ -184,158 +192,87 @@
     .swipe-button-thumb {
       position: absolute;
       left: 4px;
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #a855f7, #ec4899, #f59e0b);
+      background: linear-gradient(135deg, #a855f7, #ec4899, #ff5e26);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: grab;
       touch-action: none;
       z-index: 10;
-      box-shadow: 0 4px 20px rgba(236, 72, 153, 0.4);
-      transition: transform 0.05s ease-out, box-shadow 0.2s;
-    }
-    @media (min-width: 640px) {
-      .swipe-button-container {
-        height: 60px;
-      }
-      .swipe-button-thumb {
-        width: 52px;
-        height: 52px;
-      }
+      box-shadow: 0 4px 18px rgba(236, 72, 153, 0.45);
     }
     .swipe-button-thumb:active {
       cursor: grabbing;
-      box-shadow: 0 4px 25px rgba(236, 72, 153, 0.8);
     }
     .swipe-button-text {
-      padding: 0 16px 0 58px;
+      padding: 0 18px 0 60px;
       max-width: 100%;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      font-size: clamp(0.72rem, 2.8vw, 0.85rem);
+      font-size: clamp(0.7rem, 2.7vw, 0.82rem);
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      background: linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0.95), rgba(255,255,255,0.4));
-      background-size: 200% 100%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmerText 2.8s infinite linear;
+      color: #f4f2ed;
       pointer-events: none;
-    }
-    @keyframes shimmerText {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
     }
 
-    /* Custom Cinematic Cursor */
-    .custom-cursor-dot {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 8px;
-      height: 8px;
-      background: #ec4899;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: opacity 0.3s ease;
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .custom-cursor-ring {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 36px;
-      height: 36px;
-      border: 1.5px solid rgba(236, 72, 153, 0.5);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-    }
-    .custom-cursor-ring.active {
-      width: 54px;
-      height: 54px;
-      border-color: rgba(245, 158, 11, 0.8);
-      background: rgba(236, 72, 153, 0.12);
-    }
-
-    /* 3D Tilt Card Perspective */
-    .tilt-card {
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.15s ease-out, box-shadow 0.2s ease;
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
 
-<body class="bg-[#08090d] text-zinc-100 font-sans antialiased selection:bg-purple-500 selection:text-white relative overflow-x-hidden min-h-screen">
+<body class="bg-[#06070a] text-zinc-100 font-sans antialiased selection:bg-[#ff4d1c] selection:text-white relative min-h-screen">
 
-  <!-- INITIAL CINEMATIC INTRO SCREEN (like Akshara) -->
+  <!-- INITIAL CINEMATIC INTRO SCREEN -->
   <div id="initialPageLoader" class="fixed inset-0 z-[100] bg-[#050608] flex flex-col items-center justify-center px-6 text-center transition-all duration-700 select-none pointer-events-auto">
     <div class="relative flex flex-col items-center">
-      <!-- Camera Lens Frame -->
-      <div class="relative w-24 h-24 rounded-3xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 p-[2px] shadow-2xl shadow-pink-500/30 mb-6 group">
-        <div class="w-full h-full bg-[#08090f] rounded-[22px] flex items-center justify-center relative overflow-hidden">
-          <div class="absolute inset-0 border-[3px] border-pink-500/20 rounded-full scale-75 animate-ping"></div>
-          <span class="font-display font-black text-3xl text-transparent bg-clip-text bg-gradient-to-tr from-purple-300 via-pink-200 to-amber-200">
+      <div class="relative w-20 h-20 rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 p-[2px] shadow-2xl shadow-pink-500/25 mb-5">
+        <div class="w-full h-full bg-[#08090f] rounded-[14px] flex items-center justify-center relative overflow-hidden">
+          <span class="font-display font-black text-2xl text-transparent bg-clip-text bg-gradient-to-tr from-purple-200 via-pink-200 to-amber-200">
             SZ
           </span>
         </div>
       </div>
-
-      <div class="font-display font-black text-2xl tracking-tight text-white flex items-center gap-2">
-        <span>SOMZ FRAMES</span>
-        <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+      <div class="font-display font-black text-xl sm:text-2xl tracking-tight text-white flex items-center gap-2">
+        <span>SOMZ.FRAMES</span>
+        <span class="w-2 h-2 rounded-full bg-[#ff4d1c] animate-ping"></span>
       </div>
-
-      <p class="text-xs text-zinc-400 font-mono tracking-widest uppercase mt-2">
-        CINEMATIC REELS & VISUAL STORIES
+      <p class="text-[11px] text-zinc-400 font-mono tracking-[0.22em] uppercase mt-2">
+        LOADING EDIT BAY &amp; REELS
       </p>
-
-      <!-- Progress bar -->
-      <div class="w-52 h-1 bg-white/10 rounded-full mt-6 overflow-hidden">
+      <div class="w-48 h-1 bg-white/10 rounded-full mt-5 overflow-hidden">
         <div id="loaderProgressBar" class="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-amber-400 w-0 transition-all duration-700"></div>
       </div>
     </div>
   </div>
 
-  <!-- TIMELINE PROGRESS SCRUBBER BAR (Scans whole page like video editor timeline) -->
-  <div class="fixed top-0 left-0 right-0 h-[3px] bg-transparent z-[60] pointer-events-none">
-    <div id="scrollProgressTimeline" class="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-amber-400 w-0 transition-all duration-150 shadow-[0_0_12px_rgba(236,72,153,0.8)]"></div>
+  <!-- TOP TIMELINE SCRUBBER PROGRESS BAR -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] bg-transparent z-[70] pointer-events-none">
+    <div id="scrollProgressTimeline" class="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-[#ff4d1c] w-0 transition-all duration-100"></div>
   </div>
 
-  <!-- GPU-Fast Obsidian Cinematic Backdrop (Pure Radial Gradients, Zero Blur Cost) -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#050507]">
+  <!-- GPU-FAST OBSIDIAN BACKDROP + SCROLLING ARTWORK ("editing is a Drug!") -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#06070a]">
     <div id="ambientRedGlow" class="absolute -top-32 left-[4%] sm:left-[8%] w-[95vw] max-w-[760px] h-[55vh] max-h-[620px] will-change-transform"
-         style="background: radial-gradient(circle, rgba(255,59,10,0.22) 0%, rgba(255,59,10,0.06) 42%, transparent 72%);"></div>
+         style="background: radial-gradient(circle, rgba(255,77,28,0.20) 0%, rgba(255,77,28,0.05) 45%, transparent 72%);"></div>
     <div id="ambientPurpleGlow" class="absolute top-[36%] right-[2%] sm:right-[4%] w-[90vw] max-w-[680px] h-[50vh] max-h-[580px] will-change-transform"
-         style="background: radial-gradient(circle, rgba(168,85,247,0.18) 0%, rgba(168,85,247,0.05) 42%, transparent 72%);"></div>
+         style="background: radial-gradient(circle, rgba(168,85,247,0.16) 0%, rgba(168,85,247,0.04) 45%, transparent 72%);"></div>
     <div id="ambientAmberGlow" class="absolute -bottom-36 left-[10%] sm:left-[30%] w-[85vw] max-w-[620px] h-[45vh] max-h-[520px] will-change-transform"
-         style="background: radial-gradient(circle, rgba(236,72,153,0.14) 0%, rgba(236,72,153,0.04) 42%, transparent 72%);"></div>
-    <div id="bgGridParallax" class="absolute -inset-y-24 inset-x-0 bg-grid opacity-50 will-change-transform"></div>
-
-    <!-- Subtle Editorial Side Frame Ticks (Parallax on Scroll) -->
-    <div id="bgTimelineLeft" class="hidden xl:flex fixed left-5 top-0 bottom-0 flex-col justify-between py-24 opacity-25 will-change-transform">
-      <span class="w-3 h-[1px] bg-white"></span>
-      <span class="w-1.5 h-[1px] bg-white"></span>
-      <span class="w-3 h-[1px] bg-orange-400"></span>
-      <span class="w-1.5 h-[1px] bg-white"></span>
-      <span class="w-3 h-[1px] bg-white"></span>
-    </div>
-    <div id="bgTimelineRight" class="hidden xl:flex fixed right-5 top-0 bottom-0 flex-col justify-between items-end py-24 opacity-25 will-change-transform">
-      <span class="w-3 h-[1px] bg-white"></span>
-      <span class="w-1.5 h-[1px] bg-white"></span>
-      <span class="w-3 h-[1px] bg-purple-400"></span>
-      <span class="w-1.5 h-[1px] bg-white"></span>
-      <span class="w-3 h-[1px] bg-white"></span>
-    </div>
+         style="background: radial-gradient(circle, rgba(224,169,56,0.13) 0%, rgba(224,169,56,0.03) 45%, transparent 72%);"></div>
+    <div id="bgGridParallax" class="absolute -inset-y-24 inset-x-0 bg-grid opacity-45 will-change-transform"></div>
 
     <!-- Scroll-Driven Moving Background Photo ("editing is a Drug!") -->
     <div id="bgEditingGraphicWrap" class="absolute inset-0 flex items-center justify-center will-change-transform">
@@ -343,342 +280,454 @@
            src="assets/editing-drug-bg.png"
            alt=""
            aria-hidden="true"
-           class="w-[220px] sm:w-[360px] md:w-[420px] lg:w-[480px] h-auto select-none opacity-[0.16] sm:opacity-[0.22]" />
+           class="w-[210px] sm:w-[340px] md:w-[410px] lg:w-[460px] h-auto select-none opacity-[0.12] sm:opacity-[0.17]" />
     </div>
   </div>
 
-  <!-- FIXED TOP NAVBAR -->
-  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-[#08090d]/80 border-b border-white/10" id="main-header">
+  <!-- FIXED ARCHITECTURAL NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-[#06070a]/80 border-b border-white/10" id="main-header">
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      
-      <!-- Brand Logo -->
+      <!-- Brand -->
       <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-amber-500 p-[1.5px] shadow-lg shadow-purple-500/20 group-hover:scale-105 transition-transform duration-300 shrink-0">
-          <div class="w-full h-full bg-[#0d0e15] rounded-[10px] flex items-center justify-center font-display font-black text-transparent bg-clip-text bg-gradient-to-tr from-purple-300 to-pink-200">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-amber-500 p-[1.5px] shadow-lg shadow-pink-500/20 group-hover:scale-105 transition-transform shrink-0">
+          <div class="w-full h-full bg-[#090a0f] rounded-[10px] flex items-center justify-center font-display font-black text-sm text-transparent bg-clip-text bg-gradient-to-tr from-purple-200 to-amber-200">
             SZ
           </div>
         </div>
         <div class="flex flex-col">
-          <span class="font-display font-extrabold text-base sm:text-lg lg:text-xl tracking-tight text-white flex items-center gap-1.5 whitespace-nowrap">
-            Somz Frames
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-pink-500 animate-ping"></span>
+          <span class="font-display font-extrabold text-sm sm:text-base lg:text-lg tracking-tight text-white flex items-center gap-1.5 whitespace-nowrap">
+            SOMZ.FRAMES
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#ff4d1c] animate-ping"></span>
           </span>
-          <span class="text-[11px] sm:text-xs text-zinc-400 font-medium tracking-wider -mt-1 whitespace-nowrap">@somz.frames</span>
+          <span class="text-[10px] sm:text-[11px] font-mono text-zinc-400 tracking-wider -mt-0.5 whitespace-nowrap">VIDEO EDITOR · IN</span>
         </div>
       </a>
 
-      <!-- Desktop & Tablet Nav Links -->
-      <div class="hidden md:flex items-center gap-0.5 lg:gap-2">
-        <a href="#about" class="nav-link px-2.5 lg:px-3.5 py-2 rounded-lg text-[13px] lg:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap" data-section="about">About</a>
-        <a href="#edits" class="nav-link px-2.5 lg:px-3.5 py-2 rounded-lg text-[13px] lg:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap" data-section="edits">Featured Edits</a>
-        <a href="#skills" class="nav-link px-2.5 lg:px-3.5 py-2 rounded-lg text-[13px] lg:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap" data-section="skills">Skills & Tools</a>
-        <a href="#contact" class="nav-link px-2.5 lg:px-3.5 py-2 rounded-lg text-[13px] lg:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap" data-section="contact">Contact</a>
+      <!-- Desktop / Tablet Links -->
+      <div class="hidden md:flex items-center gap-0.5 lg:gap-1.5">
+        <a href="#exhibition" class="nav-link px-2.5 lg:px-3.5 py-2 rounded-lg text-[11px] lg:text-xs font-mono uppercase tracking-[0.14em] text-zinc-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap" data-section="exhibition">Showcase</a>
+        <a href="#process" class="nav-link px-2.5 lg:px-3.5 py-2 rounded-lg text-[11px] lg:text-xs font-mono uppercase tracking-[0.14em] text-zinc-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap" data-section="process">Process</a>
+        <a href="#edits" class="nav-link px-2.5 lg:px-3.5 py-2 rounded-lg text-[11px] lg:text-xs font-mono uppercase tracking-[0.14em] text-zinc-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap" data-section="edits">Archive</a>
+        <a href="#about" class="nav-link px-2.5 lg:px-3.5 py-2 rounded-lg text-[11px] lg:text-xs font-mono uppercase tracking-[0.14em] text-zinc-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap" data-section="about">About</a>
       </div>
 
-      <!-- Instagram CTA Button (Desktop & Tablet) -->
-      <div class="hidden md:flex items-center gap-3 shrink-0">
-        <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-           class="group relative inline-flex items-center gap-2 px-3.5 lg:px-4 py-2 rounded-full font-medium text-xs lg:text-sm text-white overflow-hidden shadow-lg shadow-pink-500/20 hover:shadow-pink-500/35 transition-all duration-300 active:scale-95 whitespace-nowrap">
-          <span class="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 transition-all duration-300 group-hover:opacity-90"></span>
-          <span class="relative flex items-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-            <span>Instagram</span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+      <!-- Primary Contact Pill CTA (Desktop & Tablet) -->
+      <div class="hidden md:flex items-center gap-2.5 shrink-0">
+        <a href="#contact" class="pill-iridescent inline-block whitespace-nowrap">
+          <span class="px-4 py-2 text-xs font-mono uppercase tracking-[0.14em] text-white font-semibold">
+            <span>Contact Me</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-amber-300"></i>
           </span>
         </a>
       </div>
 
-      <!-- Mobile Hamburger Button -->
+      <!-- Mobile Controls -->
       <div class="flex items-center gap-2 md:hidden shrink-0">
-        <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-           class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-pink-500/10 text-pink-400 border border-pink-500/20 active:scale-95 transition" title="Visit Instagram" aria-label="Visit @somz.frames on Instagram">
+        <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer"
+           class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-white/5 text-pink-400 border border-white/10 active:scale-95 transition"
+           aria-label="Instagram @somz.frames">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
         </a>
-        <button id="mobile-menu-btn" type="button" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-zinc-300 hover:text-white hover:bg-white/5 focus:outline-none active:scale-95 transition" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <button id="mobile-menu-btn" type="button"
+                class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-zinc-200 hover:text-white hover:bg-white/5 focus:outline-none active:scale-95 transition"
+                aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg id="menu-icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
           <svg id="menu-icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
         </button>
       </div>
-
     </nav>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-6 bg-[#0c0e15]/95 border-b border-white/10 backdrop-blur-xl transition-all duration-300">
-      <div class="flex flex-col space-y-1.5">
-        <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition" onclick="closeMobileMenu()">About</a>
-        <a href="#edits" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition" onclick="closeMobileMenu()">Featured Edits</a>
-        <a href="#skills" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition" onclick="closeMobileMenu()">Skills & Tools</a>
-        <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition" onclick="closeMobileMenu()">Contact</a>
-        <div class="pt-3">
-          <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-             class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white font-semibold text-sm shadow-lg shadow-pink-500/20">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-            <span>Follow @somz.frames</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </a>
-        </div>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-6 bg-[#0a0b10]/95 border-b border-white/10 backdrop-blur-xl">
+      <div class="flex flex-col space-y-1">
+        <a href="#exhibition" class="px-4 py-3 rounded-xl text-sm font-mono uppercase tracking-wider text-zinc-200 hover:bg-white/5" onclick="closeMobileMenu()">01 · Showcase</a>
+        <a href="#process" class="px-4 py-3 rounded-xl text-sm font-mono uppercase tracking-wider text-zinc-200 hover:bg-white/5" onclick="closeMobileMenu()">02 · Process</a>
+        <a href="#edits" class="px-4 py-3 rounded-xl text-sm font-mono uppercase tracking-wider text-zinc-200 hover:bg-white/5" onclick="closeMobileMenu()">03 · Reel Archive</a>
+        <a href="#about" class="px-4 py-3 rounded-xl text-sm font-mono uppercase tracking-wider text-zinc-200 hover:bg-white/5" onclick="closeMobileMenu()">04 · About</a>
+        <a href="#contact" class="px-4 py-3 rounded-xl text-sm font-mono uppercase tracking-wider text-amber-300 hover:bg-white/5" onclick="closeMobileMenu()">05 · Contact Me</a>
       </div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT CONTAINER -->
+  <!-- MAIN EXPERIENCE -->
   <main class="relative z-10 pt-16 sm:pt-20">
 
-    <!-- HERO SECTION -->
-    <section id="hero" class="min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] lg:min-h-[92vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24 relative overflow-hidden">
-      <div class="w-full max-w-4xl mx-auto text-center reveal relative z-10" id="hero-content">
-        
-        <!-- Status Pill -->
-        <div id="hero-status-pill" class="inline-flex items-center justify-center gap-2 max-w-full px-3.5 sm:px-4 py-1.5 rounded-full glass-card border border-purple-500/30 text-purple-300 text-[11px] sm:text-sm font-medium mb-5 sm:mb-8 shadow-inner shadow-purple-500/20">
-          <span class="flex h-2 w-2 shrink-0 relative">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
-          </span>
-          <span class="truncate">Reels & Video Editor · Open for Collaborations</span>
+    <!-- ===================================================================
+         ACT 1: CINEMA SHOWREEL HERO (Pinterest Big Display + ROVERA Live Stage)
+         =================================================================== -->
+    <section id="hero" class="relative min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex flex-col justify-between px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-8 overflow-hidden">
+      <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col justify-center" id="hero-content">
+
+        <!-- Architectural Micro-Meta Bar -->
+        <div id="hero-status-pill" class="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.18em] text-zinc-400 mb-4 sm:mb-6">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+            <span class="text-zinc-200">REC · CAPCUT EDIT BAY</span>
+          </div>
+          <span class="hidden sm:inline text-zinc-500">EST. 2026 · INDIA</span>
+          <span id="hero-live-tc" class="text-amber-300/90">00:00:15:24 · 60 FPS</span>
         </div>
 
-        <!-- Big Headline with Tight Grotesque Sans + Editorial Serif -->
-        <h1 id="hero-headline" class="font-display text-[clamp(2.2rem,8.5vw,4.75rem)] font-black tracking-[-0.045em] leading-[1.08] mb-5 sm:mb-6 text-[#f5efe0] pb-2">
-          <span class="inline-block hero-word">Crafting</span>
-          <span class="inline-block hero-word">stories</span>
-          <br class="hidden sm:inline" />
-          <span class="inline sm:inline-block hero-word font-serif italic font-bold tracking-[-0.02em] text-transparent bg-clip-text bg-gradient-to-r from-[#f5efe0] via-[#ff5c28] to-pink-400 animate-gradient-x">
-            through the edit.
-          </span>
-        </h1>
+        <!-- Giant Typographic Anchor Behind / Around the Live Showreel Deck -->
+        <div class="relative">
+          <h1 id="hero-headline" class="font-display font-black uppercase text-[#f4f2ed] text-[clamp(2.5rem,9.2vw,7.4rem)] leading-[0.9] tracking-[-0.055em] text-center select-none mb-4 sm:mb-6">
+            <span class="hero-word inline-block">CRAFTING</span>
+            <span class="hero-word inline-block font-serif italic font-bold lowercase tracking-[-0.02em] text-transparent bg-clip-text bg-gradient-to-r from-[#f4f2ed] via-[#ff5c28] to-pink-400">rhythm</span>
+            <span class="hero-word inline-block">IN FRAMES</span>
+          </h1>
 
-        <!-- Subheadline -->
-        <p id="hero-subheadline" class="text-sm sm:text-lg md:text-xl text-zinc-300/90 font-normal max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed px-1">
-          Turning raw footage into scroll-stopping reels, cinematic montages, and dynamic visual rhythms built for Instagram.
-        </p>
+          <!-- Interactive Centerpiece: Live Hero Showreel Stage (ROVERA + Pinterest Depth) -->
+          <div class="relative max-w-4xl mx-auto">
+            <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 bg-black shadow-[0_30px_90px_-20px_rgba(255,77,28,0.28)] aspect-[16/9]">
+              <video id="heroShowreelVideo"
+                     class="w-full h-full object-cover object-center"
+                     autoplay loop muted playsinline webkit-playsinline preload="metadata"
+                     poster="assets/reels/Dgwca61xz2q.jpg">
+                <source src="assets/reels/Dgwca61xz2q.mp4" type="video/mp4" />
+              </video>
 
-        <!-- Hero CTAs -->
-        <div id="hero-ctas" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-5 mb-10 sm:mb-16 max-w-md sm:max-w-none mx-auto">
-          <a href="#edits" 
-             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-white text-zinc-950 font-bold text-sm hover:bg-zinc-200 transition duration-300 shadow-xl shadow-white/10 hover:shadow-white/20 active:scale-95">
-            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-            <span>View my edits</span>
-          </a>
-          <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl glass-card text-zinc-200 hover:text-white font-semibold text-sm hover:border-orange-500/50 transition duration-300 active:scale-95">
-            <svg class="w-4 h-4 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-            <span>Follow on Instagram</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-400"></i>
-          </a>
+              <!-- Editorial Cinematic Gradient Scrim -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25 pointer-events-none"></div>
+
+              <!-- Top-Left Now Playing Badge -->
+              <div class="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-mono text-white">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#ff4d1c] animate-pulse"></span>
+                <span id="heroShowreelLabel" class="truncate max-w-[170px] sm:max-w-xs">CUT 01 · GROUP CHAT PLAN</span>
+              </div>
+
+              <!-- Top-Right Expand to Cinema Focus Modal Button -->
+              <button type="button" onclick="openHeroInCinemaModal()"
+                      class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/65 hover:bg-white text-white hover:text-black backdrop-blur-md border border-white/20 text-[10px] sm:text-xs font-mono uppercase tracking-wider transition cursor-pointer"
+                      aria-label="Expand current reel in focus theater">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Theater Mode</span>
+              </button>
+
+              <!-- Bottom Bar inside Hero Video: Reel Switcher Pills (01/02/03) + Mute Toggle -->
+              <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 z-20 flex items-center justify-between gap-2">
+                <!-- Interactive Reel Selector Tabs -->
+                <div class="flex items-center gap-1.5 bg-black/65 backdrop-blur-md border border-white/15 rounded-full p-1" role="tablist" aria-label="Switch Hero Showreel Cut">
+                  <button type="button" onclick="switchHeroCut(0)" data-hero-cut="0"
+                          class="hero-cut-btn px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono font-bold bg-white text-black transition cursor-pointer">
+                    01 · TRAVEL
+                  </button>
+                  <button type="button" onclick="switchHeroCut(1)" data-hero-cut="1"
+                          class="hero-cut-btn px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono font-semibold text-zinc-300 hover:text-white transition cursor-pointer">
+                    02 · JAILER
+                  </button>
+                  <button type="button" onclick="switchHeroCut(2)" data-hero-cut="2"
+                          class="hero-cut-btn px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono font-semibold text-zinc-300 hover:text-white transition cursor-pointer">
+                    03 · RADHIMAA
+                  </button>
+                </div>
+
+                <!-- ROVERA-inspired Bottom-Right Audio Mute Toggle -->
+                <button type="button" id="heroMuteBtn" onclick="toggleHeroMute()"
+                        aria-label="Unmute showreel audio"
+                        class="w-11 h-11 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-black/70 hover:bg-black/90 backdrop-blur-md border border-white/25 text-amber-400 hover:border-amber-400 transition shadow-xl cursor-pointer active:scale-95 shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Fast Feature Bar / Editor Metrics -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 max-w-3xl mx-auto pt-6 border-t border-white/5">
-          <div class="p-3 sm:p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Format</div>
-            <div class="text-xs sm:text-sm md:text-base font-bold text-white mt-0.5">9:16 Vertical Reels</div>
-          </div>
-          <div class="p-3 sm:p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Style</div>
-            <div class="text-xs sm:text-sm md:text-base font-bold text-pink-400 mt-0.5">Beat Sync & Cuts</div>
-          </div>
-          <div class="p-3 sm:p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Focus</div>
-            <div class="text-xs sm:text-sm md:text-base font-bold text-purple-400 mt-0.5">Color & Pacing</div>
-          </div>
-          <div class="p-3 sm:p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Location</div>
-            <div class="text-xs sm:text-sm md:text-base font-bold text-amber-400 mt-0.5">India 🇮🇳</div>
+        <!-- Asymmetric Sub-Hero Copy & Actions (Pinterest Hero Footer Cadence) -->
+        <div id="hero-subheadline" class="max-w-4xl mx-auto w-full mt-5 sm:mt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p class="text-xs sm:text-sm md:text-base text-zinc-300 max-w-md leading-relaxed">
+            I'm <strong class="text-white">Somashekar (@somz.frames)</strong> — shaping raw footage into scroll-stopping reels, punchy speed ramps, and beat-matched cuts built for Instagram.
+          </p>
+          <div id="hero-ctas" class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            <a href="#edits" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#f4f2ed] text-[#06070a] hover:bg-white text-xs font-mono uppercase tracking-[0.14em] font-bold transition active:scale-95">
+              <span>Explore All Edits</span>
+              <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+            </a>
+            <a href="#process" class="flex-1 sm:flex-initial pill-iridescent">
+              <span class="px-5 py-3 text-xs font-mono uppercase tracking-[0.14em] text-white font-semibold w-full">
+                <span>Interactive Cut Lab</span>
+              </span>
+            </a>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
-      
-      <!-- Section Header -->
-      <div class="flex flex-col items-center text-center mb-10 sm:mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-2">Behind The Screen</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-black tracking-[-0.04em] text-white">About <span class="font-serif font-bold tracking-[-0.02em]">Somashekar</span></h2>
-        <div class="w-16 h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full mt-3"></div>
+    <!-- ===================================================================
+         ACT 2: ARCHITECTURAL TELEMETRY STRIP (STTHIRA Dot-Matrix Cadence)
+         =================================================================== -->
+    <section class="border-y border-white/10 dot-grid-subtle bg-[#08090e]/90 py-8 sm:py-10 px-4 sm:px-6 lg:px-8 reveal">
+      <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div class="border-l border-white/15 pl-4">
+          <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">Synced Archive</div>
+          <div class="font-display font-black text-3xl sm:text-4xl text-amber-300 mt-1 counter-num" data-target="6" data-pad="2">06</div>
+          <div class="text-xs text-zinc-400 mt-0.5">Live @somz.frames reels</div>
+        </div>
+        <div class="border-l border-white/15 pl-4">
+          <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">Export Cadence</div>
+          <div class="font-display font-black text-3xl sm:text-4xl text-white mt-1"><span class="counter-num" data-target="60">60</span><span class="text-lg text-zinc-400 ml-1 font-mono">FPS</span></div>
+          <div class="text-xs text-zinc-400 mt-0.5">Fluid 1080p / 4K delivery</div>
+        </div>
+        <div class="border-l border-white/15 pl-4">
+          <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">Edit Suite</div>
+          <div class="font-display font-black text-2xl sm:text-4xl text-pink-400 mt-1">CAPCUT</div>
+          <div class="text-xs text-zinc-400 mt-0.5">Desktop &amp; Mobile precision</div>
+        </div>
+        <div class="border-l border-white/15 pl-4">
+          <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">Aspect Ratios</div>
+          <div class="font-display font-black text-2xl sm:text-4xl text-white mt-1">16:9 <span class="text-zinc-500 text-xl">/</span> 9:16</div>
+          <div class="text-xs text-zinc-400 mt-0.5">Cinema stage &amp; vertical reels</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 3: DRAG / CLICK EXHIBITION STRIP ("STTHIRA Plates + Pinterest Bento")
+         =================================================================== -->
+    <section id="exhibition" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-9">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-amber-300">Exhibition Filmstrip</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-black tracking-[-0.045em] text-white mt-1">
+            Curated <span class="font-serif italic font-bold text-[#ff5c28]">Plates.</span>
+          </h2>
+          <p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-zinc-400 mt-2">
+            ← DRAG OR SWIPE TO EXPLORE · CLICK ANY PLATE TO EXPAND →
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="scrollExhibition(-1)" class="w-11 h-11 rounded-full glass-card flex items-center justify-center text-white hover:border-amber-400 transition cursor-pointer" aria-label="Previous reel plate">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="scrollExhibition(1)" class="w-11 h-11 rounded-full glass-card flex items-center justify-center text-white hover:border-amber-400 transition cursor-pointer" aria-label="Next reel plate">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
-        
-        <!-- Left: Visual Profile / Camera Framing Card -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-sm md:max-w-md lg:max-w-sm">
-            
-            <!-- Ambient Card Backlight -->
-            <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-600 opacity-30 blur-xl"></div>
-            
-            <!-- Framing Card -->
-            <div class="relative rounded-2xl glass-card p-4 sm:p-6 border border-white/10 overflow-hidden">
-              
-              <!-- Camera HUD Overlay Details -->
-              <div class="flex justify-between items-center text-[10px] font-mono text-zinc-400 mb-4 pb-2 border-b border-white/5">
-                <span class="flex items-center gap-1 text-red-400 font-bold">
-                  <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> REC
-                </span>
-                <span>4K · 60FPS</span>
-                <span>ISO 400</span>
+      <!-- Horizontal Draggable Plates -->
+      <div id="exhibitionStrip" class="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-4 cursor-grab select-none snap-x snap-mandatory">
+        <!-- Populated dynamically from EDITS_DATA -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 4: EDITORIAL LIGHT CHAPTER — INTERACTIVE PROCESS & CUT LAB (01–04)
+         (Inspired by Pinterest Light Services + ROVERA Editorial Contrast)
+         =================================================================== -->
+    <section id="process" class="bg-[#f4f2ed] text-[#090a0f] rounded-[28px] sm:rounded-[44px] mx-2 sm:mx-4 lg:mx-6 py-14 sm:py-24 px-4 sm:px-8 lg:px-12 shadow-2xl reveal">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-black/15">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#d93d12] font-bold">01–04 · Post-Production Discipline</span>
+            <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-[-0.045em] text-[#090a0f] mt-2 leading-[1.02]">
+              Craft &amp; <span class="font-serif italic font-bold">Cut Anatomy.</span>
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-zinc-700 max-w-md leading-relaxed">
+            Tap any stage below to inspect how raw clips turn into high-retention edits inside <strong class="text-black">CapCut Desktop &amp; Mobile</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-8 sm:pt-12 items-start">
+
+          <!-- Left: Interactive Numbered Process List (01..04) -->
+          <div class="lg:col-span-7 divide-y divide-black/10 border-y border-black/10">
+            <button type="button" onclick="selectProcessStage(0)" data-stage="0"
+                    class="process-row is-active w-full text-left py-5 sm:py-6 px-3 sm:px-4 flex items-start justify-between gap-4 cursor-pointer">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <span class="font-mono text-2xl sm:text-3xl font-bold text-[#ff4d1c] leading-none pt-1">01</span>
+                <div>
+                  <h3 class="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-black">BEAT SYNC &amp; RHYTHM CUTS</h3>
+                  <p class="text-xs sm:text-sm text-zinc-600 mt-1 max-w-md">Frame-accurate splices locked to percussion hits, bass drops, and vocal phrasing so viewers stay hooked past second 3.</p>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full border border-black/15 text-zinc-700 shrink-0 mt-1">Pacing</span>
+            </button>
+
+            <button type="button" onclick="selectProcessStage(1)" data-stage="1"
+                    class="process-row w-full text-left py-5 sm:py-6 px-3 sm:px-4 flex items-start justify-between gap-4 cursor-pointer">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <span class="font-mono text-2xl sm:text-3xl font-bold text-zinc-400 leading-none pt-1">02</span>
+                <div>
+                  <h3 class="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-black">SPEED RAMPS &amp; KEYFRAMING</h3>
+                  <p class="text-xs sm:text-sm text-zinc-600 mt-1 max-w-md">Custom velocity curves, smooth whip-zoom keyframes, and optical flow blending inside CapCut.</p>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full border border-black/15 text-zinc-700 shrink-0 mt-1">Motion</span>
+            </button>
+
+            <button type="button" onclick="selectProcessStage(2)" data-stage="2"
+                    class="process-row w-full text-left py-5 sm:py-6 px-3 sm:px-4 flex items-start justify-between gap-4 cursor-pointer">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <span class="font-mono text-2xl sm:text-3xl font-bold text-zinc-400 leading-none pt-1">03</span>
+                <div>
+                  <h3 class="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-black">CINEMATIC COLOR &amp; MOOD</h3>
+                  <p class="text-xs sm:text-sm text-zinc-600 mt-1 max-w-md">Consistent tonal contrast, highlight roll-off, and warm obsidian/ember grades that unify disparate shots.</p>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full border border-black/15 text-zinc-700 shrink-0 mt-1">Color</span>
+            </button>
+
+            <button type="button" onclick="selectProcessStage(3)" data-stage="3"
+                    class="process-row w-full text-left py-5 sm:py-6 px-3 sm:px-4 flex items-start justify-between gap-4 cursor-pointer">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <span class="font-mono text-2xl sm:text-3xl font-bold text-zinc-400 leading-none pt-1">04</span>
+                <div>
+                  <h3 class="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-black">SOUND DESIGN &amp; SFX LAYERING</h3>
+                  <p class="text-xs sm:text-sm text-zinc-600 mt-1 max-w-md">Risers, whooshes, sub-impacts, and ducked ambience beds that make visual transitions feel physical.</p>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full border border-black/15 text-zinc-700 shrink-0 mt-1">Audio</span>
+            </button>
+          </div>
+
+          <!-- Right: Interactive CapCut Timeline & Cut Rhythm Simulator -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl sm:rounded-3xl bg-[#090a0f] text-white p-5 sm:p-7 border border-black/10 shadow-2xl">
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-amber-300">Interactive Cut Lab</div>
+                  <div id="labStageTitle" class="font-display font-bold text-lg text-white mt-0.5">01 · Beat Sync Timeline</div>
+                </div>
+                <div class="inline-flex rounded-full bg-white/10 p-1 text-[10px] font-mono">
+                  <button type="button" id="btnModeFinal" onclick="setLabMode('final')" class="px-3 py-1 rounded-full bg-white text-black font-bold transition cursor-pointer">FINAL CUT</button>
+                  <button type="button" id="btnModeRaw" onclick="setLabMode('raw')" class="px-3 py-1 rounded-full text-zinc-300 hover:text-white transition cursor-pointer">RAW CLIPS</button>
+                </div>
               </div>
 
-              <!-- Visual Timeline & Editor Badge (No stock photos) -->
-              <div class="min-h-[265px] sm:aspect-square w-full rounded-xl overflow-hidden relative mb-4 sm:mb-5 bg-[#0e1018] border border-white/10 flex flex-col justify-between p-4 sm:p-5 group">
-                
-                <!-- Ambient Glow inside HUD -->
-                <div class="absolute inset-0 bg-gradient-to-tr from-purple-900/20 via-pink-900/20 to-transparent"></div>
-
-                <!-- Top Audio/Waveform Visualizer simulation -->
-                <div class="relative z-10">
-                  <div class="flex items-center justify-between text-[11px] text-zinc-400 font-mono mb-2">
-                    <span class="flex items-center gap-1.5 text-pink-400">
-                      <i data-lucide="activity" class="w-3.5 h-3.5"></i>
-                      <span>TIMELINE TRACKS</span>
-                    </span>
-                    <span>00:00:15:24</span>
-                  </div>
-                  <!-- Timeline track bars -->
-                  <div class="space-y-1.5">
-                    <div class="h-2 rounded bg-purple-500/30 overflow-hidden flex gap-1 p-0.5">
-                      <div class="h-full bg-purple-500 rounded-sm w-1/3"></div>
-                      <div class="h-full bg-pink-500 rounded-sm w-1/4"></div>
-                      <div class="h-full bg-amber-500 rounded-sm w-1/3"></div>
-                    </div>
-                    <div class="h-2 rounded bg-blue-500/20 overflow-hidden flex gap-1 p-0.5">
-                      <div class="h-full bg-blue-400 rounded-sm w-1/2"></div>
-                      <div class="h-full bg-emerald-400 rounded-sm w-1/3"></div>
-                    </div>
-                  </div>
+              <!-- Visual Simulated CapCut Multi-Track Timeline -->
+              <div class="mt-5 relative rounded-xl bg-[#11131b] border border-white/10 p-4 overflow-hidden">
+                <!-- Moving Playhead -->
+                <div id="simPlayhead" class="sim-playhead absolute top-0 bottom-0 w-[2px] bg-[#ff4d1c] z-10 pointer-events-none">
+                  <span class="absolute -top-0.5 -left-[4px] w-2.5 h-2.5 rounded-full bg-[#ff4d1c]"></span>
                 </div>
 
-                <!-- Center: Somz Frames Badge -->
-                <div class="relative z-10 my-auto text-center py-4">
-                  <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 p-[2px] shadow-2xl shadow-pink-500/30 group-hover:scale-105 transition-transform duration-300 mb-3">
-                    <div class="w-full h-full bg-[#090a10] rounded-[14px] flex items-center justify-center font-display font-extrabold text-2xl text-transparent bg-clip-text bg-gradient-to-tr from-purple-300 to-pink-200">
-                      SZ
-                    </div>
-                  </div>
-                  <div class="text-white font-bold text-base">Somashekar</div>
-                  <div class="text-xs text-pink-400 font-medium">@somz.frames</div>
+                <!-- Track V1: Video Cuts -->
+                <div class="text-[10px] font-mono text-zinc-400 mb-1.5 flex justify-between">
+                  <span>V1 · VIDEO CUTS</span>
+                  <span id="labPaceMetric" class="text-emerald-400">12 CUTS / 15s · HIGH RETENTION</span>
+                </div>
+                <div id="labVideoTrack" class="h-7 rounded-lg bg-black/50 p-1 flex gap-1 overflow-hidden">
+                  <div class="h-full flex-[2] rounded bg-gradient-to-r from-purple-600 to-pink-500"></div>
+                  <div class="h-full flex-[1] rounded bg-gradient-to-r from-pink-500 to-orange-500"></div>
+                  <div class="h-full flex-[1.5] rounded bg-gradient-to-r from-amber-500 to-orange-500"></div>
+                  <div class="h-full flex-[1] rounded bg-gradient-to-r from-purple-500 to-indigo-500"></div>
+                  <div class="h-full flex-[2] rounded bg-gradient-to-r from-pink-600 to-rose-500"></div>
                 </div>
 
-                <!-- Bottom Telemetry Bar -->
-                <div class="relative z-10 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-400">
-                  <span class="flex items-center gap-1">
-                    <i data-lucide="sliders" class="w-3 h-3 text-amber-400"></i>
-                    <span>Color & Sync</span>
-                  </span>
-                  <span class="text-zinc-500 font-mono">LUT · Rec.709</span>
+                <!-- Track FX: Speed / Grade -->
+                <div class="text-[10px] font-mono text-zinc-400 mt-3 mb-1.5 flex justify-between">
+                  <span id="labFxTrackName">FX · SPEED CURVE</span>
+                  <span id="labFxBadge" class="text-amber-300">0.4x → 4.5x RAMP</span>
+                </div>
+                <div class="h-5 rounded-lg bg-black/50 px-2 flex items-center gap-1.5">
+                  <span class="h-1.5 flex-1 rounded-full bg-amber-400/70"></span>
+                  <span class="w-2 h-2 rounded-full bg-white"></span>
+                  <span class="h-3 flex-[1.4] rounded-full bg-[#ff4d1c]"></span>
+                  <span class="w-2 h-2 rounded-full bg-white"></span>
+                  <span class="h-1.5 flex-1 rounded-full bg-purple-400/70"></span>
                 </div>
 
+                <!-- Track A1: Beat & SFX -->
+                <div class="text-[10px] font-mono text-zinc-400 mt-3 mb-1.5 flex justify-between">
+                  <span>A1 · BEAT + SFX</span>
+                  <span class="text-pink-400">128 BPM LOCKED</span>
+                </div>
+                <div class="h-6 rounded-lg bg-black/50 px-1.5 flex items-end gap-[3px] py-1">
+                  <span class="w-full bg-pink-500/70 rounded-t h-[35%]"></span>
+                  <span class="w-full bg-pink-500 rounded-t h-[90%]"></span>
+                  <span class="w-full bg-purple-400/70 rounded-t h-[45%]"></span>
+                  <span class="w-full bg-pink-500 rounded-t h-[100%]"></span>
+                  <span class="w-full bg-amber-400/70 rounded-t h-[50%]"></span>
+                  <span class="w-full bg-pink-500 rounded-t h-[85%]"></span>
+                  <span class="w-full bg-purple-400/70 rounded-t h-[40%]"></span>
+                  <span class="w-full bg-pink-500 rounded-t h-[95%]"></span>
+                  <span class="w-full bg-amber-400/80 rounded-t h-[65%]"></span>
+                  <span class="w-full bg-pink-500 rounded-t h-[90%]"></span>
+                </div>
               </div>
 
-              <!-- Mini Editor Tagline -->
-              <p class="text-xs text-zinc-400 text-center font-mono">
-                "Every frame counts. Every cut has a purpose."
+              <p id="labStageNote" class="text-xs text-zinc-300 leading-relaxed mt-4">
+                Every edit begins by mapping beat transients on the CapCut audio waveform, placing visual motion shifts strictly on percussive accents.
               </p>
+
+              <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                <span>SUITE: CAPCUT</span>
+                <button type="button" onclick="openSampleFromStage()" class="text-amber-300 hover:text-white underline underline-offset-4 cursor-pointer">
+                  Watch Matching Reel →
+                </button>
+              </div>
             </div>
           </div>
+
         </div>
-
-        <!-- Right: Bio & Narrative Block -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="glass-card p-6 sm:p-8 rounded-2xl border border-white/10 space-y-4">
-            
-            <h3 class="font-display text-2xl font-bold text-white flex items-center gap-2">
-              <span>Turning ideas into visual rhythm</span>
-              <span class="text-lg">⚡</span>
-            </h3>
-
-            <p class="text-zinc-300 leading-relaxed text-sm sm:text-base">
-              Hey! I'm <strong class="text-white font-semibold">Somashekar</strong>, a video editor based in <span class="text-amber-300 font-medium">India</span>. I recently launched <strong class="text-pink-400 font-medium">@somz.frames</strong> on Instagram to share my journey in visual storytelling through short-form reels and edits.
-            </p>
-
-            <p class="text-zinc-300 leading-relaxed text-sm sm:text-base">
-              I'm actively mastering the nuances of video editing — from sound synchronization and beat-matched cuts to mood-driven color grading and snappy pacing. Video isn't just movement; it's how sound and image connect to create emotion in seconds.
-            </p>
-
-            <!-- Customizable Bio Placeholder Note -->
-            <div class="p-4 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs sm:text-sm text-purple-200 flex items-start gap-3">
-              <i data-lucide="sparkles" class="w-5 h-5 text-purple-400 shrink-0 mt-0.5"></i>
-              <div>
-                <strong class="font-semibold text-white block mb-0.5">Editor's Note:</strong>
-                <span>Whether it's a cinematic travel reel, a high-octane montage, or a lifestyle highlight, I treat every project as an opportunity to experiment with new transitions and creative storytelling.</span>
-              </div>
-            </div>
-
-            <!-- Workflow Highlights -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div class="p-3 rounded-lg bg-white/[0.02] border border-white/5">
-                <div class="text-pink-400 mb-1"><i data-lucide="music" class="w-4 h-4"></i></div>
-                <div class="font-semibold text-white text-xs sm:text-sm">Beat-Driven</div>
-                <div class="text-[11px] text-zinc-400">Syncing cuts to sound design</div>
-              </div>
-              <div class="p-3 rounded-lg bg-white/[0.02] border border-white/5">
-                <div class="text-purple-400 mb-1"><i data-lucide="palette" class="w-4 h-4"></i></div>
-                <div class="font-semibold text-white text-xs sm:text-sm">Color Grade</div>
-                <div class="text-[11px] text-zinc-400">Moody & cinematic tones</div>
-              </div>
-              <div class="p-3 rounded-lg bg-white/[0.02] border border-white/5">
-                <div class="text-amber-400 mb-1"><i data-lucide="zap" class="w-4 h-4"></i></div>
-                <div class="font-semibold text-white text-xs sm:text-sm">Retention Pace</div>
-                <div class="text-[11px] text-zinc-400">Hooks designed for reels</div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
       </div>
     </section>
 
-    <!-- CINEMATIC MANIFESTO PARALLAX INTERLUDE ("TRUST THE PROCESS") -->
-    <section id="manifesto" class="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
-      <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-black aspect-[16/9] sm:aspect-[16/8] lg:aspect-[16/7] min-h-[180px] sm:min-h-[260px]">
+    <!-- ===================================================================
+         ACT 5: MANIFESTO PLATE ("TRUST THE PROCESS")
+         =================================================================== -->
+    <section id="manifesto" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+      <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-black aspect-[16/9] sm:aspect-[16/8] lg:aspect-[16/7] min-h-[190px] sm:min-h-[260px]">
         <img id="manifestoParallaxImg"
              src="assets/trust-process-bg.jpg"
              alt="Trust the Process"
              class="absolute inset-0 w-full h-full object-cover object-center will-change-transform" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30 pointer-events-none"></div>
+
+        <!-- Floating ROVERA-style Spec Badges -->
+        <div class="absolute bottom-3 left-3 sm:bottom-5 sm:left-5 z-10 flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-amber-300">
+            CAPCUT DESKTOP &amp; MOBILE
+          </span>
+          <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-xs font-mono uppercase tracking-wider text-zinc-200">
+            SOUND-FIRST EDITING
+          </span>
+        </div>
       </div>
     </section>
 
-    <!-- FEATURED EDITS SECTION (REELS SHOWCASE) -->
-    <section id="edits" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
-      
-      <!-- Section Header -->
-      <div class="flex flex-col items-center text-center mb-8">
-        <span class="text-xs font-bold uppercase tracking-widest text-pink-400 mb-2">Portfolio</span>
-        <h2 class="font-display text-3xl sm:text-5xl font-black tracking-[-0.04em] text-white">Featured Reels &amp; <span class="font-serif font-bold tracking-[-0.02em]">Edits</span></h2>
-        <p class="text-zinc-400 text-sm sm:text-base max-w-xl mt-3">
-          Direct reels and visual edits automatically synced from <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" class="text-pink-400 hover:underline">@somz.frames</a>.
-        </p>
-        <div class="w-16 h-1 bg-gradient-to-r from-pink-500 to-amber-500 rounded-full mt-4"></div>
-      </div>
+    <!-- ===================================================================
+         ACT 6: FULL FEATURED REELS ARCHIVE (Live /api/reels + Theater Modal)
+         =================================================================== -->
+    <section id="edits" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-pink-400">Complete Archive</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-black tracking-[-0.045em] text-white mt-1">
+            Featured Reels &amp; <span class="font-serif italic font-bold text-[#ff5c28]">Edits.</span>
+          </h2>
+          <p class="text-zinc-400 text-xs sm:text-sm max-w-lg mt-2">
+            Automatically synced cuts from <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" class="text-pink-400 hover:underline">@somz.frames</a>. Tap any reel for Theater Mode or toggle live audio.
+          </p>
+        </div>
 
-      <!-- Action & Category Bar -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 sm:mb-10 max-w-5xl mx-auto">
         <!-- Category Filter Pills -->
-        <div class="flex items-center justify-center flex-wrap gap-2" id="filter-container">
-          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-black shadow-lg" data-category="all">
-            All Reels
+        <div class="flex items-center flex-wrap gap-2" id="filter-container">
+          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider font-bold transition bg-[#f4f2ed] text-[#06070a]" data-category="all">
+            All
           </button>
-          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 glass-card text-zinc-400 hover:text-white" data-category="Cinematic">
+          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider font-medium transition glass-card text-zinc-300 hover:text-white" data-category="Cinematic">
             Cinematic
           </button>
-          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 glass-card text-zinc-400 hover:text-white" data-category="Travel">
+          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider font-medium transition glass-card text-zinc-300 hover:text-white" data-category="Travel">
             Travel
           </button>
-          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 glass-card text-zinc-400 hover:text-white" data-category="Fast-Cut">
+          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider font-medium transition glass-card text-zinc-300 hover:text-white" data-category="Fast-Cut">
             Fast-Cut
           </button>
-          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 glass-card text-zinc-400 hover:text-white" data-category="Beat Sync">
+          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider font-medium transition glass-card text-zinc-300 hover:text-white" data-category="Beat Sync">
             Beat Sync
           </button>
         </div>
       </div>
 
       <!-- PRIVATE CREATOR STUDIO PANEL (Visible only with ?studio=1 or Ctrl+Shift+S) -->
-      <div id="creator-studio-panel" class="hidden mb-10 max-w-4xl mx-auto rounded-2xl glass-card border border-pink-500/30 p-6 shadow-2xl shadow-pink-500/10">
+      <div id="creator-studio-panel" class="hidden mb-10 max-w-4xl mx-auto rounded-2xl glass-card border border-pink-500/30 p-5 sm:p-6 shadow-2xl shadow-pink-500/10">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 mb-5 border-b border-white/10">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
@@ -688,14 +737,13 @@
             </div>
             <p class="text-xs text-zinc-400 mt-1">Manage your live Instagram auto-sync or publish new reels directly to your portfolio.</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="loadReelsAutomatically(true)" class="px-3 py-1.5 rounded-lg text-xs font-semibold glass-card text-emerald-300 hover:text-white border border-emerald-500/30 transition" title="Check for newly uploaded reels now">Sync Now</button>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="loadReelsAutomatically(true)" class="px-3 py-1.5 rounded-lg text-xs font-semibold glass-card text-emerald-300 hover:text-white border border-emerald-500/30 transition">Sync Now</button>
             <button onclick="switchStudioTab('autosync')" id="tab-autosync" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-pink-600 text-white transition">Auto-Sync Feed</button>
             <button onclick="switchStudioTab('publish')" id="tab-publish" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold glass-card text-zinc-300 hover:text-white transition">Publish Reel</button>
           </div>
         </div>
 
-        <!-- Tab 1: Auto-Sync (Behold.so Live Feed) -->
         <div id="studio-pane-autosync" class="space-y-4">
           <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-zinc-300 space-y-2">
             <div class="font-bold text-white flex items-center gap-2">
@@ -703,29 +751,28 @@
               <span>100% Automatic Instagram Sync (Behold.so / Vercel Env)</span>
             </div>
             <p class="text-zinc-400 leading-relaxed">
-              Connect a free <a href="https://behold.so" target="_blank" class="text-pink-400 underline">Behold.so</a> JSON feed for <strong>@somz.frames</strong>. Save it locally below, or add <code class="px-1.5 py-0.5 rounded bg-black/50 text-pink-300">BEHOLD_FEED_URL</code> (or <code class="px-1.5 py-0.5 rounded bg-black/50 text-pink-300">IG_ACCESS_TOKEN</code>) in Vercel Environment Variables so every new Reel you upload automatically appears on your live site!
+              Connect a free <a href="https://behold.so" target="_blank" rel="noopener noreferrer" class="text-pink-400 underline">Behold.so</a> JSON feed for <strong>@somz.frames</strong> or set <code class="px-1.5 py-0.5 rounded bg-black/50 text-pink-300">BEHOLD_FEED_URL</code> on Vercel.
             </p>
           </div>
           <form onsubmit="handleSaveBeholdConfig(event)" class="flex flex-col sm:flex-row gap-3">
-            <input type="url" id="behold-feed-input" placeholder="https://feeds.behold.so/XXXXXXXXXXXXXX" 
+            <input type="url" id="behold-feed-input" placeholder="https://feeds.behold.so/XXXXXXXXXXXXXX"
                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-xs placeholder:text-zinc-500 focus:outline-none focus:border-pink-500" />
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white text-xs font-bold whitespace-nowrap hover:opacity-95 transition">
-              Save & Connect Live Feed
+              Save &amp; Connect Live Feed
             </button>
           </form>
         </div>
 
-        <!-- Tab 2: Quick Publish Reel to Server -->
         <div id="studio-pane-publish" class="hidden">
           <form onsubmit="handlePublishReel(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="sm:col-span-2">
               <label class="block text-xs font-semibold text-zinc-300 mb-1">Instagram Reel URL *</label>
-              <input type="url" id="studio-reel-url" required placeholder="https://www.instagram.com/reel/Cxxxxxxxxx/" 
+              <input type="url" id="studio-reel-url" required placeholder="https://www.instagram.com/reel/Cxxxxxxxxx/"
                      class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-xs placeholder:text-zinc-500 focus:outline-none focus:border-pink-500" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-zinc-300 mb-1">Title *</label>
-              <input type="text" id="studio-reel-title" required placeholder="e.g. Midnight Drift Edit" 
+              <input type="text" id="studio-reel-title" required placeholder="e.g. Midnight Drift Edit"
                      class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-xs placeholder:text-zinc-500 focus:outline-none focus:border-pink-500" />
             </div>
             <div>
@@ -746,164 +793,115 @@
         </div>
       </div>
 
-      <!-- Edits Grid (Dynamically Populated from EDITS_DATA array) -->
-      <div id="edits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 max-w-6xl mx-auto">
-        <!-- Rendered by JavaScript -->
+      <!-- Edits 2-Col Archive Grid -->
+      <div id="edits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
+        <!-- Populated by JS -->
       </div>
-
-      <!-- Easy Add Banner -->
-      <div class="mt-10 sm:mt-14 p-5 sm:p-6 rounded-2xl glass-card border border-white/10 text-center sm:text-left max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
-          <div class="text-sm font-bold text-white flex items-center justify-center sm:justify-start gap-2">
-            <i data-lucide="plus-circle" class="w-4 h-4 text-pink-400"></i>
-            <span>Want to see more new cuts?</span>
-          </div>
-          <p class="text-xs text-zinc-400 mt-1">
-            New reels are posted regularly directly on Instagram.
-          </p>
-        </div>
-        <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-400 border border-pink-500/30 text-xs font-semibold whitespace-nowrap transition">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-          <span>Check @somz.frames</span>
-        </a>
-      </div>
-
     </section>
 
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
-      
-      <!-- Section Header -->
-      <div class="flex flex-col items-center text-center mb-10 sm:mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">Toolkit & Craft</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-black tracking-[-0.04em] text-white">Skills &amp; Editing <span class="font-serif font-bold tracking-[-0.02em]">Arsenal</span></h2>
-        <p class="text-zinc-400 text-sm sm:text-base max-w-xl mt-3">
-          The software, techniques, and formats I use to build dynamic video edits.
-        </p>
-        <div class="w-16 h-1 bg-gradient-to-r from-amber-500 to-purple-500 rounded-full mt-4"></div>
+    <!-- ===================================================================
+         ACT 7: ABOUT THE EDITOR + CAPCUT TOOLKIT
+         =================================================================== -->
+    <section id="about" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <!-- Camera Framing HUD Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm md:max-w-md lg:max-w-sm">
+            <div class="relative rounded-2xl glass-card p-4 sm:p-6 border border-white/10 overflow-hidden">
+              <div class="flex justify-between items-center text-[10px] font-mono text-zinc-400 mb-4 pb-2 border-b border-white/5">
+                <span class="flex items-center gap-1.5 text-red-400 font-bold">
+                  <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> REC
+                </span>
+                <span>4K · 60FPS</span>
+                <span>CAPCUT STUDIO</span>
+              </div>
+
+              <div class="min-h-[250px] sm:aspect-square w-full rounded-xl overflow-hidden relative mb-4 bg-[#0b0c12] border border-white/10 flex flex-col justify-between p-4 sm:p-5">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-[10px] text-zinc-400 font-mono">
+                    <span class="text-pink-400">MULTI-TRACK TIMELINE</span>
+                    <span>00:15:24</span>
+                  </div>
+                  <div class="h-2 rounded bg-purple-500/25 overflow-hidden flex gap-1 p-0.5">
+                    <div class="h-full bg-purple-500 rounded-sm w-1/3"></div>
+                    <div class="h-full bg-pink-500 rounded-sm w-1/4"></div>
+                    <div class="h-full bg-amber-500 rounded-sm w-1/3"></div>
+                  </div>
+                </div>
+
+                <div class="my-auto text-center py-4">
+                  <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 p-[2px] mb-3 shadow-xl shadow-pink-500/25">
+                    <div class="w-full h-full bg-[#090a10] rounded-[14px] flex items-center justify-center font-display font-extrabold text-xl text-white">SZ</div>
+                  </div>
+                  <div class="text-white font-bold text-base">Somashekar</div>
+                  <div class="text-xs text-pink-400 font-mono">@somz.frames · India</div>
+                </div>
+
+                <div class="pt-3 border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-zinc-400">
+                  <span>COLOR &amp; BEAT SYNC</span>
+                  <span>9:16 · 16:9</span>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-zinc-400 text-center font-mono">
+                "Every frame counts. Every cut has a purpose."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Narrative + Tool Arsenal -->
+        <div class="lg:col-span-7">
+          <div class="glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-white/10 space-y-5">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-purple-400">Behind The Edit</span>
+              <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">
+                Turning raw clips into <span class="font-serif italic font-bold text-amber-300">emotion in seconds.</span>
+              </h2>
+            </div>
+
+            <p class="text-zinc-300 leading-relaxed text-sm sm:text-base">
+              Hey! I'm <strong class="text-white">Somashekar</strong>, a video editor based in India sharing visual storytelling through <strong class="text-pink-400">@somz.frames</strong>. I specialize in CapCut Desktop and CapCut Mobile workflows — blending tight beat synchronization, custom speed curves, moody LUT grading, and retention pacing.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-pink-400">Primary Suite</div>
+                <div class="font-bold text-white text-sm mt-1">CapCut Desktop</div>
+                <div class="text-[11px] text-zinc-400 mt-0.5">Keyframes &amp; speed ramps</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-purple-400">Rapid Delivery</div>
+                <div class="font-bold text-white text-sm mt-1">CapCut Mobile</div>
+                <div class="text-[11px] text-zinc-400 mt-0.5">Trending cuts on the go</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-amber-400">Platforms</div>
+                <div class="font-bold text-white text-sm mt-1">Reels &amp; Shorts</div>
+                <div class="text-[11px] text-zinc-400 mt-0.5">High-bitrate vertical hooks</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <!-- Skills Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
-        
-        <!-- Category 1: Editing Software -->
-        <div class="glass-card rounded-2xl p-5 sm:p-7 border border-white/10 relative group hover:border-purple-500/40 transition duration-300">
-          <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-            <i data-lucide="monitor-play" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white mb-2">Editing Software</h3>
-          <p class="text-xs text-zinc-400 mb-6">Primary creative suite used for cutting, keyframing, and reel styling.</p>
-          
-          <ul class="space-y-3">
-            <li class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/[0.03] border border-white/10">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-pink-500 shadow-sm shadow-pink-500"></span>
-                <div class="min-w-0">
-                  <span class="text-sm font-bold text-white block">CapCut Desktop</span>
-                  <span class="text-[11px] text-zinc-400">Multi-track timeline & speed curves</span>
-                </div>
-              </div>
-              <span class="px-2 py-0.5 shrink-0 rounded text-[10px] font-mono bg-pink-500/15 text-pink-300 border border-pink-500/25 font-semibold">Primary</span>
-            </li>
-            <li class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/[0.03] border border-white/10">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-purple-400"></span>
-                <div class="min-w-0">
-                  <span class="text-sm font-bold text-white block">CapCut Mobile</span>
-                  <span class="text-[11px] text-zinc-400">Quick turnarounds & trending cuts</span>
-                </div>
-              </div>
-              <span class="px-2 py-0.5 shrink-0 rounded text-[10px] font-mono bg-purple-500/15 text-purple-300 border border-purple-500/25">Mobile</span>
-            </li>
-            <li class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/[0.03] border border-white/10">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-amber-400"></span>
-                <div class="min-w-0">
-                  <span class="text-sm font-bold text-white block">Keyframing & FX</span>
-                  <span class="text-[11px] text-zinc-400">Smooth zoom, masking & audio sync</span>
-                </div>
-              </div>
-              <span class="px-2 py-0.5 shrink-0 rounded text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/25">Mastery</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Category 2: Techniques -->
-        <div class="glass-card rounded-2xl p-5 sm:p-7 border border-white/10 relative group hover:border-pink-500/40 transition duration-300">
-          <div class="w-12 h-12 rounded-xl bg-pink-500/15 border border-pink-500/30 text-pink-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-            <i data-lucide="sliders" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white mb-2">Techniques & Style</h3>
-          <p class="text-xs text-zinc-400 mb-6">Core principles applied to keep viewers engaged frame-by-frame.</p>
-          
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg bg-pink-500/10 border border-pink-500/20 text-pink-300 text-xs font-medium">Beat Synchronization</span>
-            <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium">Dynamic Transitions</span>
-            <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-medium">Cinematic Color Grading</span>
-            <span class="px-3 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-medium">Sound FX & Audio Leveling</span>
-            <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-medium">Speed Ramping & Slow-Mo</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-zinc-300 text-xs font-medium">Motion Graphics & Typography</span>
-          </div>
-        </div>
-
-        <!-- Category 3: Platforms & Formats -->
-        <div class="glass-card rounded-2xl p-5 sm:p-7 border border-white/10 relative group hover:border-amber-500/40 transition duration-300 md:col-span-2 lg:col-span-1">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-            <i data-lucide="smartphone" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white mb-2">Platforms & Delivery</h3>
-          <p class="text-xs text-zinc-400 mb-6">Optimized dimensions, bitrates, and compression for social platforms.</p>
-          
-          <div class="space-y-3">
-            <div class="p-3 rounded-lg bg-white/[0.02] border border-white/5 flex items-center gap-3">
-              <svg class="w-5 h-5 text-pink-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-              <div>
-                <div class="text-sm font-semibold text-white">Instagram Reels</div>
-                <div class="text-[11px] text-zinc-400">9:16 vertical high-retention cuts</div>
-              </div>
-            </div>
-            <div class="p-3 rounded-lg bg-white/[0.02] border border-white/5 flex items-center gap-3">
-              <svg class="w-5 h-5 text-red-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
-              <div>
-                <div class="text-sm font-semibold text-white">YouTube Shorts</div>
-                <div class="text-[11px] text-zinc-400">Punchy hooks & crisp pacing</div>
-              </div>
-            </div>
-            <div class="p-3 rounded-lg bg-white/[0.02] border border-white/5 flex items-center gap-3">
-              <i data-lucide="video" class="w-5 h-5 text-purple-400"></i>
-              <div>
-                <div class="text-sm font-semibold text-white">High Bitrate 1080p / 4K</div>
-                <div class="text-[11px] text-zinc-400">Lossless color rendering & export</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
     </section>
 
-    <!-- CONTACT / COLLABORATION SECTION -->
-    <section id="contact" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
-      
-      <div class="relative rounded-2xl sm:rounded-3xl glass-card border border-white/10 p-5 sm:p-10 md:p-14 text-center overflow-hidden">
-        
-        <!-- Ambient Backdrop Flare -->
-        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-gradient-to-br from-purple-600/30 via-pink-600/20 to-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
-
-        <span class="text-xs font-bold uppercase tracking-widest text-pink-400 mb-2 inline-block">Work Together</span>
-        
-        <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-black tracking-[-0.04em] text-white mb-4">
-          Let's collaborate on your <span class="font-serif font-bold tracking-[-0.02em]">next reel.</span>
+    <!-- ===================================================================
+         ACT 8: LIGHT CONTACT SECTION + GEOMETRIC DISPLAY FOOTER
+         (Directly inspired by Pinterest Pin's Light Touch -> Geometric Footer)
+         =================================================================== -->
+    <section id="contact" class="bg-[#f4f2ed] text-[#090a0f] rounded-t-[28px] sm:rounded-t-[44px] pt-16 sm:pt-24 pb-14 px-4 sm:px-6 lg:px-8 reveal">
+      <div class="max-w-4xl mx-auto text-center">
+        <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#d93d12] font-bold">Work Together</span>
+        <h2 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-[-0.05em] text-[#090a0f] mt-2 leading-[0.95]">
+          GET IN <span class="font-serif italic font-bold text-[#ff4d1c]">Touch.</span>
         </h2>
-
-        <p class="text-zinc-300 text-sm sm:text-base max-w-xl mx-auto mb-8 sm:mb-10 leading-relaxed">
-          Have raw travel clips, gaming highlights, fitness footage, or product reels that need professional cuts and rhythm? Send a message and let's craft something memorable.
+        <p class="text-zinc-700 text-sm sm:text-base max-w-xl mx-auto mt-4 mb-8 leading-relaxed">
+          Have travel footage, automotive clips, event highlights, or creator reels ready for sharp cuts and rhythm? Let's craft your next edit.
         </p>
 
-        <!-- Interactive Swipe to Action Button (Inspired by Akshara) -->
-        <div class="max-w-md mx-auto mb-5 sm:mb-6">
+        <!-- Interactive Swipe to DM Pill -->
+        <div class="max-w-md mx-auto mb-5">
           <div class="swipe-button-container" id="swipeBtnContainer">
             <div class="swipe-button-track">
               <div class="swipe-button-thumb" id="swipeBtnThumb">
@@ -914,86 +912,106 @@
           </div>
         </div>
 
-        <!-- Main Action Buttons -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-md mx-auto mb-8 sm:mb-10">
-          
-          <!-- Instagram Direct Button -->
-          <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-             class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#ff4518] via-pink-600 to-purple-600 text-white font-bold text-sm shadow-xl shadow-orange-500/20 hover:shadow-orange-500/35 hover:scale-[1.02] active:scale-95 transition-all">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-            <span>DM on Instagram</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-75"></i>
+        <!-- Secondary Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-md mx-auto mb-10">
+          <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer"
+             class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#090a0f] text-white font-semibold text-sm hover:bg-zinc-800 transition active:scale-95">
+            <svg class="w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            <span>DM @somz.frames</span>
           </a>
-
-          <!-- Email Copy Button -->
-          <button id="copy-email-btn" onclick="copyEmail()" 
-                  class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl glass-card text-zinc-200 hover:text-white font-semibold text-sm hover:border-white/20 active:scale-95 transition-all">
-            <i data-lucide="mail" class="w-4 h-4 text-purple-400"></i>
+          <button id="copy-email-btn" onclick="copyEmail()"
+                  class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-black/20 bg-white text-[#090a0f] font-semibold text-sm hover:bg-black/5 transition active:scale-95 cursor-pointer">
+            <i data-lucide="mail" class="w-4 h-4 text-[#ff4d1c]"></i>
             <span id="copy-text">Copy Email</span>
           </button>
-
         </div>
 
-        <!-- Contact Placeholders -->
-        <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 text-xs text-zinc-400 pt-6 border-t border-white/5">
-          <div class="flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 shrink-0 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-            <span>Instagram: <strong class="text-zinc-200">@somz.frames</strong></span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <i data-lucide="mail" class="w-3.5 h-3.5 shrink-0 text-purple-400"></i>
-            <span>Email: <span class="text-zinc-300 font-mono break-all sm:break-normal">somashekarys01@gmail.com</span></span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0 text-emerald-400"></i>
-            <span>WhatsApp: <span class="text-zinc-300">Available on request</span></span>
-          </div>
+        <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-xs font-mono text-zinc-600 pt-6 border-t border-black/10">
+          <span>IG: <strong class="text-black">@somz.frames</strong></span>
+          <span class="break-all sm:break-normal">EMAIL: <strong class="text-black">somashekarys01@gmail.com</strong></span>
+          <span>BASE: <strong class="text-black">INDIA</strong></span>
         </div>
-
       </div>
 
+      <!-- Rounded Dark Display Footer (Modular Geometric Footer like Pinterest Pin) -->
+      <footer class="max-w-7xl mx-auto mt-12 rounded-[24px] sm:rounded-[34px] bg-[#06070a] text-white pt-10 sm:pt-14 px-5 sm:px-10 pb-8 overflow-hidden relative border border-white/10">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-400 pb-6 border-b border-white/10">
+          <span>© <span id="year">2026</span> SOMASHEKAR · SOMZ FRAMES</span>
+          <div class="flex items-center gap-4">
+            <a href="#hero" class="hover:text-white transition">BACK TO TOP ↑</a>
+            <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">INSTAGRAM ↗</a>
+          </div>
+        </div>
+
+        <!-- Oversized Geometric Wordmark -->
+        <div class="py-6 sm:py-8 text-center select-none overflow-hidden">
+          <div class="font-display font-black tracking-[-0.06em] leading-[0.88] text-[clamp(2.5rem,13vw,9.5rem)] text-transparent bg-clip-text bg-gradient-to-r from-[#f4f2ed] via-zinc-200 to-zinc-400">
+            SOMZ FRAMES
+          </div>
+        </div>
+
+        <!-- Modular Geometric Blocks Strip -->
+        <div class="grid grid-cols-5 sm:grid-cols-8 gap-2 sm:gap-3 pt-2">
+          <div class="h-6 sm:h-9 rounded-full bg-purple-500/80"></div>
+          <div class="h-6 sm:h-9 rounded-lg bg-[#ff4d1c]"></div>
+          <div class="h-6 sm:h-9 rounded-t-full bg-[#e0a938]"></div>
+          <div class="h-6 sm:h-9 rounded-lg bg-pink-500"></div>
+          <div class="h-6 sm:h-9 rounded-full bg-[#f4f2ed]"></div>
+          <div class="hidden sm:block h-9 rounded-lg bg-purple-600/80"></div>
+          <div class="hidden sm:block h-9 rounded-t-full bg-[#ff4d1c]"></div>
+          <div class="hidden sm:block h-9 rounded-lg bg-amber-300"></div>
+        </div>
+      </footer>
     </section>
 
   </main>
 
+  <!-- ===================================================================
+       CINEMA FOCUS THEATER MODAL (Click any plate / card to watch focused)
+       =================================================================== -->
+  <div id="cinemaModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/90 backdrop-blur-xl p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="cinemaModalTitle">
+    <div class="w-full max-w-4xl rounded-2xl sm:rounded-3xl bg-[#0b0c12] border border-white/15 overflow-hidden shadow-2xl flex flex-col">
+      <!-- Modal Top Header -->
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-white/10">
+        <div class="min-w-0">
+          <div id="cinemaModalMeta" class="font-mono text-[10px] uppercase tracking-widest text-amber-300">CUT 01 · CINEMATIC</div>
+          <h3 id="cinemaModalTitle" class="font-display font-bold text-sm sm:text-base text-white truncate">Reel Title</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="stepCinemaModal(-1)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer" aria-label="Previous reel">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="stepCinemaModal(1)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer" aria-label="Next reel">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="closeCinemaModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-red-500/80 text-white flex items-center justify-center transition cursor-pointer" aria-label="Close theater player">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Stage -->
+      <div id="cinemaModalStage" class="relative w-full aspect-[16/9] bg-black flex items-center justify-center overflow-hidden">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Modal Bottom Info & Scrubber -->
+      <div class="px-4 sm:px-6 py-3.5 bg-[#090a0f] border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <p id="cinemaModalDesc" class="text-xs text-zinc-400 flex-1 min-w-[200px] line-clamp-2"></p>
+        <a id="cinemaModalIgLink" href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f4f2ed] hover:bg-white text-black text-xs font-mono uppercase tracking-wider font-bold transition shrink-0">
+          <span>Watch on IG</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center justify-center sm:justify-start gap-2 px-4 py-3 rounded-xl bg-zinc-900 border border-purple-500/40 text-white text-sm shadow-2xl">
+  <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-[95] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center justify-center sm:justify-start gap-2 px-4 py-3 rounded-xl bg-zinc-900 border border-purple-500/40 text-white text-sm shadow-2xl">
     <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 text-emerald-400"></i>
     <span id="toast-message">Copied to clipboard!</span>
   </div>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-white/10 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#06070a] relative z-10 text-center sm:text-left">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-      
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 p-[1px]">
-          <div class="w-full h-full bg-zinc-950 rounded-[7px] flex items-center justify-center font-display font-bold text-xs text-white">
-            SZ
-          </div>
-        </div>
-        <div>
-          <div class="text-sm font-bold text-white">Somashekar · Somz Frames</div>
-          <div class="text-xs text-zinc-500">Video Editor & Content Creator</div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-4 text-xs text-zinc-400">
-        <span>© <span id="year">2026</span> Somz Frames. All rights reserved.</span>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-           class="p-2.5 rounded-full glass-card text-zinc-400 hover:text-pink-400 hover:border-pink-500/40 transition duration-200" title="Instagram">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-        </a>
-        <a href="#hero" class="p-2.5 rounded-full glass-card text-zinc-400 hover:text-white transition duration-200" title="Back to top">
-          <i data-lucide="arrow-up" class="w-4 h-4"></i>
-        </a>
-      </div>
-
-    </div>
-  </footer>
 
   <!-- JAVASCRIPT: DATA CONFIG & INTERACTION LOGIC -->
   <script>
@@ -1079,10 +1097,366 @@
     let isPersistentHost = false;
     let lastSyncSource = 'default';
     let lastSyncTime = 0;
-
-    // Studio Mode Detection (?studio=1 or Ctrl+Shift+S)
+    let currentCategory = 'all';
+    let currentHeroCutIdx = 0;
+    let cinemaModalIdx = 0;
+    let reelVideoObserver = null;
     let isStudioMode = new URLSearchParams(window.location.search).get('studio') === '1';
 
+    const ICON_MUTED = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>`;
+    const ICON_UNMUTED = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+
+    /* =========================================================================
+       2. HERO LIVE SHOWREEL SWITCHER & MUTE CONTROL
+       ========================================================================= */
+    function getVideoReels() {
+      const vids = EDITS_DATA.filter(r => Boolean(r.videoUrl));
+      return vids.length > 0 ? vids : DEFAULT_REELS.filter(r => Boolean(r.videoUrl));
+    }
+
+    function switchHeroCut(index) {
+      const cuts = getVideoReels();
+      if (!cuts[index]) return;
+      currentHeroCutIdx = index;
+      const vid = document.getElementById('heroShowreelVideo');
+      const label = document.getElementById('heroShowreelLabel');
+      const heroMuteBtn = document.getElementById('heroMuteBtn');
+      const item = cuts[index];
+
+      if (vid) {
+        const wasMuted = vid.muted;
+        vid.src = item.videoUrl;
+        vid.poster = item.posterUrl || '';
+        vid.muted = wasMuted;
+        vid.play().catch(() => {});
+      }
+      if (label) {
+        const cleanTitle = (item.title || '').replace(/["✨🔥😭❤️🌊🕉]/g, '').trim();
+        label.innerText = `CUT 0${index + 1} · ${cleanTitle.toUpperCase()}`;
+      }
+      if (heroMuteBtn && vid) {
+        heroMuteBtn.innerHTML = vid.muted ? ICON_MUTED : ICON_UNMUTED;
+      }
+
+      document.querySelectorAll('.hero-cut-btn').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'hero-cut-btn px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono font-bold bg-white text-black transition cursor-pointer';
+        } else {
+          btn.className = 'hero-cut-btn px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono font-semibold text-zinc-300 hover:text-white transition cursor-pointer';
+        }
+      });
+    }
+
+    function toggleHeroMute() {
+      const vid = document.getElementById('heroShowreelVideo');
+      const btn = document.getElementById('heroMuteBtn');
+      if (!vid || !btn) return;
+      const willUnmute = vid.muted;
+      if (willUnmute) {
+        document.querySelectorAll('video.reel-video').forEach(v => {
+          v.muted = true;
+          const b = v.closest('.reel-media-frame')?.querySelector('.reel-mute-btn');
+          if (b) b.innerHTML = ICON_MUTED;
+        });
+      }
+      vid.muted = !willUnmute;
+      if (vid.paused) vid.play().catch(() => {});
+      btn.innerHTML = vid.muted ? ICON_MUTED : ICON_UNMUTED;
+      btn.setAttribute('aria-label', vid.muted ? 'Unmute showreel audio' : 'Mute showreel audio');
+    }
+
+    function openHeroInCinemaModal() {
+      const cuts = getVideoReels();
+      const target = cuts[currentHeroCutIdx];
+      const globalIdx = target ? EDITS_DATA.findIndex(r => r.id === target.id) : 0;
+      openCinemaModal(globalIdx >= 0 ? globalIdx : 0);
+    }
+
+    /* =========================================================================
+       3. EXHIBITION FILMSTRIP ("DRAG / CLICK PLATES") & CINEMA FOCUS MODAL
+       ========================================================================= */
+    function renderExhibitionStrip() {
+      const strip = document.getElementById('exhibitionStrip');
+      if (!strip) return;
+
+      strip.innerHTML = EDITS_DATA.map((item, idx) => {
+        const hasVideo = Boolean(item.videoUrl);
+        const hasPoster = Boolean(item.posterUrl);
+        return `
+          <div onclick="openCinemaModal(${idx})"
+               role="button" tabindex="0"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCinemaModal(${idx})}"
+               class="snap-start shrink-0 w-[78vw] sm:w-[340px] md:w-[380px] group rounded-2xl overflow-hidden glass-card border border-white/10 hover:border-amber-400/50 transition cursor-pointer">
+            <div class="relative aspect-[16/9] bg-black overflow-hidden">
+              ${hasVideo ? `
+                <video class="strip-preview-video w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                       muted loop playsinline webkit-playsinline preload="metadata"
+                       ${hasPoster ? `poster="${item.posterUrl}"` : ''}
+                       onmouseenter="this.play().catch(()=>{})"
+                       onmouseleave="this.pause()">
+                  <source src="${item.videoUrl}" type="video/mp4" />
+                </video>
+              ` : hasPoster ? `
+                <img src="${item.posterUrl}" alt="${item.title}" loading="lazy"
+                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+              ` : `
+                <div class="w-full h-full bg-gradient-to-br from-[#191326] via-[#0b0d14] to-[#1e1017] flex flex-col items-center justify-center p-4 text-center">
+                  <div class="font-display font-black text-2xl text-white">SZ</div>
+                  <div class="font-mono text-[10px] text-amber-300 mt-1">@SOMZ.FRAMES</div>
+                </div>
+              `}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 border border-white/15 font-mono text-[10px] text-amber-300">
+                PLATE 0${idx + 1}
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/15 group-hover:bg-white text-white group-hover:text-black font-mono text-[10px] uppercase tracking-wider font-bold transition">
+                ${hasVideo ? 'Expand ▶' : 'View Plate ↗'}
+              </span>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-display font-bold text-sm text-white truncate group-hover:text-amber-300 transition">${item.title}</div>
+                <div class="font-mono text-[10px] text-zinc-400 uppercase tracking-wider mt-0.5">${item.category} · ${item.style}</div>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-zinc-300 group-hover:text-white">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function scrollExhibition(dir) {
+      const strip = document.getElementById('exhibitionStrip');
+      if (!strip) return;
+      const step = Math.min(400, strip.clientWidth * 0.8);
+      strip.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    function initExhibitionDrag() {
+      const strip = document.getElementById('exhibitionStrip');
+      if (!strip) return;
+      let isDown = false;
+      let startX = 0;
+      let scrollLeft = 0;
+
+      strip.addEventListener('mousedown', (e) => {
+        isDown = true;
+        strip.classList.add('cursor-grabbing');
+        startX = e.pageX - strip.offsetLeft;
+        scrollLeft = strip.scrollLeft;
+      });
+      strip.addEventListener('mouseleave', () => {
+        isDown = false;
+        strip.classList.remove('cursor-grabbing');
+      });
+      strip.addEventListener('mouseup', () => {
+        isDown = false;
+        strip.classList.remove('cursor-grabbing');
+      });
+      strip.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - strip.offsetLeft;
+        strip.scrollLeft = scrollLeft - (x - startX) * 1.4;
+      });
+    }
+
+    function openCinemaModal(index) {
+      const modal = document.getElementById('cinemaModal');
+      if (!modal || !EDITS_DATA.length) return;
+      cinemaModalIdx = ((index % EDITS_DATA.length) + EDITS_DATA.length) % EDITS_DATA.length;
+      const item = EDITS_DATA[cinemaModalIdx];
+
+      // Pause background hero audio while theater is open
+      const heroVid = document.getElementById('heroShowreelVideo');
+      if (heroVid) {
+        heroVid.muted = true;
+        const heroBtn = document.getElementById('heroMuteBtn');
+        if (heroBtn) heroBtn.innerHTML = ICON_MUTED;
+      }
+
+      document.getElementById('cinemaModalMeta').innerText = `PLATE 0${cinemaModalIdx + 1} · ${item.category.toUpperCase()} · ${item.style.toUpperCase()}`;
+      document.getElementById('cinemaModalTitle').innerText = item.title;
+      document.getElementById('cinemaModalDesc').innerText = item.description || '';
+      document.getElementById('cinemaModalIgLink').href = item.instagramUrl || item.reelUrl || 'https://www.instagram.com/somz.frames';
+
+      const stage = document.getElementById('cinemaModalStage');
+      if (item.videoUrl) {
+        stage.innerHTML = `
+          <video id="cinemaActiveVideo" class="w-full h-full object-contain bg-black" controls autoplay loop playsinline webkit-playsinline ${item.posterUrl ? `poster="${item.posterUrl}"` : ''}>
+            <source src="${item.videoUrl}" type="video/mp4" />
+          </video>
+        `;
+      } else if (item.posterUrl) {
+        stage.innerHTML = `
+          <img src="${item.posterUrl}" alt="${item.title}" class="w-full h-full object-cover object-center" />
+          <a href="${item.instagramUrl || item.reelUrl}" target="_blank" rel="noopener noreferrer"
+             class="absolute bottom-5 px-5 py-2.5 rounded-full bg-black/80 hover:bg-white text-white hover:text-black border border-white/25 font-mono text-xs uppercase tracking-wider font-bold transition">
+            Play Full Reel on Instagram ↗
+          </a>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="text-center p-8">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 p-[2px] mb-4">
+              <div class="w-full h-full bg-[#090a0f] rounded-[14px] flex items-center justify-center font-display font-black text-2xl text-white">SZ</div>
+            </div>
+            <div class="text-white font-bold text-lg mb-2">${item.title}</div>
+            <a href="${item.instagramUrl || item.reelUrl}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pink-600 text-white text-xs font-mono uppercase tracking-wider font-bold">
+              Open on @somz.frames ↗
+            </a>
+          </div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.__portfolioLenis) window.__portfolioLenis.stop();
+      lucide.createIcons();
+    }
+
+    function stepCinemaModal(delta) {
+      openCinemaModal(cinemaModalIdx + delta);
+    }
+
+    function closeCinemaModal() {
+      const modal = document.getElementById('cinemaModal');
+      const stage = document.getElementById('cinemaModalStage');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (stage) stage.innerHTML = '';
+      if (window.__portfolioLenis) window.__portfolioLenis.start();
+    }
+
+    document.getElementById('cinemaModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'cinemaModal') closeCinemaModal();
+    });
+
+    /* =========================================================================
+       4. INTERACTIVE CAPCUT CUT LAB ("01-04 PROCESS")
+       ========================================================================= */
+    const LAB_STAGES = [
+      {
+        title: '01 · Beat Sync Timeline',
+        fxName: 'FX · BEAT TRANSIENT LOCK',
+        fxBadge: '128 BPM EXACT SNAP',
+        pace: '12 CUTS / 15s · HIGH RETENTION',
+        note: 'Every edit begins by mapping beat transients on the CapCut audio waveform, placing visual motion shifts strictly on percussive accents.',
+        sampleIdx: 1
+      },
+      {
+        title: '02 · Speed Ramps & Keyframes',
+        fxName: 'FX · VELOCITY CURVE',
+        fxBadge: '0.4x → 4.5x OPTICAL FLOW',
+        pace: 'SMOOTH MOTION BLUR',
+        note: 'Custom ease-in/out speed curves bridge high-speed whip pans into crisp slow-motion hero frames without jarring stutters.',
+        sampleIdx: 0
+      },
+      {
+        title: '03 · Cinematic Color & Mood',
+        fxName: 'FX · LUT + TONAL GRADE',
+        fxBadge: 'REC.709 · WARM OBSIDIAN',
+        pace: 'CONSISTENT SKIN & SKY',
+        note: 'Selective shadow lift, subtle halation glow, and warm ember highlights give smartphone and camera clips unified film contrast.',
+        sampleIdx: 2
+      },
+      {
+        title: '04 · Sound Design & SFX Layering',
+        fxName: 'FX · RISERS + SUB IMPACTS',
+        fxBadge: '-14 LUFS REEL MASTER',
+        pace: '3-LAYER AUDIO BED',
+        note: 'Targeted risers, swoosh transitions, and subtle ambient textures pull viewers through every cut from first frame to loop.',
+        sampleIdx: 1
+      }
+    ];
+    let currentLabStage = 0;
+    let currentLabMode = 'final';
+
+    function selectProcessStage(idx) {
+      currentLabStage = idx;
+      document.querySelectorAll('.process-row').forEach((row, i) => {
+        const num = row.querySelector('span.font-mono');
+        if (i === idx) {
+          row.classList.add('is-active');
+          if (num) num.classList.replace('text-zinc-400', 'text-[#ff4d1c]');
+        } else {
+          row.classList.remove('is-active');
+          if (num) num.classList.replace('text-[#ff4d1c]', 'text-zinc-400');
+        }
+      });
+      renderLabPanel();
+    }
+
+    function setLabMode(mode) {
+      currentLabMode = mode;
+      renderLabPanel();
+    }
+
+    function renderLabPanel() {
+      const stage = LAB_STAGES[currentLabStage] || LAB_STAGES[0];
+      const titleEl = document.getElementById('labStageTitle');
+      const fxNameEl = document.getElementById('labFxTrackName');
+      const fxBadgeEl = document.getElementById('labFxBadge');
+      const paceEl = document.getElementById('labPaceMetric');
+      const noteEl = document.getElementById('labStageNote');
+      const playhead = document.getElementById('simPlayhead');
+      const track = document.getElementById('labVideoTrack');
+      const btnFinal = document.getElementById('btnModeFinal');
+      const btnRaw = document.getElementById('btnModeRaw');
+
+      if (titleEl) titleEl.innerText = stage.title;
+      if (fxNameEl) fxNameEl.innerText = stage.fxName;
+      if (noteEl) noteEl.innerText = currentLabMode === 'final'
+        ? stage.note
+        : 'Raw unedited footage lacks rhythmic trim, sound risers, or tonal balance — watch how 12 targeted CapCut cuts transform engagement.';
+
+      if (currentLabMode === 'final') {
+        if (fxBadgeEl) fxBadgeEl.innerText = stage.fxBadge;
+        if (paceEl) {
+          paceEl.innerText = stage.pace;
+          paceEl.className = 'text-emerald-400';
+        }
+        if (playhead) playhead.classList.remove('is-raw');
+        if (track) {
+          track.innerHTML = `
+            <div class="h-full flex-[2] rounded bg-gradient-to-r from-purple-600 to-pink-500"></div>
+            <div class="h-full flex-[1] rounded bg-gradient-to-r from-pink-500 to-orange-500"></div>
+            <div class="h-full flex-[1.5] rounded bg-gradient-to-r from-amber-500 to-orange-500"></div>
+            <div class="h-full flex-[1] rounded bg-gradient-to-r from-purple-500 to-indigo-500"></div>
+            <div class="h-full flex-[2] rounded bg-gradient-to-r from-pink-600 to-rose-500"></div>
+          `;
+        }
+        if (btnFinal) btnFinal.className = 'px-3 py-1 rounded-full bg-white text-black font-bold transition cursor-pointer';
+        if (btnRaw) btnRaw.className = 'px-3 py-1 rounded-full text-zinc-300 hover:text-white transition cursor-pointer';
+      } else {
+        if (fxBadgeEl) fxBadgeEl.innerText = 'NO CURVES / FLAT LOG';
+        if (paceEl) {
+          paceEl.innerText = '1 UNCUT CLIP · SLOW DROP-OFF';
+          paceEl.className = 'text-zinc-400';
+        }
+        if (playhead) playhead.classList.add('is-raw');
+        if (track) {
+          track.innerHTML = `<div class="h-full w-full rounded bg-zinc-700/80"></div>`;
+        }
+        if (btnRaw) btnRaw.className = 'px-3 py-1 rounded-full bg-white text-black font-bold transition cursor-pointer';
+        if (btnFinal) btnFinal.className = 'px-3 py-1 rounded-full text-zinc-300 hover:text-white transition cursor-pointer';
+      }
+    }
+
+    function openSampleFromStage() {
+      const stage = LAB_STAGES[currentLabStage] || LAB_STAGES[0];
+      openCinemaModal(stage.sampleIdx || 0);
+    }
+
+    /* =========================================================================
+       5. CREATOR STUDIO & AUTO-SYNC (/api/reels + reels.json)
+       ========================================================================= */
     function updateSyncStatusBadge(source, autoSyncEnabled) {
       const badge = document.getElementById('studio-sync-status');
       if (!badge) return;
@@ -1114,19 +1488,6 @@
         } catch (e) {}
       }
     }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 's') {
-        e.preventDefault();
-        isStudioMode = !isStudioMode;
-        const panel = document.getElementById('creator-studio-panel');
-        if (panel) {
-          panel.classList.toggle('hidden', !isStudioMode);
-          if (isStudioMode) initStudioMode();
-        }
-        renderEdits(currentCategory);
-      }
-    });
 
     function switchStudioTab(tab) {
       const pAuto = document.getElementById('studio-pane-autosync');
@@ -1198,6 +1559,7 @@
             if (mapped.length > 0) {
               EDITS_DATA = mapped;
               renderEdits(currentCategory);
+              renderExhibitionStrip();
               updateSyncStatusBadge('behold (preview)', true);
               showToast('Previewing live feed! Add BEHOLD_FEED_URL in Vercel Env Vars to make it permanent.');
               return;
@@ -1225,11 +1587,12 @@
           const data = await res.json();
           EDITS_DATA = data.reels;
           renderEdits(currentCategory);
+          renderExhibitionStrip();
           e.target.reset();
           showToast('Reel published to portfolio!');
         } else {
           const errData = await res.json().catch(() => ({}));
-          showToast(errData.error || 'Cannot write to disk on Vercel. Use Behold Auto-Sync or update reels.json.');
+          showToast(errData.error || 'Cannot write to disk on Vercel. Use Behold Auto-Sync.');
         }
       } catch (err) {
         showToast('Error publishing reel.');
@@ -1244,10 +1607,10 @@
           const data = await res.json();
           EDITS_DATA = data.reels;
           renderEdits(currentCategory);
+          renderExhibitionStrip();
           showToast('Reel removed.');
         } else {
-          const errData = await res.json().catch(() => ({}));
-          showToast(errData.error || 'Cannot delete on read-only Vercel deployment.');
+          showToast('Cannot delete on read-only deployment.');
         }
       } catch (err) {
         showToast('Failed to remove reel.');
@@ -1259,14 +1622,12 @@
       return normalize(nextReels) !== normalize(EDITS_DATA);
     }
 
-    // Automatic Reel Ingestion & Sync (Vercel API / Local Server / Behold Feed / reels.json)
     async function loadReelsAutomatically(showFeedback = false) {
       lastSyncTime = Date.now();
       let fetchedReels = null;
       let syncSource = 'reels.json';
       let autoSyncEnabled = false;
 
-      // 1. Try /api/reels (Vercel Serverless Function or local server.js)
       try {
         const res = await fetch('/api/reels', { cache: 'no-store' });
         if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) {
@@ -1280,7 +1641,6 @@
         }
       } catch (e) {}
 
-      // 2. Static fallback: reels.json
       if (!fetchedReels) {
         try {
           const res2 = await fetch('reels.json', { cache: 'no-store' });
@@ -1300,55 +1660,31 @@
       if (fetchedReels && reelsListChanged(fetchedReels)) {
         EDITS_DATA = fetchedReels;
         renderEdits(currentCategory);
+        renderExhibitionStrip();
         if (showFeedback) showToast(`Synced ${fetchedReels.length} reels (${syncSource})`);
       } else if (showFeedback) {
         showToast(`Up to date (${syncSource})`);
       }
     }
 
-    // Periodically check for newly uploaded projects/reels when tab is active
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && Date.now() - lastSyncTime > 60000) {
-        loadReelsAutomatically(false);
-      }
-    });
-    setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        loadReelsAutomatically(false);
-      }
-    }, 120000);
-
-    // Clean up any obsolete manual local storage entries
-    try {
-      localStorage.removeItem('somz_saved_reels');
-    } catch(e) {}
-
-    /* Helper: Extract Instagram Reel Embed URL */
-    function getInstagramEmbedUrl(url) {
-      if (!url) return null;
-      const match = url.match(/instagram\.com\/(?:reel|p)\/([a-zA-Z0-9_-]+)/);
-      if (match && match[1]) {
-        return `https://www.instagram.com/reel/${match[1]}/embed/`;
-      }
-      return null;
-    }
-
     /* =========================================================================
-       2. RENDER REAL REELS CARDS (CLEAN NATIVE VIDEO AUTOPLAY LIKE ROVERA)
+       6. ARCHIVE GRID RENDERING (16:9 Native Video + Theater Focus)
        ========================================================================= */
-    const editsGrid = document.getElementById('edits-grid');
-    let currentCategory = 'all';
-    let reelVideoObserver = null;
-
-    const ICON_MUTED = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>`;
-    const ICON_UNMUTED = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
-
     function toggleReelMute(btn) {
       const frame = btn.closest('.reel-media-frame');
       const video = frame ? frame.querySelector('video.reel-video') : null;
       if (!video) return;
 
       const willUnmute = video.muted;
+      if (willUnmute) {
+        const heroVid = document.getElementById('heroShowreelVideo');
+        if (heroVid) {
+          heroVid.muted = true;
+          const heroBtn = document.getElementById('heroMuteBtn');
+          if (heroBtn) heroBtn.innerHTML = ICON_MUTED;
+        }
+      }
+
       document.querySelectorAll('video.reel-video').forEach(v => {
         if (v !== video) {
           v.muted = true;
@@ -1361,17 +1697,13 @@
       });
 
       video.muted = !willUnmute;
-      if (willUnmute && video.paused) {
-        video.play().catch(() => {});
-      }
+      if (willUnmute && video.paused) video.play().catch(() => {});
       btn.innerHTML = video.muted ? ICON_MUTED : ICON_UNMUTED;
       btn.setAttribute('aria-label', video.muted ? 'Unmute reel audio' : 'Mute reel audio');
     }
 
     function initReelVideoAutoplay() {
-      if (reelVideoObserver) {
-        reelVideoObserver.disconnect();
-      }
+      if (reelVideoObserver) reelVideoObserver.disconnect();
       const videos = document.querySelectorAll('video.reel-video');
       if (videos.length === 0) return;
 
@@ -1390,8 +1722,11 @@
     }
 
     function renderEdits(category = 'all') {
-      const filtered = category === 'all' 
-        ? EDITS_DATA 
+      const editsGrid = document.getElementById('edits-grid');
+      if (!editsGrid) return;
+
+      const filtered = category === 'all'
+        ? EDITS_DATA
         : EDITS_DATA.filter(item => {
             if (Array.isArray(item.categories)) {
               return item.categories.some(c => c.toLowerCase() === category.toLowerCase());
@@ -1402,12 +1737,9 @@
       if (filtered.length === 0) {
         editsGrid.innerHTML = `
           <div class="col-span-full py-16 text-center glass-card rounded-2xl border border-white/10 p-8">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-500/15 text-pink-400 flex items-center justify-center mb-3">
-              <i data-lucide="film" class="w-7 h-7"></i>
-            </div>
-            <h4 class="text-white font-bold text-lg mb-1">More Reels Coming Soon</h4>
+            <h4 class="text-white font-bold text-lg mb-1">More Cuts Coming Soon</h4>
             <p class="text-zinc-400 text-xs mb-4">New visual cuts and reels are posted regularly on Instagram.</p>
-            <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold">
+            <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pink-600 text-white text-xs font-semibold">
               <span>Watch on @somz.frames ↗</span>
             </a>
           </div>
@@ -1416,16 +1748,29 @@
         return;
       }
 
-      editsGrid.innerHTML = filtered.map(item => {
+      editsGrid.innerHTML = filtered.map((item, idx) => {
         const hasVideo = Boolean(item.videoUrl);
         const hasPoster = Boolean(item.posterUrl);
+        const globalIndex = EDITS_DATA.findIndex(r => r.id === item.id);
+        const displayIdx = String(idx + 1).padStart(2, '0');
 
-      return `
-          <div class="edit-card group glass-card rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 flex flex-col transition-all duration-300 md:hover:-translate-y-1 hover:border-pink-500/40 shadow-2xl">
-            
-            <!-- Clean Full-Bleed 16:9 Native Video Showcase Frame (Rovera Style) -->
-            <div class="reel-media-frame relative w-full aspect-[16/9] overflow-hidden bg-black rounded-t-2xl sm:rounded-t-3xl border-b border-white/5">
-              
+        return `
+          <article class="edit-card group glass-card rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 flex flex-col">
+            <!-- Top Editorial Card Bar (Pinterest Numbered Project Rhythm) -->
+            <div class="px-4 sm:px-5 py-3 border-b border-white/5 flex items-center justify-between gap-2 bg-white/[0.02]">
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono text-xs font-bold text-amber-300">${displayIdx}</span>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-400">${item.category}</span>
+              </div>
+              <button type="button" onclick="openCinemaModal(${globalIndex >= 0 ? globalIndex : idx})"
+                      class="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-zinc-300 hover:text-white transition cursor-pointer">
+                <span>Theater</span>
+                <i data-lucide="maximize-2" class="w-3 h-3"></i>
+              </button>
+            </div>
+
+            <!-- 16:9 Cinema Stage -->
+            <div class="reel-media-frame relative w-full aspect-[16/9] overflow-hidden bg-black border-b border-white/5">
               ${hasVideo ? `
                 <video class="reel-video w-full h-full object-cover object-center cursor-pointer"
                        loop muted playsinline webkit-playsinline preload="metadata"
@@ -1434,49 +1779,37 @@
                   <source src="${item.videoUrl}" type="video/mp4" />
                 </video>
               ` : hasPoster ? `
-                <img src="${item.posterUrl}"
-                     alt="${item.title}"
-                     loading="lazy"
+                <img src="${item.posterUrl}" alt="${item.title}" loading="lazy"
                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
               ` : `
-                <div class="w-full h-full bg-gradient-to-br from-[#161224] via-[#0b0d14] to-[#1a0f1c] flex flex-col items-center justify-center p-4 sm:p-6 text-center">
-                  <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 p-[2px] mb-3 sm:mb-4 shadow-xl shadow-pink-500/20">
-                    <div class="w-full h-full bg-[#090a0f] rounded-[14px] flex items-center justify-center font-display font-black text-xl sm:text-2xl text-white">SZ</div>
+                <div class="w-full h-full bg-gradient-to-br from-[#161224] via-[#0b0d14] to-[#1a0f1c] flex flex-col items-center justify-center p-4 text-center">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 p-[2px] mb-3">
+                    <div class="w-full h-full bg-[#090a0f] rounded-[10px] flex items-center justify-center font-display font-black text-xl text-white">SZ</div>
                   </div>
-                  <div class="font-display font-bold text-white text-sm sm:text-base mb-1 line-clamp-1">${item.title}</div>
-                  <div class="font-mono text-[11px] text-zinc-400">@somz.frames</div>
+                  <div class="font-display font-bold text-white text-sm line-clamp-1">${item.title}</div>
+                  <div class="font-mono text-[10px] text-zinc-400">@somz.frames</div>
                 </div>
               `}
 
-              <!-- Subtle Bottom Gradient Vignette -->
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none"></div>
-
-              <!-- Top-Right Glass Format Badge -->
-              <span class="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-10 px-2.5 sm:px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] uppercase tracking-wider font-medium pointer-events-none">
-                16:9 · ${item.category}
-              </span>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none"></div>
 
               ${hasVideo ? `
-                <!-- Bottom-Right Circular Mute/Unmute Toggle (Rovera Style, >=44px mobile touch target) -->
-                <button type="button"
-                        onclick="toggleReelMute(this)"
-                        aria-label="Unmute reel audio"
-                        class="reel-mute-btn absolute bottom-3 right-3 sm:bottom-3.5 sm:right-3.5 z-20 w-11 h-11 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-black/65 hover:bg-black/85 backdrop-blur-md border border-white/20 text-amber-400 transition-all shadow-xl cursor-pointer hover:border-amber-400 hover:scale-105 active:scale-95">
+                <button type="button" onclick="toggleReelMute(this)" aria-label="Unmute reel audio"
+                        class="reel-mute-btn absolute bottom-3 right-3 z-20 w-11 h-11 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-black/70 hover:bg-black/90 backdrop-blur-md border border-white/25 text-amber-400 transition shadow-xl cursor-pointer hover:border-amber-400 active:scale-95">
                   ${ICON_MUTED}
                 </button>
               ` : `
                 <a href="${item.instagramUrl || item.reelUrl}" target="_blank" rel="noopener noreferrer"
-                   class="absolute bottom-3 right-3 sm:bottom-3.5 sm:right-3.5 z-20 px-3.5 py-2 sm:py-1.5 rounded-full bg-black/65 hover:bg-black/90 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] uppercase tracking-wider transition-all hover:border-pink-400">
+                   class="absolute bottom-3 right-3 z-20 px-3.5 py-2 sm:py-1.5 rounded-full bg-black/70 hover:bg-white text-white hover:text-black backdrop-blur-md border border-white/20 font-mono text-[10px] uppercase tracking-wider font-bold transition">
                   Play on IG ↗
                 </a>
               `}
-
             </div>
 
-            <!-- Card Body Details (Clean & Minimal) -->
+            <!-- Card Metadata Body -->
             <div class="p-4 sm:p-5 flex flex-col flex-grow justify-between bg-[#0a0b10]">
               <div>
-                <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-orange-400 transition-colors">
+                <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-[#ff5c28] transition-colors">
                   ${item.title}
                 </h3>
                 <p class="text-xs text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed">
@@ -1484,12 +1817,11 @@
                 </p>
               </div>
 
-              <!-- Action Row -->
-              <div class="pt-3.5 sm:pt-4 mt-3.5 sm:mt-4 border-t border-white/5 flex flex-wrap items-center justify-between gap-2">
+              <div class="pt-3.5 mt-3.5 border-t border-white/5 flex flex-wrap items-center justify-between gap-2">
                 <span class="text-[11px] font-mono text-zinc-500 flex-1 min-w-0 truncate">${item.style}</span>
                 <div class="flex items-center gap-2 shrink-0">
-                  <a href="${item.instagramUrl || item.reelUrl}" target="_blank" rel="noopener noreferrer" 
-                     class="inline-flex items-center gap-1.5 py-2 px-4 rounded-full bg-white/10 hover:bg-white text-white hover:text-black text-xs font-semibold transition-all">
+                  <a href="${item.instagramUrl || item.reelUrl}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1.5 py-2 px-4 rounded-full bg-white/10 hover:bg-white text-white hover:text-black text-xs font-semibold transition">
                     <span>Watch</span>
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                   </a>
@@ -1500,10 +1832,8 @@
                   ` : ''}
                 </div>
               </div>
-
             </div>
-
-          </div>
+          </article>
         `;
       }).join('');
 
@@ -1515,112 +1845,64 @@
       });
     }
 
-    // Filter Buttons Interaction
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('bg-white', 'text-black', 'shadow-lg');
-          b.classList.add('glass-card', 'text-zinc-400');
-        });
-        btn.classList.remove('glass-card', 'text-zinc-400');
-        btn.classList.add('bg-white', 'text-black', 'shadow-lg');
-
-        currentCategory = btn.getAttribute('data-category');
-        renderEdits(currentCategory);
-      });
-    });
-
     /* =========================================================================
-       4. CINEMATIC INITIAL INTRO LOADER & HERO ENTRANCE (Like Akshara)
+       7. INITIAL INTRO, UNIFIED LENIS SCROLL & ANIMATED COUNTERS
        ========================================================================= */
     function initInitialLoader() {
       const loader = document.getElementById('initialPageLoader');
       const progressBar = document.getElementById('loaderProgressBar');
       if (!loader) return;
 
-      // Animate progress bar
       setTimeout(() => {
         if (progressBar) progressBar.style.width = '100%';
-      }, 100);
+      }, 80);
 
-      // Dismiss loader after short dramatic pause
       setTimeout(() => {
         if (typeof gsap !== 'undefined') {
           gsap.to(loader, {
             opacity: 0,
-            scale: 1.04,
-            duration: 0.6,
-            ease: "power2.inOut",
+            scale: 1.03,
+            duration: 0.55,
+            ease: 'power2.inOut',
             onComplete: () => {
               loader.style.display = 'none';
               triggerHeroEntrance();
             }
           });
         } else {
-          loader.classList.add('opacity-0', 'pointer-events-none');
-          setTimeout(() => { loader.style.display = 'none'; }, 600);
+          loader.style.display = 'none';
           triggerHeroEntrance();
         }
-      }, 800);
+      }, 650);
     }
 
     function triggerHeroEntrance() {
       if (typeof gsap === 'undefined') return;
-
-      // Staggered words animation for headline
       gsap.from('#hero-headline .hero-word', {
-        y: 45,
+        y: 36,
         opacity: 0,
-        filter: 'blur(8px)',
-        duration: 1.1,
+        duration: 0.9,
         stagger: 0.08,
         ease: 'power3.out'
       });
-
-      gsap.from('#hero-status-pill', {
-        scale: 0.85,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'back.out(1.7)'
-      });
-
       gsap.from('#hero-subheadline', {
-        y: 25,
+        y: 18,
         opacity: 0,
-        duration: 0.9,
-        delay: 0.25,
+        duration: 0.75,
+        delay: 0.2,
         ease: 'power2.out'
       });
-
-      gsap.from('#hero-ctas', {
-        y: 20,
-        opacity: 0,
-        duration: 0.9,
-        delay: 0.4,
-        ease: 'power2.out'
-      });
-    }
-
-    /* =========================================================================
-       5 & 6. UNIFIED SCROLL TIMELINE, PARALLAX, LENIS & VIEWPORT-ADAPTIVE BG MOTION
-       ========================================================================= */
-    function initScrollProgressTimeline() {
-      // Handled inside unified scroll loop (initSmoothLenisAndScrollBg)
-    }
-
-    function initHeroParallaxScroll() {
-      // Handled inside unified scroll loop (initSmoothLenisAndScrollBg)
     }
 
     function updateNavbarScrollspy(scrollY) {
       const navLinks = document.querySelectorAll('.nav-link');
-      const sectionIds = ['about', 'edits', 'skills', 'contact'];
+      const sectionIds = ['exhibition', 'process', 'edits', 'about'];
       let current = '';
 
       for (const id of sectionIds) {
         const section = document.getElementById(id);
         if (!section) continue;
-        const sectionTop = section.offsetTop - 130;
+        const sectionTop = section.offsetTop - 140;
         const sectionHeight = section.offsetHeight;
         if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
           current = id;
@@ -1643,12 +1925,8 @@
       const purpleGlow = document.getElementById('ambientPurpleGlow');
       const amberGlow = document.getElementById('ambientAmberGlow');
       const grid = document.getElementById('bgGridParallax');
-      const tlLeft = document.getElementById('bgTimelineLeft');
-      const tlRight = document.getElementById('bgTimelineRight');
       const timeline = document.getElementById('scrollProgressTimeline');
-      const heroContent = document.getElementById('hero-content');
 
-      // Initialize Lenis silky inertia scroll (native momentum on touch devices, smooth lerp on wheel)
       let lenis = null;
       if (typeof Lenis !== 'undefined') {
         lenis = new Lenis({
@@ -1658,7 +1936,6 @@
         });
         window.__portfolioLenis = lenis;
 
-        // Anchor links use Lenis smooth scroll with dynamic navbar offset
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
           anchor.addEventListener('click', (e) => {
             const href = anchor.getAttribute('href');
@@ -1684,55 +1961,34 @@
         const vh = window.innerHeight || 800;
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
         const p = Math.min(1, Math.max(0, scrollY / maxScroll));
-        // Scale horizontal travel proportionally on narrow phones/tablets so artwork stays centered cleanly
         const vwScale = Math.min(1, Math.max(0.28, vw / 1200));
 
-        if (timeline) {
-          timeline.style.width = (p * 100).toFixed(2) + '%';
-        }
-
-        if (heroContent) {
-          if (scrollY < vh) {
-            const heroProg = scrollY / vh;
-            const shiftY = heroProg * (vw < 640 ? 22 : 46);
-            heroContent.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0)`;
-            heroContent.style.opacity = `${Math.max(0.35, 1 - heroProg * 0.5).toFixed(3)}`;
-          } else {
-            heroContent.style.transform = 'translate3d(0, 0px, 0)';
-            heroContent.style.opacity = '1';
-          }
-        }
+        if (timeline) timeline.style.width = (p * 100).toFixed(2) + '%';
 
         if (wrap) {
-          const wx = (Math.sin(p * Math.PI * 2) * 120 + (p - 0.5) * 40) * vwScale;
-          const wy = (0.5 - p) * (vw < 640 ? 90 : 140);
-          const wrot = -4 + Math.sin(p * Math.PI * 1.5) * 8;
-          const wscale = 0.95 + Math.sin(p * Math.PI) * 0.18;
+          const wx = (Math.sin(p * Math.PI * 2) * 110 + (p - 0.5) * 35) * vwScale;
+          const wy = (0.5 - p) * (vw < 640 ? 85 : 135);
+          const wrot = -4 + Math.sin(p * Math.PI * 1.5) * 7;
+          const wscale = 0.94 + Math.sin(p * Math.PI) * 0.16;
           wrap.style.transform = `translate3d(${wx.toFixed(1)}px, ${wy.toFixed(1)}px, 0) rotate(${wrot.toFixed(2)}deg) scale(${wscale.toFixed(3)})`;
         }
         if (redGlow) {
-          const rx = Math.sin(p * Math.PI * 1.4) * 200 * vwScale;
-          const ry = p * 280 * Math.max(0.6, vwScale);
+          const rx = Math.sin(p * Math.PI * 1.4) * 180 * vwScale;
+          const ry = p * 260 * Math.max(0.6, vwScale);
           redGlow.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
         }
         if (purpleGlow) {
-          const px = -Math.sin(p * Math.PI * 1.3) * 180 * vwScale;
-          const py = (0.5 - p) * 240 * Math.max(0.6, vwScale);
+          const px = -Math.sin(p * Math.PI * 1.3) * 170 * vwScale;
+          const py = (0.5 - p) * 230 * Math.max(0.6, vwScale);
           purpleGlow.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
         }
         if (amberGlow) {
-          const ax = Math.cos(p * Math.PI * 1.2) * 150 * vwScale;
-          const ay = -p * 220 * Math.max(0.6, vwScale);
+          const ax = Math.cos(p * Math.PI * 1.2) * 140 * vwScale;
+          const ay = -p * 200 * Math.max(0.6, vwScale);
           amberGlow.style.transform = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 0)`;
         }
         if (grid) {
           grid.style.transform = `translate3d(0, ${(-p * 80).toFixed(1)}px, 0)`;
-        }
-        if (tlLeft) {
-          tlLeft.style.transform = `translate3d(0, ${(-p * 65).toFixed(1)}px, 0)`;
-        }
-        if (tlRight) {
-          tlRight.style.transform = `translate3d(0, ${(p * 65).toFixed(1)}px, 0)`;
         }
 
         if (Math.abs(scrollY - lastSpyY) >= 24) {
@@ -1748,9 +2004,7 @@
         });
 
         if (typeof gsap !== 'undefined') {
-          gsap.ticker.add((time) => {
-            lenis.raf(time * 1000);
-          });
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
           gsap.ticker.lagSmoothing(0);
         } else {
           function raf(time) {
@@ -1761,7 +2015,6 @@
         }
       }
 
-      // Passive native scroll fallback (guarantees touch devices / browsers without Lenis wheel stay synced)
       window.addEventListener('scroll', () => {
         applyScrollFrame(window.pageYOffset || document.documentElement.scrollTop || 0);
       }, { passive: true });
@@ -1782,20 +2035,15 @@
       applyScrollFrame(window.pageYOffset || 0);
     }
 
-    function initScrollBgMotion() {
-      initSmoothLenisAndScrollBg();
-    }
-
     function initCinematicScrollEffects() {
       if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
       gsap.registerPlugin(ScrollTrigger);
 
-      // Scrub the Manifesto ("TRUST the PROCESS") banner smoothly on scroll
       const manifestoImg = document.getElementById('manifestoParallaxImg');
       if (manifestoImg) {
         const isSmallViewport = window.innerWidth < 640;
         gsap.fromTo(manifestoImg,
-          { scale: isSmallViewport ? 1.12 : 1.24, yPercent: isSmallViewport ? -5 : -9 },
+          { scale: isSmallViewport ? 1.12 : 1.22, yPercent: isSmallViewport ? -5 : -8 },
           {
             scale: 1.0,
             yPercent: isSmallViewport ? 3 : 6,
@@ -1810,24 +2058,31 @@
         );
       }
 
-      // Stagger Skills cards on scroll into view
-      gsap.from('#skills .glass-card', {
-        y: 28,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '#skills',
-          start: 'top 92%',
-          once: true
-        }
+      // Animate dot-grid stat counters (ROVERA inspired)
+      document.querySelectorAll('.counter-num').forEach(el => {
+        const target = parseInt(el.getAttribute('data-target') || '0', 10);
+        const pad = parseInt(el.getAttribute('data-pad') || '0', 10);
+        if (!target) return;
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 1.2,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 92%',
+            once: true
+          },
+          onUpdate: () => {
+            const rounded = Math.round(obj.val);
+            el.innerText = pad > 0 ? String(rounded).padStart(pad, '0') : String(rounded);
+          }
+        });
       });
     }
 
     /* =========================================================================
-       7. INTERACTIVE SWIPE BUTTON (Unified Pointer Events for Touch & Desktop)
+       8. INTERACTIVE SWIPE TO DM BUTTON
        ========================================================================= */
     function initSwipeButton() {
       const container = document.getElementById('swipeBtnContainer');
@@ -1837,7 +2092,6 @@
 
       let isDragging = false;
       let startX = 0;
-      let currentX = 0;
       let activePointerId = null;
 
       function getMaxDrag() {
@@ -1857,7 +2111,6 @@
         isDragging = true;
         activePointerId = e.pointerId;
         startX = e.clientX;
-        currentX = 0;
         thumb.style.transition = 'none';
         if (thumb.setPointerCapture) {
           try { thumb.setPointerCapture(e.pointerId); } catch (_) {}
@@ -1870,7 +2123,6 @@
         let x = e.clientX - startX;
         if (x < 0) x = 0;
         if (x > maxDrag) x = maxDrag;
-        currentX = x;
 
         thumb.style.transform = `translate3d(${x}px, 0, 0)`;
         if (text && maxDrag > 0) {
@@ -1886,8 +2138,7 @@
             text.innerText = 'Opening Instagram ✓';
             text.style.opacity = '1';
           }
-          showToast("Redirecting to @somz.frames...");
-          // Open synchronously during gesture so iOS/Android browsers do not block popup
+          showToast('Redirecting to @somz.frames...');
           const win = window.open('https://www.instagram.com/somz.frames', '_blank', 'noopener,noreferrer');
           if (!win) {
             window.location.href = 'https://www.instagram.com/somz.frames';
@@ -1900,75 +2151,12 @@
         }
       });
 
-      thumb.addEventListener('pointerup', () => {
-        if (isDragging) resetThumb();
-      });
-
-      thumb.addEventListener('pointercancel', () => {
-        if (isDragging) resetThumb();
-      });
+      thumb.addEventListener('pointerup', () => { if (isDragging) resetThumb(); });
+      thumb.addEventListener('pointercancel', () => { if (isDragging) resetThumb(); });
     }
 
     /* =========================================================================
-       8. 3D CARD PERSPECTIVE TILT
-       ========================================================================= */
-    function init3DCardTilt() {
-      // Only on desktop pointer devices
-      if (window.matchMedia('(pointer: coarse)').matches) return;
-
-      const cards = document.querySelectorAll('.glass-card');
-      cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-          card.style.transform = `perspective(1000px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-4px)`;
-        });
-
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)`;
-        });
-      });
-    }
-
-    /* =========================================================================
-       9. CINEMATIC CUSTOM CURSOR (Desktop Only)
-       ========================================================================= */
-    function initCustomCursor() {
-      if (window.matchMedia('(pointer: coarse)').matches) return;
-
-      const dot = document.getElementById('customCursorDot');
-      const ring = document.getElementById('customCursorRing');
-      if (!dot || !ring) return;
-
-      let mouseX = 0, mouseY = 0;
-      let ringX = 0, ringY = 0;
-
-      window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-      });
-
-      function renderCursor() {
-        ringX += (mouseX - ringX) * 0.15;
-        ringY += (mouseY - ringY) * 0.15;
-        ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
-        requestAnimationFrame(renderCursor);
-      }
-      requestAnimationFrame(renderCursor);
-
-      // Interactive hover targets
-      const targets = document.querySelectorAll('a, button, input, .edit-card, .swipe-button-thumb');
-      targets.forEach(t => {
-        t.addEventListener('mouseenter', () => ring.classList.add('active'));
-        t.addEventListener('mouseleave', () => ring.classList.remove('active'));
-      });
-    }
-
-    /* =========================================================================
-       10. MOBILE MENU TOGGLE & ACCESSIBILITY
+       9. MOBILE MENU, KEYBOARD SHORTCUTS, CLIPBOARD & FILTER LISTENERS
        ========================================================================= */
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -2001,29 +2189,42 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMobileMenu();
+      if (e.key === 'Escape') {
+        closeMobileMenu();
+        closeCinemaModal();
+      }
+      const modal = document.getElementById('cinemaModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') stepCinemaModal(1);
+        if (e.key === 'ArrowLeft') stepCinemaModal(-1);
+      }
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        isStudioMode = !isStudioMode;
+        const panel = document.getElementById('creator-studio-panel');
+        if (panel) {
+          panel.classList.toggle('hidden', !isStudioMode);
+          if (isStudioMode) initStudioMode();
+        }
+        renderEdits(currentCategory);
+      }
     });
 
-    /* =========================================================================
-       11. SCROLL REVEAL OBSERVER
-       ========================================================================= */
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider font-medium transition glass-card text-zinc-300 hover:text-white';
+        });
+        btn.className = 'filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider font-bold transition bg-[#f4f2ed] text-[#06070a]';
+        currentCategory = btn.getAttribute('data-category');
+        renderEdits(currentCategory);
       });
-    }, { threshold: 0.01 });
+    });
 
-    reveals.forEach(el => observer.observe(el));
-
-    /* =========================================================================
-       12. COPY EMAIL CLIPBOARD & TOAST
-       ========================================================================= */
     function showToast(message) {
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
       toastMsg.innerText = message;
       toast.classList.remove('translate-y-24', 'opacity-0');
       setTimeout(() => {
@@ -2032,36 +2233,48 @@
     }
 
     function copyEmail() {
-      const email = "somashekarys01@gmail.com";
+      const email = 'somashekarys01@gmail.com';
       navigator.clipboard.writeText(email).then(() => {
-        showToast("Email copied to clipboard!");
+        showToast('Email copied to clipboard!');
         const copyText = document.getElementById('copy-text');
-        copyText.innerText = "Copied!";
-        setTimeout(() => {
-          copyText.innerText = "Copy Email";
-        }, 2500);
+        if (copyText) {
+          copyText.innerText = 'Copied!';
+          setTimeout(() => { copyText.innerText = 'Copy Email'; }, 2500);
+        }
       }).catch(() => {
-        showToast("Email: somashekarys01@gmail.com");
+        showToast('Email: somashekarys01@gmail.com');
       });
     }
 
-    // Set Dynamic Year
-    document.getElementById('year').innerText = new Date().getFullYear();
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.01 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    // Initialize Components & Cinematic Movements
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastSyncTime > 60000) {
+        loadReelsAutomatically(false);
+      }
+    });
+
+    try { localStorage.removeItem('somz_saved_reels'); } catch (e) {}
+
     window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').innerText = new Date().getFullYear();
+      renderExhibitionStrip();
+      initExhibitionDrag();
       renderEdits('all');
+      renderLabPanel();
       loadReelsAutomatically();
       initStudioMode();
       initInitialLoader();
-      initScrollProgressTimeline();
-      initHeroParallaxScroll();
-      initScrollBgMotion();
+      initSmoothLenisAndScrollBg();
       initCinematicScrollEffects();
       initSwipeButton();
       lucide.createIcons();
     });
   </script>
-
 </body>
 </html>
