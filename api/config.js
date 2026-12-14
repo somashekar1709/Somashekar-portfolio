@@ -6,13 +6,13 @@ module.exports = function handler(req, res) {
 
   if (req.method === 'GET') {
     const config = getConfig();
-    const envBehold = process.env.BEHOLD_FEED_URL || '';
+    const hasBeholdUrl = Boolean(process.env.BEHOLD_FEED_URL || config.beholdFeedUrl);
     const hasIgToken = Boolean(process.env.IG_ACCESS_TOKEN);
     return res.status(200).json({
       instagramHandle: config.instagramHandle || 'somz.frames',
-      beholdFeedUrl: envBehold || config.beholdFeedUrl || '',
+      hasBeholdUrl,
       hasIgToken,
-      autoSyncConfigured: Boolean(envBehold || config.beholdFeedUrl || hasIgToken),
+      autoSyncConfigured: hasBeholdUrl || hasIgToken,
       persistent: false
     });
   }

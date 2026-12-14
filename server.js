@@ -43,8 +43,24 @@ function parseBody(req) {
   });
 }
 
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin'
+};
+
+function isLocalMutationAllowed(req) {
+  if (process.env.VERCEL) return false;
+  const origin = req.headers.origin || '';
+  if (origin && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) {
+    return false;
+  }
+  return true;
+}
+
 function sendJson(res, statusCode, data) {
   res.writeHead(statusCode, {
+    ...SECURITY_HEADERS,
     'Content-Type': 'application/json',
     'Cache-Control': 'no-cache'
   });
@@ -68,10 +84,10 @@ const server = http.createServer(async (req, res) => {
 
   // 2. POST /api/reels (Publish a new reel permanently to local reels.json)
   if (reqPath === '/api/reels' && req.method === 'POST') {
-    if (process.env.VERCEL) {
-      return sendJson(res, 501, {
+    if (!isLocalMutationAllowed(req)) {
+      return sendJson(res, 403, {
         persistent: false,
-        error: 'Read-only serverless deployment. Use Behold.so Auto-Sync (BEHOLD_FEED_URL) or IG_ACCESS_TOKEN in Vercel Environment Variables.'
+        error: 'Read-only deployment. Use BEHOLD_FEED_URL or IG_ACCESS_TOKEN in Vercel Environment Variables.'
       });
     }
     try {
@@ -101,8 +117,8 @@ const server = http.createServer(async (req, res) => {
 
   // 3. DELETE /api/reels?id=...
   if (reqPath === '/api/reels' && req.method === 'DELETE') {
-    if (process.env.VERCEL) {
-      return sendJson(res, 501, { persistent: false, error: 'Cannot delete on read-only Vercel deployment.' });
+    if (!isLocalMutationAllowed(req)) {
+      return sendJson(res, 403, { persistent: false, error: 'Cannot delete on read-only deployment.' });
     }
     const idParam = urlObj.searchParams.get('id');
     const reels = getLocalReels();
@@ -114,20 +130,20 @@ const server = http.createServer(async (req, res) => {
   // 4. GET /api/config & POST /api/config
   if (reqPath === '/api/config' && req.method === 'GET') {
     const config = getConfig();
-    const envBehold = process.env.BEHOLD_FEED_URL || '';
+    const hasBeholdUrl = Boolean(process.env.BEHOLD_FEED_URL || config.beholdFeedUrl);
     const hasIgToken = Boolean(process.env.IG_ACCESS_TOKEN);
     return sendJson(res, 200, {
       instagramHandle: config.instagramHandle || 'somz.frames',
-      beholdFeedUrl: envBehold || config.beholdFeedUrl || '',
+      hasBeholdUrl,
       hasIgToken,
-      autoSyncConfigured: Boolean(envBehold || config.beholdFeedUrl || hasIgToken),
+      autoSyncConfigured: hasBeholdUrl || hasIgToken,
       persistent: !process.env.VERCEL
     });
   }
 
   if (reqPath === '/api/config' && req.method === 'POST') {
-    if (process.env.VERCEL) {
-      return sendJson(res, 501, {
+    if (!isLocalMutationAllowed(req)) {
+      return sendJson(res, 403, {
         persistent: false,
         error: 'On Vercel, set BEHOLD_FEED_URL or IG_ACCESS_TOKEN in Project Settings -> Environment Variables.'
       });
@@ -140,14 +156,26 @@ const server = http.createServer(async (req, res) => {
         beholdFeedUrl: typeof body.beholdFeedUrl === 'string' ? body.beholdFeedUrl.trim() : current.beholdFeedUrl
       };
       writeJsonFile(CONFIG_PATH, updated);
-      return sendJson(res, 200, { success: true, persistent: true, config: updated });
+      return sendJson(res, 200, {
+        success: true,
+        persistent: true,
+        autoSyncConfigured: Boolean(updated.beholdFeedUrl || process.env.IG_ACCESS_TOKEN)
+      });
     } catch (e) {
       return sendJson(res, 400, { error: 'Invalid JSON payload' });
     }
   }
 
+  // Block sensitive dotfiles and config.json from static serving
+  if (reqPath === '/config.json' || reqPath.split('/').some(seg => seg.startsWith('.'))) {
+    res.writeHead(403, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain' });
+    res.end('Forbidden');
+    return;
+  }
+
   // Static File Serving
-  const filePath = path.join(__dirname, reqPath);
+  const safePath = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, '');
+  const filePath = path.join(__dirname, safePath);
   const extname = String(path.extname(filePath)).toLowerCase();
   const contentType = MIME_TYPES[extname] || 'application/octet-stream';
 
@@ -159,7 +187,7 @@ const server = http.createServer(async (req, res) => {
             res.writeHead(500);
             res.end('Error loading index.html');
           } else {
-            res.writeHead(200, { 'Content-Type': 'text/html' });
+            res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': 'text/html' });
             res.end(indexContent, 'utf-8');
           }
         });
@@ -168,7 +196,7 @@ const server = http.createServer(async (req, res) => {
         res.end(`Server Error: ${error.code}`);
       }
     } else {
-      res.writeHead(200, { 'Content-Type': contentType });
+      res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': contentType });
       res.end(content, 'utf-8');
     }
   });

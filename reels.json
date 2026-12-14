@@ -1,31 +1,61 @@
 [
   {
     "id": 1,
-    "title": "Cinematic Reel Edit",
+    "title": "Finally, a group chat plan came to life!! 😭❤️🌊",
     "category": "Cinematic",
     "categories": ["Cinematic", "Travel"],
+    "style": "Visual rhythm & sound sync",
+    "description": "Official reel from @somz.frames. Travel and lifestyle moments edited with crisp pacing and smooth audio sync.",
+    "reelUrl": "https://www.instagram.com/reel/Dgwca61xz2q/",
+    "instagramUrl": "https://www.instagram.com/reel/Dgwca61xz2q/"
+  },
+  {
+    "id": 2,
+    "title": "Where every corner glows with faith ✨",
+    "category": "Travel",
+    "categories": ["Travel", "Cinematic"],
+    "style": "Atmospheric pacing & cinematic grade",
+    "description": "Official reel from @somz.frames. Atmospheric visual storytelling with moody color grading and calm pacing.",
+    "reelUrl": "https://www.instagram.com/reel/DgcvAMzND1F/",
+    "instagramUrl": "https://www.instagram.com/reel/DgcvAMzND1F/"
+  },
+  {
+    "id": 3,
+    "title": "\"The Jailer returns.\"🔥",
+    "category": "Fast-Cut",
+    "categories": ["Fast-Cut", "Beat Sync"],
+    "style": "High-impact cuts & sound design",
+    "description": "Official reel from @somz.frames. High-energy edit with punchy transitions and tight beat synchronization.",
+    "reelUrl": "https://www.instagram.com/reel/Der-5lQT5IO/",
+    "instagramUrl": "https://www.instagram.com/reel/Der-5lQT5IO/"
+  },
+  {
+    "id": 4,
+    "title": "Radhimaa… in every frame. ✨",
+    "category": "Cinematic",
+    "categories": ["Cinematic", "Beat Sync"],
     "style": "Visual rhythm & sound sync",
     "description": "Official reel from @somz.frames. High-production cinematic pacing, dynamic transitions, and immersive sound design.",
     "reelUrl": "https://www.instagram.com/reel/DcgzfVwKgC0/",
     "instagramUrl": "https://www.instagram.com/reel/DcgzfVwKgC0/"
   },
   {
-    "id": 2,
-    "title": "Dynamic Beat-Sync Reel",
+    "id": 5,
+    "title": "Om Namah shivayaa 🕉",
     "category": "Beat Sync",
-    "categories": ["Beat Sync", "Fast-Cut"],
+    "categories": ["Beat Sync", "Cinematic"],
     "style": "Fast-cut pacing & color polish",
-    "description": "Official reel from @somz.frames. Precision beat-matched cutting, speed ramping, and punchy visual hooks tailored for high retention.",
+    "description": "Official reel from @somz.frames. Precision beat-matched cutting, speed ramping, and punchy visual hooks.",
     "reelUrl": "https://www.instagram.com/reel/DbSUDCeuWIe/",
     "instagramUrl": "https://www.instagram.com/reel/DbSUDCeuWIe/"
   },
   {
-    "id": 3,
-    "title": "Visual Montage Reel",
-    "category": "Travel",
-    "categories": ["Travel", "Cinematic"],
-    "style": "Atmospheric pacing & cinematic grade",
-    "description": "Official reel from @somz.frames. Atmospheric travel storytelling with customized color grade and smooth motion flow.",
+    "id": 6,
+    "title": "Pure poster madness 🔥",
+    "category": "Fast-Cut",
+    "categories": ["Fast-Cut", "Travel"],
+    "style": "Dynamic speed ramp & polish",
+    "description": "Official reel from @somz.frames. Fast-cut rhythmic edits crafted in CapCut for maximum retention.",
     "reelUrl": "https://www.instagram.com/reel/DYktW24TLvh/",
     "instagramUrl": "https://www.instagram.com/reel/DYktW24TLvh/"
   }
