@@ -47,6 +47,12 @@ function parseBody(req) {
 }
 
 const INDEX_HTML_PATH = path.join(__dirname, 'index.html');
+// Static references so Vercel NFT bundles background assets alongside server.js
+const BG_ASSETS = [
+  path.join(__dirname, 'assets', 'editing-drug-bg.png'),
+  path.join(__dirname, 'assets', 'trust-process-bg.jpg')
+];
+BG_ASSETS.forEach(p => fs.existsSync(p));
 let cachedIndexHtml = null;
 try {
   if (fs.existsSync(INDEX_HTML_PATH)) {
