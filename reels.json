@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Cinematic Reel Edit",
+    "category": "Cinematic",
+    "categories": ["Cinematic", "Travel"],
+    "style": "Visual rhythm & sound sync",
+    "description": "Official reel from @somz.frames. High-production cinematic pacing, dynamic transitions, and immersive sound design.",
+    "reelUrl": "https://www.instagram.com/reel/DcgzfVwKgC0/",
+    "instagramUrl": "https://www.instagram.com/reel/DcgzfVwKgC0/"
+  },
+  {
+    "id": 2,
+    "title": "Dynamic Beat-Sync Reel",
+    "category": "Beat Sync",
+    "categories": ["Beat Sync", "Fast-Cut"],
+    "style": "Fast-cut pacing & color polish",
+    "description": "Official reel from @somz.frames. Precision beat-matched cutting, speed ramping, and punchy visual hooks tailored for high retention.",
+    "reelUrl": "https://www.instagram.com/reel/DbSUDCeuWIe/",
+    "instagramUrl": "https://www.instagram.com/reel/DbSUDCeuWIe/"
+  },
+  {
+    "id": 3,
+    "title": "Visual Montage Reel",
+    "category": "Travel",
+    "categories": ["Travel", "Cinematic"],
+    "style": "Atmospheric pacing & cinematic grade",
+    "description": "Official reel from @somz.frames. Atmospheric travel storytelling with customized color grade and smooth motion flow.",
+    "reelUrl": "https://www.instagram.com/reel/DYktW24TLvh/",
+    "instagramUrl": "https://www.instagram.com/reel/DYktW24TLvh/"
+  }
+]

@@ -8,7 +8,7 @@ A modern, cinematic single-page dark-themed portfolio website built for **Somash
 
 - **No Stock Photos**: All generic/stock thumbnails have been removed. Every card is an authentic Instagram Reel frame dedicated to `@somz.frames`.
 - **Live Instagram Reel Embeds**: Real Instagram video players directly embedded on the page.
-- **Interactive "+ Add Your Reel Link"**: Paste any link from your Instagram app (e.g. `https://www.instagram.com/reel/Cxxxx/`) right on the website to display it live.
+- **Automatic Reels Sync**: Automatically loads reels from Instagram (`BEHOLD_FEED_URL` or `IG_ACCESS_TOKEN`) via Vercel Serverless Functions (`/api/reels`) or `reels.json`.
 - **Cinematic Dark Theme**: Deep OLED surfaces (`#08090d`), ambient glows, film grain grid background, and vibrant gradient accents.
 - **Header & Navbar**: Frosted glass blur with active scrollspy section indicator, brand badge, and direct Instagram CTA.
 - **About Section**: Video editor bio with camera HUD telemetry, timeline track visualizer, and customizable editor's note.
@@ -30,26 +30,26 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## 🔗 Adding Your Real Instagram Reels
+## 🔗 Automatic Instagram Reels Sync
 
-### Method A: Right on the Website (Fastest)
-1. Open the website in your browser.
-2. Click the **"+ Add Your Reel Link"** button in the reels section.
-3. Paste your reel link from Instagram (e.g., `https://www.instagram.com/reel/Cxxxxxxxxx/`), enter a title, and click Save.
-4. It will immediately embed and display your reel!
+### Method A: Live Auto-Sync on Vercel (Recommended)
+1. Connect `@somz.frames` on [Behold.so](https://behold.so) to get your free JSON feed URL.
+2. Add `BEHOLD_FEED_URL` (or `IG_ACCESS_TOKEN`) in your Vercel Project Settings → Environment Variables (or in `config.json`).
+3. Every new reel you post on Instagram automatically appears in your portfolio.
 
-### Method B: Permanently in `index.html`
-Inside `index.html`, update the `DEFAULT_REELS` array in `<script>`:
-```javascript
-const DEFAULT_REELS = [
+### Method B: Curated Fallback (`reels.json`)
+Update `reels.json` with your reel entries:
+```json
+[
   {
-    id: 1,
-    title: "Your Reel Title",
-    category: "Cinematic", // "Cinematic", "Travel", "Fast-Cut", or "Beat Sync"
-    style: "Beat sync and cinematic grade",
-    description: "Edited and posted on @somz.frames.",
-    reelUrl: "https://www.instagram.com/reel/YOUR_REEL_CODE/",
-    instagramUrl: "https://www.instagram.com/reel/YOUR_REEL_CODE/"
+    "id": 1,
+    "title": "Your Reel Title",
+    "category": "Cinematic",
+    "categories": ["Cinematic", "Travel"],
+    "style": "Beat sync and cinematic grade",
+    "description": "Official reel from @somz.frames.",
+    "reelUrl": "https://www.instagram.com/reel/YOUR_REEL_CODE/",
+    "instagramUrl": "https://www.instagram.com/reel/YOUR_REEL_CODE/"
   }
-];
+]
 ```

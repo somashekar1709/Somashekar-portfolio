@@ -588,15 +588,15 @@
       <!-- Section Header -->
       <div class="flex flex-col items-center text-center mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-pink-400 mb-2">Portfolio</span>
-        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white">Your Reels & Edits</h2>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white">Featured Reels & Edits</h2>
         <p class="text-zinc-400 text-sm sm:text-base max-w-xl mt-3">
-          Direct reels and visual edits posted under <a href="https://www.instagram.com/somz.frames" target="_blank" class="text-pink-400 hover:underline">@somz.frames</a>.
+          Direct reels and visual edits automatically synced from <a href="https://www.instagram.com/somz.frames" target="_blank" class="text-pink-400 hover:underline">@somz.frames</a>.
         </p>
         <div class="w-16 h-1 bg-gradient-to-r from-pink-500 to-amber-500 rounded-full mt-4"></div>
       </div>
 
       <!-- Action & Category Bar -->
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10 max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 max-w-5xl mx-auto">
         <!-- Category Filter Pills -->
         <div class="flex items-center justify-center flex-wrap gap-2" id="filter-container">
           <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-black shadow-lg" data-category="all">
@@ -615,13 +615,75 @@
             Beat Sync
           </button>
         </div>
+      </div>
 
-        <!-- Add Your Reel Button -->
-        <button onclick="openAddReelModal()" 
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-pink-500/20 hover:shadow-pink-500/35 hover:scale-105 active:scale-95 transition-all">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>+ Add Your Reel Link</span>
-        </button>
+      <!-- PRIVATE CREATOR STUDIO PANEL (Visible only with ?studio=1 or Ctrl+Shift+S) -->
+      <div id="creator-studio-panel" class="hidden mb-10 max-w-4xl mx-auto rounded-2xl glass-card border border-pink-500/30 p-6 shadow-2xl shadow-pink-500/10">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 mb-5 border-b border-white/10">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 text-[10px] font-bold uppercase tracking-wider">Private Admin</span>
+              <h3 class="font-display text-lg font-bold text-white">Somz Frames Creator Studio</h3>
+              <span id="studio-sync-status" class="px-2 py-0.5 rounded bg-white/10 text-zinc-300 text-[10px] font-mono">Source: checking...</span>
+            </div>
+            <p class="text-xs text-zinc-400 mt-1">Manage your live Instagram auto-sync or publish new reels directly to your portfolio.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="loadReelsAutomatically(true)" class="px-3 py-1.5 rounded-lg text-xs font-semibold glass-card text-emerald-300 hover:text-white border border-emerald-500/30 transition" title="Check for newly uploaded reels now">Sync Now</button>
+            <button onclick="switchStudioTab('autosync')" id="tab-autosync" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-pink-600 text-white transition">Auto-Sync Feed</button>
+            <button onclick="switchStudioTab('publish')" id="tab-publish" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold glass-card text-zinc-300 hover:text-white transition">Publish Reel</button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Auto-Sync (Behold.so Live Feed) -->
+        <div id="studio-pane-autosync" class="space-y-4">
+          <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-zinc-300 space-y-2">
+            <div class="font-bold text-white flex items-center gap-2">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+              <span>100% Automatic Instagram Sync (Behold.so / Vercel Env)</span>
+            </div>
+            <p class="text-zinc-400 leading-relaxed">
+              Connect a free <a href="https://behold.so" target="_blank" class="text-pink-400 underline">Behold.so</a> JSON feed for <strong>@somz.frames</strong>. Save it locally below, or add <code class="px-1.5 py-0.5 rounded bg-black/50 text-pink-300">BEHOLD_FEED_URL</code> (or <code class="px-1.5 py-0.5 rounded bg-black/50 text-pink-300">IG_ACCESS_TOKEN</code>) in Vercel Environment Variables so every new Reel you upload automatically appears on your live site!
+            </p>
+          </div>
+          <form onsubmit="handleSaveBeholdConfig(event)" class="flex flex-col sm:flex-row gap-3">
+            <input type="url" id="behold-feed-input" placeholder="https://feeds.behold.so/XXXXXXXXXXXXXX" 
+                   class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-xs placeholder:text-zinc-500 focus:outline-none focus:border-pink-500" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white text-xs font-bold whitespace-nowrap hover:opacity-95 transition">
+              Save & Connect Live Feed
+            </button>
+          </form>
+        </div>
+
+        <!-- Tab 2: Quick Publish Reel to Server -->
+        <div id="studio-pane-publish" class="hidden">
+          <form onsubmit="handlePublishReel(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Instagram Reel URL *</label>
+              <input type="url" id="studio-reel-url" required placeholder="https://www.instagram.com/reel/Cxxxxxxxxx/" 
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-xs placeholder:text-zinc-500 focus:outline-none focus:border-pink-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Title *</label>
+              <input type="text" id="studio-reel-title" required placeholder="e.g. Midnight Drift Edit" 
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-xs placeholder:text-zinc-500 focus:outline-none focus:border-pink-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Category</label>
+              <select id="studio-reel-category" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-xs focus:outline-none focus:border-pink-500">
+                <option value="Cinematic">Cinematic</option>
+                <option value="Travel">Travel</option>
+                <option value="Fast-Cut">Fast-Cut</option>
+                <option value="Beat Sync">Beat Sync</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 flex justify-end pt-1">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white text-xs font-bold shadow-lg shadow-pink-500/20 hover:opacity-95 transition">
+                Publish to Portfolio
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
       <!-- Edits Grid (Dynamically Populated from EDITS_DATA array) -->
@@ -834,23 +896,6 @@
 
   </main>
 
-  <!-- REEL PREVIEW MODAL (Interactive) -->
-  <div id="reel-modal" class="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/80 backdrop-blur-md hidden transition-opacity duration-300 opacity-0">
-    <div class="relative w-full max-w-lg glass-card rounded-2xl border border-white/20 p-6 overflow-hidden max-h-[90vh] flex flex-col">
-      
-      <!-- Close button -->
-      <button onclick="closeModal()" class="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white transition">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-
-      <!-- Modal Content Area -->
-      <div id="modal-content" class="overflow-y-auto">
-        <!-- Rendered dynamically -->
-      </div>
-
-    </div>
-  </div>
-
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2 px-4 py-3 rounded-xl bg-zinc-900 border border-purple-500/40 text-white text-sm shadow-2xl">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
@@ -893,20 +938,16 @@
   <!-- JAVASCRIPT: DATA CONFIG & INTERACTION LOGIC -->
   <script>
     /* =========================================================================
-       1. EDITS DATA (YOUR REAL INSTAGRAM REELS)
-       =========================================================================
-       Add your actual Instagram reel links here!
-       You can paste any URL like:
-       - https://www.instagram.com/reel/Cxxxxxxxxx/
-       - https://www.instagram.com/p/Cxxxxxxxxx/
+       1. EDITS DATA (AUTOMATICALLY SYNCED REELS FROM @SOMZ.FRAMES)
        ========================================================================= */
     const DEFAULT_REELS = [
       {
         id: 1,
         title: "Cinematic Reel Edit",
         category: "Cinematic",
+        categories: ["Cinematic", "Travel"],
         style: "Visual rhythm & sound sync",
-        description: "Official reel from @somz.frames. Watch the full edit with audio directly above or on Instagram.",
+        description: "Official reel from @somz.frames. High-production cinematic pacing, dynamic transitions, and immersive sound design.",
         reelUrl: "https://www.instagram.com/reel/DcgzfVwKgC0/",
         instagramUrl: "https://www.instagram.com/reel/DcgzfVwKgC0/"
       },
@@ -914,8 +955,9 @@
         id: 2,
         title: "Dynamic Beat-Sync Reel",
         category: "Beat Sync",
+        categories: ["Beat Sync", "Fast-Cut"],
         style: "Fast-cut pacing & color polish",
-        description: "Official reel from @somz.frames. Watch the full edit with audio directly above or on Instagram.",
+        description: "Official reel from @somz.frames. Precision beat-matched cutting, speed ramping, and punchy visual hooks tailored for high retention.",
         reelUrl: "https://www.instagram.com/reel/DbSUDCeuWIe/",
         instagramUrl: "https://www.instagram.com/reel/DbSUDCeuWIe/"
       },
@@ -923,33 +965,285 @@
         id: 3,
         title: "Visual Montage Reel",
         category: "Travel",
+        categories: ["Travel", "Cinematic"],
         style: "Atmospheric pacing & cinematic grade",
-        description: "Official reel from @somz.frames. Watch the full edit with audio directly above or on Instagram.",
+        description: "Official reel from @somz.frames. Atmospheric travel storytelling with customized color grade and smooth motion flow.",
         reelUrl: "https://www.instagram.com/reel/DYktW24TLvh/",
         instagramUrl: "https://www.instagram.com/reel/DYktW24TLvh/"
       }
     ];
 
-    // Load custom saved reels from localStorage or default to Somashekar's real reels
-    let userReels = [];
-    try {
-      const saved = localStorage.getItem('somz_saved_reels');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.some(r => r.reelUrl && r.reelUrl.includes('DYktW24TLvh'))) {
-          userReels = parsed;
-        }
+    let EDITS_DATA = DEFAULT_REELS;
+    let isPersistentHost = false;
+    let lastSyncSource = 'default';
+    let lastSyncTime = 0;
+
+    // Studio Mode Detection (?studio=1 or Ctrl+Shift+S)
+    let isStudioMode = new URLSearchParams(window.location.search).get('studio') === '1';
+
+    function updateSyncStatusBadge(source, autoSyncEnabled) {
+      const badge = document.getElementById('studio-sync-status');
+      if (!badge) return;
+      if (autoSyncEnabled) {
+        badge.innerText = `Live Sync: ${source}`;
+        badge.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono';
+      } else {
+        badge.innerText = `Source: ${source}`;
+        badge.className = 'px-2 py-0.5 rounded bg-white/10 text-zinc-300 text-[10px] font-mono';
       }
-    } catch(e) {
-      console.warn(e);
     }
 
-    let EDITS_DATA = userReels.length > 0 ? userReels : DEFAULT_REELS;
+    async function initStudioMode() {
+      const panel = document.getElementById('creator-studio-panel');
+      if (!panel) return;
+      if (isStudioMode) {
+        panel.classList.remove('hidden');
+        try {
+          const res = await fetch('/api/config');
+          if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) {
+            const cfg = await res.json();
+            isPersistentHost = Boolean(cfg.persistent);
+            const input = document.getElementById('behold-feed-input');
+            if (input && cfg.beholdFeedUrl) input.value = cfg.beholdFeedUrl;
+            if (isPersistentHost) renderEdits(currentCategory);
+          }
+        } catch (e) {}
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        isStudioMode = !isStudioMode;
+        const panel = document.getElementById('creator-studio-panel');
+        if (panel) {
+          panel.classList.toggle('hidden', !isStudioMode);
+          if (isStudioMode) initStudioMode();
+        }
+        renderEdits(currentCategory);
+      }
+    });
+
+    function switchStudioTab(tab) {
+      const pAuto = document.getElementById('studio-pane-autosync');
+      const pPub = document.getElementById('studio-pane-publish');
+      const tAuto = document.getElementById('tab-autosync');
+      const tPub = document.getElementById('tab-publish');
+      if (tab === 'autosync') {
+        pAuto.classList.remove('hidden');
+        pPub.classList.add('hidden');
+        tAuto.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-pink-600 text-white transition';
+        tPub.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold glass-card text-zinc-300 hover:text-white transition';
+      } else {
+        pAuto.classList.add('hidden');
+        pPub.classList.remove('hidden');
+        tPub.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-pink-600 text-white transition';
+        tAuto.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold glass-card text-zinc-300 hover:text-white transition';
+      }
+    }
+
+    function mapBeholdClientPosts(beholdData) {
+      const posts = Array.isArray(beholdData) ? beholdData : (beholdData && Array.isArray(beholdData.posts) ? beholdData.posts : []);
+      return posts
+        .filter(p => p && p.permalink && (
+          p.mediaType === 'VIDEO' || p.mediaType === 'REELS' || p.isReel === true ||
+          p.permalink.includes('/reel/') || p.permalink.includes('/p/')
+        ))
+        .map((p, index) => {
+          const caption = (p.caption || p.prunedCaption || '').trim();
+          const lower = caption.toLowerCase();
+          const categories = [];
+          if (lower.includes('travel') || lower.includes('trip') || lower.includes('nature') || lower.includes('montage')) categories.push('Travel');
+          if (lower.includes('beat') || lower.includes('sync') || lower.includes('music') || lower.includes('rhythm')) categories.push('Beat Sync');
+          if (lower.includes('fast') || lower.includes('transition') || lower.includes('speed') || lower.includes('capcut')) categories.push('Fast-Cut');
+          if (lower.includes('cinematic') || lower.includes('film') || lower.includes('color') || categories.length === 0) categories.push('Cinematic');
+          const firstLine = caption.split('\n')[0].replace(/#\S+/g, '').replace(/@\S+/g, '').trim();
+          return {
+            id: p.id || `ig-${index}`,
+            title: firstLine ? (firstLine.length > 48 ? firstLine.slice(0, 45) + '...' : firstLine) : `Instagram Reel #${index + 1}`,
+            category: categories[0],
+            categories,
+            style: 'Auto-synced from @somz.frames',
+            description: caption || 'Official reel automatically synced from @somz.frames on Instagram.',
+            reelUrl: p.permalink,
+            instagramUrl: p.permalink
+          };
+        });
+    }
+
+    async function handleSaveBeholdConfig(e) {
+      e.preventDefault();
+      const url = document.getElementById('behold-feed-input').value.trim();
+      try {
+        const res = await fetch('/api/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ beholdFeedUrl: url })
+        });
+        if (res.ok) {
+          showToast(url ? 'Live Instagram auto-sync connected!' : 'Live feed disconnected.');
+          await loadReelsAutomatically(true);
+          return;
+        }
+        const errData = await res.json().catch(() => ({}));
+        if (res.status === 501 && url) {
+          const liveRes = await fetch(url);
+          if (liveRes.ok) {
+            const liveJson = await liveRes.json();
+            const mapped = mapBeholdClientPosts(liveJson);
+            if (mapped.length > 0) {
+              EDITS_DATA = mapped;
+              renderEdits(currentCategory);
+              updateSyncStatusBadge('behold (preview)', true);
+              showToast('Previewing live feed! Add BEHOLD_FEED_URL in Vercel Env Vars to make it permanent.');
+              return;
+            }
+          }
+          showToast(errData.error || 'Add BEHOLD_FEED_URL in Vercel Environment Variables.');
+        }
+      } catch (err) {
+        showToast('Failed to save config.');
+      }
+    }
+
+    async function handlePublishReel(e) {
+      e.preventDefault();
+      const reelUrl = document.getElementById('studio-reel-url').value.trim();
+      const title = document.getElementById('studio-reel-title').value.trim();
+      const category = document.getElementById('studio-reel-category').value;
+      try {
+        const res = await fetch('/api/reels', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reelUrl, title, category })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          EDITS_DATA = data.reels;
+          renderEdits(currentCategory);
+          e.target.reset();
+          showToast('Reel published to portfolio!');
+        } else {
+          const errData = await res.json().catch(() => ({}));
+          showToast(errData.error || 'Cannot write to disk on Vercel. Use Behold Auto-Sync or update reels.json.');
+        }
+      } catch (err) {
+        showToast('Error publishing reel.');
+      }
+    }
+
+    async function deleteServerReel(id) {
+      if (!confirm('Remove this reel from your portfolio?')) return;
+      try {
+        const res = await fetch('/api/reels?id=' + encodeURIComponent(id), { method: 'DELETE' });
+        if (res.ok) {
+          const data = await res.json();
+          EDITS_DATA = data.reels;
+          renderEdits(currentCategory);
+          showToast('Reel removed.');
+        } else {
+          const errData = await res.json().catch(() => ({}));
+          showToast(errData.error || 'Cannot delete on read-only Vercel deployment.');
+        }
+      } catch (err) {
+        showToast('Failed to remove reel.');
+      }
+    }
+
+    function reelsListChanged(nextReels) {
+      const normalize = (arr) => arr.map(r => `${r.id}|${r.reelUrl}|${r.title}|${r.category}`).join(';;');
+      return normalize(nextReels) !== normalize(EDITS_DATA);
+    }
+
+    // Automatic Reel Ingestion & Sync (Vercel API / Local Server / Behold Feed / reels.json)
+    async function loadReelsAutomatically(showFeedback = false) {
+      lastSyncTime = Date.now();
+      let fetchedReels = null;
+      let syncSource = 'reels.json';
+      let autoSyncEnabled = false;
+
+      // 1. Try /api/reels (Vercel Serverless Function or local server.js)
+      try {
+        const res = await fetch('/api/reels', { cache: 'no-store' });
+        if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) {
+          const payload = await res.json();
+          const list = Array.isArray(payload) ? payload : (Array.isArray(payload.reels) ? payload.reels : null);
+          if (list && list.length > 0) {
+            fetchedReels = list;
+            syncSource = payload.source || 'api';
+            autoSyncEnabled = Boolean(payload.autoSyncEnabled);
+          }
+        }
+      } catch (e) {}
+
+      // 2. Static fallback: check config.json beholdFeedUrl directly from browser if API didn't auto-sync
+      if (!autoSyncEnabled) {
+        try {
+          const cfgRes = await fetch('config.json', { cache: 'no-store' });
+          if (cfgRes.ok && (cfgRes.headers.get('content-type') || '').includes('application/json')) {
+            const cfg = await cfgRes.json();
+            if (cfg && cfg.beholdFeedUrl && cfg.beholdFeedUrl.startsWith('http')) {
+              const liveRes = await fetch(cfg.beholdFeedUrl);
+              if (liveRes.ok) {
+                const liveJson = await liveRes.json();
+                const mapped = mapBeholdClientPosts(liveJson);
+                if (mapped.length > 0) {
+                  fetchedReels = mapped;
+                  syncSource = 'behold-direct';
+                  autoSyncEnabled = true;
+                }
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 3. Static fallback: reels.json
+      if (!fetchedReels) {
+        try {
+          const res2 = await fetch('reels.json', { cache: 'no-store' });
+          if (res2.ok && (res2.headers.get('content-type') || '').includes('application/json')) {
+            const data2 = await res2.json();
+            if (Array.isArray(data2) && data2.length > 0) {
+              fetchedReels = data2;
+              syncSource = 'reels.json';
+            }
+          }
+        } catch (e) {}
+      }
+
+      lastSyncSource = syncSource;
+      updateSyncStatusBadge(syncSource, autoSyncEnabled);
+
+      if (fetchedReels && reelsListChanged(fetchedReels)) {
+        EDITS_DATA = fetchedReels;
+        renderEdits(currentCategory);
+        if (showFeedback) showToast(`Synced ${fetchedReels.length} reels (${syncSource})`);
+      } else if (showFeedback) {
+        showToast(`Up to date (${syncSource})`);
+      }
+    }
+
+    // Periodically check for newly uploaded projects/reels when tab is active
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastSyncTime > 60000) {
+        loadReelsAutomatically(false);
+      }
+    });
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        loadReelsAutomatically(false);
+      }
+    }, 120000);
+
+    // Clean up any obsolete manual local storage entries
+    try {
+      localStorage.removeItem('somz_saved_reels');
+    } catch(e) {}
 
     /* Helper: Extract Instagram Reel Embed URL */
     function getInstagramEmbedUrl(url) {
       if (!url) return null;
-      // Match /reel/CODE or /p/CODE
       const match = url.match(/instagram\.com\/(?:reel|p)\/([a-zA-Z0-9_-]+)/);
       if (match && match[1]) {
         return `https://www.instagram.com/reel/${match[1]}/embed/`;
@@ -966,7 +1260,12 @@
     function renderEdits(category = 'all') {
       const filtered = category === 'all' 
         ? EDITS_DATA 
-        : EDITS_DATA.filter(item => item.category.toLowerCase() === category.toLowerCase());
+        : EDITS_DATA.filter(item => {
+            if (Array.isArray(item.categories)) {
+              return item.categories.some(c => c.toLowerCase() === category.toLowerCase());
+            }
+            return (item.category && item.category.toLowerCase() === category.toLowerCase());
+          });
 
       if (filtered.length === 0) {
         editsGrid.innerHTML = `
@@ -974,12 +1273,12 @@
             <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-500/15 text-pink-400 flex items-center justify-center mb-3">
               <i data-lucide="film" class="w-7 h-7"></i>
             </div>
-            <h4 class="text-white font-bold text-lg mb-1">No reels in this category yet</h4>
-            <p class="text-zinc-400 text-xs mb-4">Paste your Instagram reel link to showcase it here.</p>
-            <button onclick="openAddReelModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Paste a Reel Link</span>
-            </button>
+            <h4 class="text-white font-bold text-lg mb-1">More Reels Coming Soon</h4>
+            <p class="text-zinc-400 text-xs mb-4">New visual cuts and reels are posted regularly on Instagram.</p>
+            <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Watch on @somz.frames</span>
+            </a>
           </div>
         `;
         lucide.createIcons();
@@ -1049,9 +1348,8 @@
                   <span>Watch on Instagram</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-80"></i>
                 </a>
-
-                ${userReels.some(r => r.id === item.id) ? `
-                  <button onclick="removeUserReel(${item.id})" class="p-2.5 rounded-xl bg-white/5 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 transition" title="Delete Reel">
+                ${isStudioMode && isPersistentHost ? `
+                  <button onclick="deleteServerReel('${item.id}')" class="p-2.5 rounded-xl bg-white/5 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 transition" title="Remove Reel">
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                   </button>
                 ` : ''}
@@ -1083,141 +1381,6 @@
         currentCategory = btn.getAttribute('data-category');
         renderEdits(currentCategory);
       });
-    });
-
-    /* =========================================================================
-       3. ADD REEL MODAL & LOCALSTORAGE MANAGER
-       ========================================================================= */
-    function openAddReelModal() {
-      const modal = document.getElementById('reel-modal');
-      const modalContent = document.getElementById('modal-content');
-
-      modalContent.innerHTML = `
-        <div class="space-y-4">
-          <div class="text-left pb-2 border-b border-white/10">
-            <h3 class="font-display text-xl font-bold text-white flex items-center gap-2">
-              <i data-lucide="instagram" class="w-5 h-5 text-pink-400"></i>
-              <span>Add Your Instagram Reel</span>
-            </h3>
-            <p class="text-xs text-zinc-400 mt-1">
-              Paste the link of your reel from <strong>@somz.frames</strong>. It will embed and display directly on this page!
-            </p>
-          </div>
-
-          <form id="add-reel-form" onsubmit="handleAddReel(event)" class="space-y-3.5 text-left">
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1">Instagram Reel URL *</label>
-              <input type="url" id="reel-url-input" required 
-                     placeholder="https://www.instagram.com/reel/Cxxxxxxxxx/" 
-                     class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-xs placeholder:text-zinc-500 focus:outline-none focus:border-pink-500 transition" />
-              <p class="text-[10px] text-zinc-400 mt-1">Copy link directly from your Instagram app or browser.</p>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1">Reel Title / Theme</label>
-              <input type="text" id="reel-title-input" required 
-                     placeholder="e.g. Neon City Beat Cut, Travel Montage" 
-                     class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-xs placeholder:text-zinc-500 focus:outline-none focus:border-pink-500 transition" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-zinc-300 mb-1">Category</label>
-                <select id="reel-category-input" class="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-xs focus:outline-none focus:border-pink-500">
-                  <option value="Cinematic">Cinematic</option>
-                  <option value="Travel">Travel</option>
-                  <option value="Fast-Cut">Fast-Cut</option>
-                  <option value="Beat Sync">Beat Sync</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-zinc-300 mb-1">Edit Style</label>
-                <input type="text" id="reel-style-input" 
-                       placeholder="e.g. Color grade & sound design" 
-                       class="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-xs placeholder:text-zinc-500 focus:outline-none focus:border-pink-500" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1">Short Description (Optional)</label>
-              <textarea id="reel-desc-input" rows="2" 
-                        placeholder="Key techniques, song sync, or transitions used..." 
-                        class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-white text-xs placeholder:text-zinc-500 focus:outline-none focus:border-pink-500 resize-none"></textarea>
-            </div>
-
-            <div class="pt-2 flex items-center justify-end gap-2">
-              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl glass-card text-zinc-300 hover:text-white text-xs font-semibold">
-                Cancel
-              </button>
-              <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white text-xs font-bold shadow-lg shadow-pink-500/25">
-                Save & Display Reel
-              </button>
-            </div>
-          </form>
-        </div>
-      `;
-
-      lucide.createIcons();
-      modal.classList.remove('hidden');
-      setTimeout(() => {
-        modal.classList.remove('opacity-0');
-      }, 10);
-      document.body.style.overflow = 'hidden';
-    }
-
-    function handleAddReel(e) {
-      e.preventDefault();
-      const url = document.getElementById('reel-url-input').value.trim();
-      const title = document.getElementById('reel-title-input').value.trim();
-      const category = document.getElementById('reel-category-input').value;
-      const style = document.getElementById('reel-style-input').value.trim() || 'Instagram Reel Edit';
-      const desc = document.getElementById('reel-desc-input').value.trim() || 'Edited and posted by @somz.frames';
-
-      const newReel = {
-        id: Date.now(),
-        title: title,
-        category: category,
-        style: style,
-        description: desc,
-        reelUrl: url,
-        instagramUrl: url
-      };
-
-      userReels.unshift(newReel);
-      localStorage.setItem('somz_saved_reels', JSON.stringify(userReels));
-      EDITS_DATA = userReels;
-
-      closeModal();
-      renderEdits(currentCategory);
-      showToast("Your reel was added successfully!");
-    }
-
-    function removeUserReel(id) {
-      if (confirm("Remove this reel from your portfolio?")) {
-        userReels = userReels.filter(r => r.id !== id);
-        localStorage.setItem('somz_saved_reels', JSON.stringify(userReels));
-        EDITS_DATA = userReels.length > 0 ? userReels : DEFAULT_REELS;
-        renderEdits(currentCategory);
-        showToast("Reel removed.");
-      }
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('reel-modal');
-      modal.classList.add('opacity-0');
-      setTimeout(() => {
-        modal.classList.add('hidden');
-        document.body.style.overflow = '';
-      }, 300);
-    }
-
-    const modal = document.getElementById('reel-modal');
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
     });
 
     /* =========================================================================
@@ -1512,7 +1675,7 @@
           entry.target.classList.add('active');
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.01 });
 
     reveals.forEach(el => observer.observe(el));
 
@@ -1549,6 +1712,8 @@
     // Initialize Components & Cinematic Movements
     window.addEventListener('DOMContentLoaded', () => {
       renderEdits('all');
+      loadReelsAutomatically();
+      initStudioMode();
       initInitialLoader();
       initScrollProgressTimeline();
       initHeroParallaxScroll();

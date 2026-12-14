@@ -1,8 +1,17 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const {
+  REELS_PATH,
+  CONFIG_PATH,
+  writeJsonFile,
+  getLocalReels,
+  getConfig,
+  fetchLatestReels
+} = require('./lib/reels');
 
 const PORT = 3000;
+
 const MIME_TYPES = {
   '.html': 'text/html',
   '.css': 'text/css',
@@ -13,12 +22,113 @@ const MIME_TYPES = {
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.wav': 'audio/wav',
+  '.mp3': 'audio/mpeg'
 };
 
-const server = http.createServer((req, res) => {
-  let reqPath = req.url.split('?')[0];
+function parseBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', chunk => {
+      body += chunk.toString();
+      if (body.length > 1e6) reject(new Error('Body too large'));
+    });
+    req.on('end', () => {
+      try {
+        resolve(body ? JSON.parse(body) : {});
+      } catch (e) {
+        reject(e);
+      }
+    });
+  });
+}
+
+function sendJson(res, statusCode, data) {
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json',
+    'Cache-Control': 'no-cache'
+  });
+  res.end(JSON.stringify(data));
+}
+
+const server = http.createServer(async (req, res) => {
+  const urlObj = new URL(req.url, `http://localhost:${PORT}`);
+  let reqPath = urlObj.pathname;
   if (reqPath === '/') reqPath = '/index.html';
 
+  // 1. GET /api/reels (Auto-fetches IG Graph API or Behold feed if configured, else reels.json)
+  if (reqPath === '/api/reels' && req.method === 'GET') {
+    try {
+      const result = await fetchLatestReels();
+      return sendJson(res, 200, result);
+    } catch (err) {
+      return sendJson(res, 500, { error: 'Failed to load reels', reels: getLocalReels() });
+    }
+  }
+
+  // 2. POST /api/reels (Publish a new reel permanently to local reels.json)
+  if (reqPath === '/api/reels' && req.method === 'POST') {
+    try {
+      const body = await parseBody(req);
+      if (!body.reelUrl) {
+        return sendJson(res, 400, { error: 'reelUrl is required' });
+      }
+      const reels = getLocalReels();
+      const primaryCategory = body.category || 'Cinematic';
+      const newReel = {
+        id: Date.now(),
+        title: body.title || 'New Instagram Reel',
+        category: primaryCategory,
+        categories: Array.isArray(body.categories) && body.categories.length > 0 ? body.categories : [primaryCategory],
+        style: body.style || 'Cinematic pacing & sound sync',
+        description: body.description || 'Official reel from @somz.frames. Watch the full edit on Instagram.',
+        reelUrl: body.reelUrl,
+        instagramUrl: body.reelUrl
+      };
+      reels.unshift(newReel);
+      writeJsonFile(REELS_PATH, reels);
+      return sendJson(res, 201, { success: true, persistent: true, reel: newReel, reels });
+    } catch (e) {
+      return sendJson(res, 400, { error: 'Invalid JSON payload' });
+    }
+  }
+
+  // 3. DELETE /api/reels?id=...
+  if (reqPath === '/api/reels' && req.method === 'DELETE') {
+    const idParam = urlObj.searchParams.get('id');
+    const reels = getLocalReels();
+    const filtered = reels.filter(r => String(r.id) !== String(idParam));
+    writeJsonFile(REELS_PATH, filtered);
+    return sendJson(res, 200, { success: true, persistent: true, reels: filtered });
+  }
+
+  // 4. GET /api/config & POST /api/config
+  if (reqPath === '/api/config' && req.method === 'GET') {
+    const config = getConfig();
+    return sendJson(res, 200, {
+      ...config,
+      hasIgToken: Boolean(process.env.IG_ACCESS_TOKEN),
+      autoSyncConfigured: Boolean(process.env.BEHOLD_FEED_URL || config.beholdFeedUrl || process.env.IG_ACCESS_TOKEN),
+      persistent: true
+    });
+  }
+
+  if (reqPath === '/api/config' && req.method === 'POST') {
+    try {
+      const body = await parseBody(req);
+      const current = getConfig();
+      const updated = {
+        instagramHandle: body.instagramHandle || current.instagramHandle || 'somz.frames',
+        beholdFeedUrl: typeof body.beholdFeedUrl === 'string' ? body.beholdFeedUrl.trim() : current.beholdFeedUrl
+      };
+      writeJsonFile(CONFIG_PATH, updated);
+      return sendJson(res, 200, { success: true, persistent: true, config: updated });
+    } catch (e) {
+      return sendJson(res, 400, { error: 'Invalid JSON payload' });
+    }
+  }
+
+  // Static File Serving
   const filePath = path.join(__dirname, reqPath);
   const extname = String(path.extname(filePath)).toLowerCase();
   const contentType = MIME_TYPES[extname] || 'application/octet-stream';
@@ -26,7 +136,6 @@ const server = http.createServer((req, res) => {
   fs.readFile(filePath, (error, content) => {
     if (error) {
       if (error.code === 'ENOENT') {
-        // Fallback to index.html for SPA routing
         fs.readFile(path.join(__dirname, 'index.html'), (err, indexContent) => {
           if (err) {
             res.writeHead(500);
