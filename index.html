@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -61,9 +61,10 @@
   <!-- Instagram Embed Script -->
   <script async src="//www.instagram.com/embed.js"></script>
 
-  <!-- GSAP & ScrollTrigger CDN (Cinematic Motion Engine) -->
+  <!-- GSAP, ScrollTrigger & Lenis Smooth Scroll CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <style>
     /* Custom cinematic scrollbar */
@@ -93,23 +94,15 @@
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     }
 
-    /* Glassmorphic card styling */
+    /* Glassmorphic card styling (GPU-fast without heavy per-card backdrop blur overdraw) */
     .glass-card {
-      background: rgba(12, 13, 18, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(14, 15, 22, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease-out;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
     }
     .glass-card:hover {
       border-color: rgba(255, 84, 38, 0.38);
       box-shadow: 0 18px 42px -14px rgba(255, 69, 24, 0.16), 0 8px 24px -10px rgba(168, 85, 247, 0.14);
-    }
-
-    /* 35mm Cinema Film Grain Overlay */
-    .film-grain {
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
-      mix-blend-mode: overlay;
     }
 
     /* Soft Edge Mask for Cinematic Wallpapers */
@@ -287,12 +280,15 @@
     <div id="scrollProgressTimeline" class="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-amber-400 w-0 transition-all duration-150 shadow-[0_0_12px_rgba(236,72,153,0.8)]"></div>
   </div>
 
-  <!-- Clean Obsidian Cinematic Backdrop with Smooth Scroll-Animated Lights & Parallax Grid -->
+  <!-- GPU-Fast Obsidian Cinematic Backdrop (Pure Radial Gradients, Zero Blur Cost) -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#050507]">
-    <div id="ambientRedGlow" class="absolute -top-24 left-[12%] w-[720px] h-[540px] bg-[#ff3b0a]/20 rounded-full blur-[150px] will-change-transform"></div>
-    <div id="ambientPurpleGlow" class="absolute top-[40%] right-[8%] w-[620px] h-[540px] bg-purple-600/18 rounded-full blur-[160px] will-change-transform"></div>
-    <div id="ambientAmberGlow" class="absolute -bottom-32 left-[35%] w-[560px] h-[460px] bg-pink-600/14 rounded-full blur-[160px] will-change-transform"></div>
-    <div id="bgGridParallax" class="absolute -inset-y-24 inset-x-0 bg-grid opacity-55 will-change-transform"></div>
+    <div id="ambientRedGlow" class="absolute -top-32 left-[8%] w-[760px] h-[620px] will-change-transform"
+         style="background: radial-gradient(circle, rgba(255,59,10,0.22) 0%, rgba(255,59,10,0.06) 42%, transparent 72%);"></div>
+    <div id="ambientPurpleGlow" class="absolute top-[36%] right-[4%] w-[680px] h-[580px] will-change-transform"
+         style="background: radial-gradient(circle, rgba(168,85,247,0.18) 0%, rgba(168,85,247,0.05) 42%, transparent 72%);"></div>
+    <div id="ambientAmberGlow" class="absolute -bottom-36 left-[30%] w-[620px] h-[520px] will-change-transform"
+         style="background: radial-gradient(circle, rgba(236,72,153,0.14) 0%, rgba(236,72,153,0.04) 42%, transparent 72%);"></div>
+    <div id="bgGridParallax" class="absolute -inset-y-24 inset-x-0 bg-grid opacity-50 will-change-transform"></div>
 
     <!-- Subtle Editorial Side Frame Ticks (Parallax on Scroll) -->
     <div id="bgTimelineLeft" class="hidden xl:flex fixed left-5 top-0 bottom-0 flex-col justify-between py-24 opacity-25 will-change-transform">
@@ -316,10 +312,8 @@
            src="assets/editing-drug-bg.png"
            alt=""
            aria-hidden="true"
-           class="w-[290px] sm:w-[400px] lg:w-[480px] h-auto select-none opacity-[0.17] sm:opacity-[0.21] drop-shadow-[0_0_45px_rgba(255,69,24,0.20)] transition-opacity duration-700" />
+           class="w-[290px] sm:w-[400px] lg:w-[480px] h-auto select-none opacity-[0.18] sm:opacity-[0.22]" />
     </div>
-
-    <div class="absolute inset-0 film-grain opacity-45"></div>
   </div>
 
   <!-- FIXED TOP NAVBAR -->
@@ -1604,9 +1598,9 @@
     }
 
     /* =========================================================================
-       6B. SMOOTH BACKGROUND SCROLL ANIMATIONS (GLOWS, PARALLAX GRID & TICKS)
+       6B. LENIS SMOOTH INERTIA SCROLL + UNIFIED GPU PARALLAX
        ========================================================================= */
-    function initScrollBgMotion() {
+    function initSmoothLenisAndScrollBg() {
       const wrap = document.getElementById('bgEditingGraphicWrap');
       const redGlow = document.getElementById('ambientRedGlow');
       const purpleGlow = document.getElementById('ambientPurpleGlow');
@@ -1615,69 +1609,99 @@
       const tlLeft = document.getElementById('bgTimelineLeft');
       const tlRight = document.getElementById('bgTimelineRight');
 
-      let targetP = 0, curP = 0;
-      let targetMX = 0, targetMY = 0, curMX = 0, curMY = 0;
+      // Initialize Lenis silky inertia scroll if loaded
+      let lenis = null;
+      if (typeof Lenis !== 'undefined') {
+        lenis = new Lenis({
+          lerp: 0.085,
+          smoothWheel: true,
+          wheelMultiplier: 1.0
+        });
 
-      function updateTarget() {
-        const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        // Anchor links use Lenis smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', (e) => {
+            const href = anchor.getAttribute('href');
+            if (!href || href === '#') {
+              e.preventDefault();
+              lenis.scrollTo(0);
+              return;
+            }
+            const target = document.querySelector(href);
+            if (target) {
+              e.preventDefault();
+              lenis.scrollTo(target, { offset: -20 });
+            }
+          });
+        });
+      }
+
+      function applyBackgroundTransforms(scrollY) {
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        targetP = Math.min(1, Math.max(0, scrollY / maxScroll));
-      }
-
-      window.addEventListener('scroll', updateTarget, { passive: true });
-      window.addEventListener('resize', updateTarget, { passive: true });
-
-      if (!window.matchMedia('(pointer: coarse)').matches) {
-        window.addEventListener('mousemove', (e) => {
-          targetMX = ((e.clientX / window.innerWidth) - 0.5) * 40;
-          targetMY = ((e.clientY / window.innerHeight) - 0.5) * 30;
-        }, { passive: true });
-      }
-
-      function tick() {
-        curP += (targetP - curP) * 0.08;
-        curMX += (targetMX - curMX) * 0.06;
-        curMY += (targetMY - curMY) * 0.06;
+        const p = Math.min(1, Math.max(0, scrollY / maxScroll));
 
         if (wrap) {
-          const wx = Math.sin(curP * Math.PI * 2) * 140 + (curP - 0.5) * 60 + curMX * 0.7;
-          const wy = (0.5 - curP) * 160 + curMY * 0.7;
-          const wrot = -5 + Math.sin(curP * Math.PI * 1.5) * 9;
-          const wscale = 0.94 + Math.sin(curP * Math.PI) * 0.24;
-          wrap.style.transform = `translate3d(${wx.toFixed(2)}px, ${wy.toFixed(2)}px, 0) rotate(${wrot.toFixed(2)}deg) scale(${wscale.toFixed(3)})`;
+          const wx = Math.sin(p * Math.PI * 2) * 120 + (p - 0.5) * 40;
+          const wy = (0.5 - p) * 140;
+          const wrot = -4 + Math.sin(p * Math.PI * 1.5) * 8;
+          const wscale = 0.95 + Math.sin(p * Math.PI) * 0.20;
+          wrap.style.transform = `translate3d(${wx.toFixed(1)}px, ${wy.toFixed(1)}px, 0) rotate(${wrot.toFixed(2)}deg) scale(${wscale.toFixed(3)})`;
         }
         if (redGlow) {
-          const rx = Math.sin(curP * Math.PI * 1.5) * 240 + curMX;
-          const ry = curP * 340 + curMY;
-          const rs = 1 + Math.sin(curP * Math.PI) * 0.25;
-          redGlow.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) scale(${rs.toFixed(3)})`;
+          const rx = Math.sin(p * Math.PI * 1.4) * 200;
+          const ry = p * 280;
+          redGlow.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
         }
         if (purpleGlow) {
-          const px = -Math.sin(curP * Math.PI * 1.4) * 210 - curMX * 0.8;
-          const py = (0.5 - curP) * 280 - curMY * 0.8;
-          const ps = 1.08 - curP * 0.14;
-          purpleGlow.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${ps.toFixed(3)})`;
+          const px = -Math.sin(p * Math.PI * 1.3) * 180;
+          const py = (0.5 - p) * 240;
+          purpleGlow.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
         }
         if (amberGlow) {
-          const ax = Math.cos(curP * Math.PI * 1.2) * 180 + curMX * 0.5;
-          const ay = -curP * 260 + curMY * 0.5;
+          const ax = Math.cos(p * Math.PI * 1.2) * 150;
+          const ay = -p * 220;
           amberGlow.style.transform = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 0)`;
         }
         if (grid) {
-          grid.style.transform = `translate3d(0, ${(-curP * 90).toFixed(1)}px, 0)`;
+          grid.style.transform = `translate3d(0, ${(-p * 80).toFixed(1)}px, 0)`;
         }
         if (tlLeft) {
-          tlLeft.style.transform = `translate3d(0, ${(-curP * 70).toFixed(1)}px, 0)`;
+          tlLeft.style.transform = `translate3d(0, ${(-p * 65).toFixed(1)}px, 0)`;
         }
         if (tlRight) {
-          tlRight.style.transform = `translate3d(0, ${(curP * 70).toFixed(1)}px, 0)`;
+          tlRight.style.transform = `translate3d(0, ${(p * 65).toFixed(1)}px, 0)`;
         }
-
-        requestAnimationFrame(tick);
       }
 
-      updateTarget();
-      requestAnimationFrame(tick);
+      if (lenis) {
+        lenis.on('scroll', (e) => {
+          applyBackgroundTransforms(e.scroll);
+          if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.update();
+        });
+
+        if (typeof gsap !== 'undefined') {
+          gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
+      } else {
+        window.addEventListener('scroll', () => {
+          applyBackgroundTransforms(window.pageYOffset || document.documentElement.scrollTop || 0);
+        }, { passive: true });
+      }
+
+      applyBackgroundTransforms(window.pageYOffset || 0);
+    }
+
+    function initScrollBgMotion() {
+      initSmoothLenisAndScrollBg();
     }
 
     function initCinematicScrollEffects() {
