@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Somashekar | @somz.frames — Video Editor & Visual Storyteller</title>
   <meta name="description" content="Portfolio of Somashekar (@somz.frames) — Instagram video editor crafting scroll-stopping reels, cinematic travel edits, and fast-cut visual stories." />
   
@@ -67,7 +67,19 @@
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <style>
-    /* Custom cinematic scrollbar */
+    /* Custom cinematic scrollbar & cross-device overflow safety */
+    html,
+    body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    button,
+    a,
+    [role="button"] {
+      touch-action: manipulation;
+    }
+
     .font-display {
       letter-spacing: -0.04em;
     }
@@ -100,9 +112,11 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       transition: border-color 0.35s ease, box-shadow 0.35s ease;
     }
-    .glass-card:hover {
-      border-color: rgba(255, 84, 38, 0.38);
-      box-shadow: 0 18px 42px -14px rgba(255, 69, 24, 0.16), 0 8px 24px -10px rgba(168, 85, 247, 0.14);
+    @media (hover: hover) {
+      .glass-card:hover {
+        border-color: rgba(255, 84, 38, 0.38);
+        box-shadow: 0 18px 42px -14px rgba(255, 69, 24, 0.16), 0 8px 24px -10px rgba(168, 85, 247, 0.14);
+      }
     }
 
     /* Soft Edge Mask for Cinematic Wallpapers */
@@ -143,17 +157,19 @@
       animation: floatReverse 7s ease-in-out infinite;
     }
 
-    /* Swipe Button (Cinematic swipe to action) */
+    /* Swipe Button (Cinematic swipe to action — touch + desktop responsive) */
     .swipe-button-container {
       position: relative;
       width: 100%;
-      height: 60px;
+      height: 56px;
       border-radius: 9999px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(16px);
       padding: 4px;
       user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
       overflow: hidden;
       box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
     }
@@ -168,26 +184,41 @@
     .swipe-button-thumb {
       position: absolute;
       left: 4px;
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: linear-gradient(135deg, #a855f7, #ec4899, #f59e0b);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: grab;
+      touch-action: none;
       z-index: 10;
       box-shadow: 0 4px 20px rgba(236, 72, 153, 0.4);
       transition: transform 0.05s ease-out, box-shadow 0.2s;
+    }
+    @media (min-width: 640px) {
+      .swipe-button-container {
+        height: 60px;
+      }
+      .swipe-button-thumb {
+        width: 52px;
+        height: 52px;
+      }
     }
     .swipe-button-thumb:active {
       cursor: grabbing;
       box-shadow: 0 4px 25px rgba(236, 72, 153, 0.8);
     }
     .swipe-button-text {
-      font-size: 0.85rem;
+      padding: 0 16px 0 58px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: clamp(0.72rem, 2.8vw, 0.85rem);
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       background: linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0.95), rgba(255,255,255,0.4));
       background-size: 200% 100%;
@@ -247,7 +278,7 @@
 <body class="bg-[#08090d] text-zinc-100 font-sans antialiased selection:bg-purple-500 selection:text-white relative overflow-x-hidden min-h-screen">
 
   <!-- INITIAL CINEMATIC INTRO SCREEN (like Akshara) -->
-  <div id="initialPageLoader" class="fixed inset-0 z-[100] bg-[#050608] flex flex-col items-center justify-center transition-all duration-700 select-none pointer-events-auto">
+  <div id="initialPageLoader" class="fixed inset-0 z-[100] bg-[#050608] flex flex-col items-center justify-center px-6 text-center transition-all duration-700 select-none pointer-events-auto">
     <div class="relative flex flex-col items-center">
       <!-- Camera Lens Frame -->
       <div class="relative w-24 h-24 rounded-3xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 p-[2px] shadow-2xl shadow-pink-500/30 mb-6 group">
@@ -282,11 +313,11 @@
 
   <!-- GPU-Fast Obsidian Cinematic Backdrop (Pure Radial Gradients, Zero Blur Cost) -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#050507]">
-    <div id="ambientRedGlow" class="absolute -top-32 left-[8%] w-[760px] h-[620px] will-change-transform"
+    <div id="ambientRedGlow" class="absolute -top-32 left-[4%] sm:left-[8%] w-[95vw] max-w-[760px] h-[55vh] max-h-[620px] will-change-transform"
          style="background: radial-gradient(circle, rgba(255,59,10,0.22) 0%, rgba(255,59,10,0.06) 42%, transparent 72%);"></div>
-    <div id="ambientPurpleGlow" class="absolute top-[36%] right-[4%] w-[680px] h-[580px] will-change-transform"
+    <div id="ambientPurpleGlow" class="absolute top-[36%] right-[2%] sm:right-[4%] w-[90vw] max-w-[680px] h-[50vh] max-h-[580px] will-change-transform"
          style="background: radial-gradient(circle, rgba(168,85,247,0.18) 0%, rgba(168,85,247,0.05) 42%, transparent 72%);"></div>
-    <div id="ambientAmberGlow" class="absolute -bottom-36 left-[30%] w-[620px] h-[520px] will-change-transform"
+    <div id="ambientAmberGlow" class="absolute -bottom-36 left-[10%] sm:left-[30%] w-[85vw] max-w-[620px] h-[45vh] max-h-[520px] will-change-transform"
          style="background: radial-gradient(circle, rgba(236,72,153,0.14) 0%, rgba(236,72,153,0.04) 42%, transparent 72%);"></div>
     <div id="bgGridParallax" class="absolute -inset-y-24 inset-x-0 bg-grid opacity-50 will-change-transform"></div>
 
@@ -312,42 +343,42 @@
            src="assets/editing-drug-bg.png"
            alt=""
            aria-hidden="true"
-           class="w-[290px] sm:w-[400px] lg:w-[480px] h-auto select-none opacity-[0.18] sm:opacity-[0.22]" />
+           class="w-[220px] sm:w-[360px] md:w-[420px] lg:w-[480px] h-auto select-none opacity-[0.16] sm:opacity-[0.22]" />
     </div>
   </div>
 
   <!-- FIXED TOP NAVBAR -->
   <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-[#08090d]/80 border-b border-white/10" id="main-header">
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
       
       <!-- Brand Logo -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-amber-500 p-[1.5px] shadow-lg shadow-purple-500/20 group-hover:scale-105 transition-transform duration-300">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-amber-500 p-[1.5px] shadow-lg shadow-purple-500/20 group-hover:scale-105 transition-transform duration-300 shrink-0">
           <div class="w-full h-full bg-[#0d0e15] rounded-[10px] flex items-center justify-center font-display font-black text-transparent bg-clip-text bg-gradient-to-tr from-purple-300 to-pink-200">
             SZ
           </div>
         </div>
         <div class="flex flex-col">
-          <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white flex items-center gap-1.5">
+          <span class="font-display font-extrabold text-base sm:text-lg lg:text-xl tracking-tight text-white flex items-center gap-1.5 whitespace-nowrap">
             Somz Frames
             <span class="inline-block w-1.5 h-1.5 rounded-full bg-pink-500 animate-ping"></span>
           </span>
-          <span class="text-xs text-zinc-400 font-medium tracking-wider -mt-1">@somz.frames</span>
+          <span class="text-[11px] sm:text-xs text-zinc-400 font-medium tracking-wider -mt-1 whitespace-nowrap">@somz.frames</span>
         </div>
       </a>
 
-      <!-- Desktop Nav Links -->
-      <div class="hidden md:flex items-center gap-1 lg:gap-2">
-        <a href="#about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-all duration-200" data-section="about">About</a>
-        <a href="#edits" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-all duration-200" data-section="edits">Featured Edits</a>
-        <a href="#skills" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-all duration-200" data-section="skills">Skills & Tools</a>
-        <a href="#contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-all duration-200" data-section="contact">Contact</a>
+      <!-- Desktop & Tablet Nav Links -->
+      <div class="hidden md:flex items-center gap-0.5 lg:gap-2">
+        <a href="#about" class="nav-link px-2.5 lg:px-3.5 py-2 rounded-lg text-[13px] lg:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap" data-section="about">About</a>
+        <a href="#edits" class="nav-link px-2.5 lg:px-3.5 py-2 rounded-lg text-[13px] lg:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap" data-section="edits">Featured Edits</a>
+        <a href="#skills" class="nav-link px-2.5 lg:px-3.5 py-2 rounded-lg text-[13px] lg:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap" data-section="skills">Skills & Tools</a>
+        <a href="#contact" class="nav-link px-2.5 lg:px-3.5 py-2 rounded-lg text-[13px] lg:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap" data-section="contact">Contact</a>
       </div>
 
-      <!-- Instagram CTA Button (Desktop) -->
-      <div class="hidden md:flex items-center gap-3">
+      <!-- Instagram CTA Button (Desktop & Tablet) -->
+      <div class="hidden md:flex items-center gap-3 shrink-0">
         <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-           class="group relative inline-flex items-center gap-2 px-4 py-2 rounded-full font-medium text-sm text-white overflow-hidden shadow-lg shadow-pink-500/20 hover:shadow-pink-500/35 transition-all duration-300 active:scale-95">
+           class="group relative inline-flex items-center gap-2 px-3.5 lg:px-4 py-2 rounded-full font-medium text-xs lg:text-sm text-white overflow-hidden shadow-lg shadow-pink-500/20 hover:shadow-pink-500/35 transition-all duration-300 active:scale-95 whitespace-nowrap">
           <span class="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 transition-all duration-300 group-hover:opacity-90"></span>
           <span class="relative flex items-center gap-2">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
@@ -358,13 +389,14 @@
       </div>
 
       <!-- Mobile Hamburger Button -->
-      <div class="flex items-center gap-2 md:hidden">
+      <div class="flex items-center gap-2 md:hidden shrink-0">
         <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-           class="p-2 rounded-lg bg-pink-500/10 text-pink-400 border border-pink-500/20" title="Visit Instagram">
-          <i data-lucide="instagram" class="w-5 h-5"></i>
+           class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-pink-500/10 text-pink-400 border border-pink-500/20 active:scale-95 transition" title="Visit Instagram" aria-label="Visit @somz.frames on Instagram">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
         </a>
-        <button id="mobile-menu-btn" class="p-2.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 focus:outline-none" aria-label="Toggle Navigation Menu">
-          <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+        <button id="mobile-menu-btn" type="button" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-zinc-300 hover:text-white hover:bg-white/5 focus:outline-none active:scale-95 transition" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg id="menu-icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
         </button>
       </div>
 
@@ -372,15 +404,15 @@
 
     <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-6 bg-[#0c0e15]/95 border-b border-white/10 backdrop-blur-xl transition-all duration-300">
-      <div class="flex flex-col space-y-2">
-        <a href="#about" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition" onclick="closeMobileMenu()">About</a>
-        <a href="#edits" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition" onclick="closeMobileMenu()">Featured Edits</a>
-        <a href="#skills" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition" onclick="closeMobileMenu()">Skills & Tools</a>
-        <a href="#contact" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition" onclick="closeMobileMenu()">Contact</a>
+      <div class="flex flex-col space-y-1.5">
+        <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition" onclick="closeMobileMenu()">About</a>
+        <a href="#edits" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition" onclick="closeMobileMenu()">Featured Edits</a>
+        <a href="#skills" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition" onclick="closeMobileMenu()">Skills & Tools</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition" onclick="closeMobileMenu()">Contact</a>
         <div class="pt-3">
           <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-             class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white font-semibold text-sm shadow-lg shadow-pink-500/20">
-            <i data-lucide="instagram" class="w-4 h-4"></i>
+             class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white font-semibold text-sm shadow-lg shadow-pink-500/20">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
             <span>Follow @somz.frames</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
@@ -390,38 +422,38 @@
   </header>
 
   <!-- MAIN CONTENT CONTAINER -->
-  <main class="relative z-10 pt-20">
+  <main class="relative z-10 pt-16 sm:pt-20">
 
     <!-- HERO SECTION -->
-    <section id="hero" class="min-h-[92vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative overflow-hidden">
-      <div class="max-w-4xl mx-auto text-center reveal relative z-10" id="hero-content">
+    <section id="hero" class="min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] lg:min-h-[92vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24 relative overflow-hidden">
+      <div class="w-full max-w-4xl mx-auto text-center reveal relative z-10" id="hero-content">
         
         <!-- Status Pill -->
-        <div id="hero-status-pill" class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card border border-purple-500/30 text-purple-300 text-xs sm:text-sm font-medium mb-6 sm:mb-8 shadow-inner shadow-purple-500/20">
-          <span class="flex h-2 w-2 relative">
+        <div id="hero-status-pill" class="inline-flex items-center justify-center gap-2 max-w-full px-3.5 sm:px-4 py-1.5 rounded-full glass-card border border-purple-500/30 text-purple-300 text-[11px] sm:text-sm font-medium mb-5 sm:mb-8 shadow-inner shadow-purple-500/20">
+          <span class="flex h-2 w-2 shrink-0 relative">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
           </span>
-          <span>Reels & Video Editor · Open for Collaborations</span>
+          <span class="truncate">Reels & Video Editor · Open for Collaborations</span>
         </div>
 
         <!-- Big Headline with Tight Grotesque Sans + Editorial Serif -->
-        <h1 id="hero-headline" class="font-display text-4xl sm:text-6xl md:text-7xl font-black tracking-[-0.045em] leading-[1.06] mb-6 text-[#f5efe0] overflow-hidden pb-1">
+        <h1 id="hero-headline" class="font-display text-[clamp(2.2rem,8.5vw,4.75rem)] font-black tracking-[-0.045em] leading-[1.08] mb-5 sm:mb-6 text-[#f5efe0] pb-2">
           <span class="inline-block hero-word">Crafting</span>
           <span class="inline-block hero-word">stories</span>
           <br class="hidden sm:inline" />
-          <span class="inline-block hero-word font-serif italic font-bold tracking-[-0.02em] text-transparent bg-clip-text bg-gradient-to-r from-[#f5efe0] via-[#ff5c28] to-pink-400 animate-gradient-x">
+          <span class="inline sm:inline-block hero-word font-serif italic font-bold tracking-[-0.02em] text-transparent bg-clip-text bg-gradient-to-r from-[#f5efe0] via-[#ff5c28] to-pink-400 animate-gradient-x">
             through the edit.
           </span>
         </h1>
 
         <!-- Subheadline -->
-        <p id="hero-subheadline" class="text-base sm:text-xl text-zinc-300/90 font-normal max-w-2xl mx-auto mb-10 leading-relaxed">
+        <p id="hero-subheadline" class="text-sm sm:text-lg md:text-xl text-zinc-300/90 font-normal max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed px-1">
           Turning raw footage into scroll-stopping reels, cinematic montages, and dynamic visual rhythms built for Instagram.
         </p>
 
         <!-- Hero CTAs -->
-        <div id="hero-ctas" class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 mb-14 sm:mb-16">
+        <div id="hero-ctas" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-5 mb-10 sm:mb-16 max-w-md sm:max-w-none mx-auto">
           <a href="#edits" 
              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-white text-zinc-950 font-bold text-sm hover:bg-zinc-200 transition duration-300 shadow-xl shadow-white/10 hover:shadow-white/20 active:scale-95">
             <i data-lucide="play" class="w-4 h-4 fill-current"></i>
@@ -436,22 +468,22 @@
         </div>
 
         <!-- Fast Feature Bar / Editor Metrics -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto pt-6 border-t border-white/5">
-          <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-            <div class="text-xs text-zinc-400 font-medium">Format</div>
-            <div class="text-sm sm:text-base font-bold text-white mt-0.5">9:16 Vertical Reels</div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 max-w-3xl mx-auto pt-6 border-t border-white/5">
+          <div class="p-3 sm:p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
+            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Format</div>
+            <div class="text-xs sm:text-sm md:text-base font-bold text-white mt-0.5">9:16 Vertical Reels</div>
           </div>
-          <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-            <div class="text-xs text-zinc-400 font-medium">Style</div>
-            <div class="text-sm sm:text-base font-bold text-pink-400 mt-0.5">Beat Sync & Cuts</div>
+          <div class="p-3 sm:p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
+            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Style</div>
+            <div class="text-xs sm:text-sm md:text-base font-bold text-pink-400 mt-0.5">Beat Sync & Cuts</div>
           </div>
-          <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-            <div class="text-xs text-zinc-400 font-medium">Focus</div>
-            <div class="text-sm sm:text-base font-bold text-purple-400 mt-0.5">Color & Pacing</div>
+          <div class="p-3 sm:p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
+            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Focus</div>
+            <div class="text-xs sm:text-sm md:text-base font-bold text-purple-400 mt-0.5">Color & Pacing</div>
           </div>
-          <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-            <div class="text-xs text-zinc-400 font-medium">Location</div>
-            <div class="text-sm sm:text-base font-bold text-amber-400 mt-0.5">India 🇮🇳</div>
+          <div class="p-3 sm:p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
+            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Location</div>
+            <div class="text-xs sm:text-sm md:text-base font-bold text-amber-400 mt-0.5">India 🇮🇳</div>
           </div>
         </div>
 
@@ -459,26 +491,26 @@
     </section>
 
     <!-- ABOUT SECTION -->
-    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+    <section id="about" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
       
       <!-- Section Header -->
-      <div class="flex flex-col items-center text-center mb-14">
+      <div class="flex flex-col items-center text-center mb-10 sm:mb-14">
         <span class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-2">Behind The Screen</span>
         <h2 class="font-display text-3xl sm:text-4xl font-black tracking-[-0.04em] text-white">About <span class="font-serif font-bold tracking-[-0.02em]">Somashekar</span></h2>
         <div class="w-16 h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full mt-3"></div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
         
         <!-- Left: Visual Profile / Camera Framing Card -->
         <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-sm">
+          <div class="relative w-full max-w-sm md:max-w-md lg:max-w-sm">
             
             <!-- Ambient Card Backlight -->
             <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-600 opacity-30 blur-xl"></div>
             
             <!-- Framing Card -->
-            <div class="relative rounded-2xl glass-card p-6 border border-white/10 overflow-hidden">
+            <div class="relative rounded-2xl glass-card p-4 sm:p-6 border border-white/10 overflow-hidden">
               
               <!-- Camera HUD Overlay Details -->
               <div class="flex justify-between items-center text-[10px] font-mono text-zinc-400 mb-4 pb-2 border-b border-white/5">
@@ -490,7 +522,7 @@
               </div>
 
               <!-- Visual Timeline & Editor Badge (No stock photos) -->
-              <div class="aspect-square w-full rounded-xl overflow-hidden relative mb-5 bg-[#0e1018] border border-white/10 flex flex-col justify-between p-5 group">
+              <div class="min-h-[265px] sm:aspect-square w-full rounded-xl overflow-hidden relative mb-4 sm:mb-5 bg-[#0e1018] border border-white/10 flex flex-col justify-between p-4 sm:p-5 group">
                 
                 <!-- Ambient Glow inside HUD -->
                 <div class="absolute inset-0 bg-gradient-to-tr from-purple-900/20 via-pink-900/20 to-transparent"></div>
@@ -600,8 +632,8 @@
     </section>
 
     <!-- CINEMATIC MANIFESTO PARALLAX INTERLUDE ("TRUST THE PROCESS") -->
-    <section id="manifesto" class="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
-      <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-black aspect-[16/7] min-h-[200px] sm:min-h-[280px]">
+    <section id="manifesto" class="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
+      <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-black aspect-[16/9] sm:aspect-[16/8] lg:aspect-[16/7] min-h-[180px] sm:min-h-[260px]">
         <img id="manifestoParallaxImg"
              src="assets/trust-process-bg.jpg"
              alt="Trust the Process"
@@ -611,35 +643,35 @@
     </section>
 
     <!-- FEATURED EDITS SECTION (REELS SHOWCASE) -->
-    <section id="edits" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+    <section id="edits" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
       
       <!-- Section Header -->
       <div class="flex flex-col items-center text-center mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-pink-400 mb-2">Portfolio</span>
         <h2 class="font-display text-3xl sm:text-5xl font-black tracking-[-0.04em] text-white">Featured Reels &amp; <span class="font-serif font-bold tracking-[-0.02em]">Edits</span></h2>
         <p class="text-zinc-400 text-sm sm:text-base max-w-xl mt-3">
-          Direct reels and visual edits automatically synced from <a href="https://www.instagram.com/somz.frames" target="_blank" class="text-pink-400 hover:underline">@somz.frames</a>.
+          Direct reels and visual edits automatically synced from <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" class="text-pink-400 hover:underline">@somz.frames</a>.
         </p>
         <div class="w-16 h-1 bg-gradient-to-r from-pink-500 to-amber-500 rounded-full mt-4"></div>
       </div>
 
       <!-- Action & Category Bar -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 sm:mb-10 max-w-5xl mx-auto">
         <!-- Category Filter Pills -->
         <div class="flex items-center justify-center flex-wrap gap-2" id="filter-container">
-          <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-black shadow-lg" data-category="all">
+          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-black shadow-lg" data-category="all">
             All Reels
           </button>
-          <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 glass-card text-zinc-400 hover:text-white" data-category="Cinematic">
+          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 glass-card text-zinc-400 hover:text-white" data-category="Cinematic">
             Cinematic
           </button>
-          <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 glass-card text-zinc-400 hover:text-white" data-category="Travel">
+          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 glass-card text-zinc-400 hover:text-white" data-category="Travel">
             Travel
           </button>
-          <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 glass-card text-zinc-400 hover:text-white" data-category="Fast-Cut">
+          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 glass-card text-zinc-400 hover:text-white" data-category="Fast-Cut">
             Fast-Cut
           </button>
-          <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 glass-card text-zinc-400 hover:text-white" data-category="Beat Sync">
+          <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 glass-card text-zinc-400 hover:text-white" data-category="Beat Sync">
             Beat Sync
           </button>
         </div>
@@ -715,14 +747,14 @@
       </div>
 
       <!-- Edits Grid (Dynamically Populated from EDITS_DATA array) -->
-      <div id="edits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      <div id="edits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 max-w-6xl mx-auto">
         <!-- Rendered by JavaScript -->
       </div>
 
       <!-- Easy Add Banner -->
-      <div class="mt-14 p-6 rounded-2xl glass-card border border-white/10 text-center max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="text-left">
-          <div class="text-sm font-bold text-white flex items-center gap-2">
+      <div class="mt-10 sm:mt-14 p-5 sm:p-6 rounded-2xl glass-card border border-white/10 text-center sm:text-left max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <div class="text-sm font-bold text-white flex items-center justify-center sm:justify-start gap-2">
             <i data-lucide="plus-circle" class="w-4 h-4 text-pink-400"></i>
             <span>Want to see more new cuts?</span>
           </div>
@@ -731,8 +763,8 @@
           </p>
         </div>
         <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-400 border border-pink-500/30 text-xs font-semibold whitespace-nowrap transition">
-          <i data-lucide="instagram" class="w-4 h-4"></i>
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-400 border border-pink-500/30 text-xs font-semibold whitespace-nowrap transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
           <span>Check @somz.frames</span>
         </a>
       </div>
@@ -740,10 +772,10 @@
     </section>
 
     <!-- SKILLS SECTION -->
-    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+    <section id="skills" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
       
       <!-- Section Header -->
-      <div class="flex flex-col items-center text-center mb-14">
+      <div class="flex flex-col items-center text-center mb-10 sm:mb-14">
         <span class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">Toolkit & Craft</span>
         <h2 class="font-display text-3xl sm:text-4xl font-black tracking-[-0.04em] text-white">Skills &amp; Editing <span class="font-serif font-bold tracking-[-0.02em]">Arsenal</span></h2>
         <p class="text-zinc-400 text-sm sm:text-base max-w-xl mt-3">
@@ -753,10 +785,10 @@
       </div>
 
       <!-- Skills Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
         
         <!-- Category 1: Editing Software -->
-        <div class="glass-card rounded-2xl p-6 sm:p-7 border border-white/10 relative group hover:border-purple-500/40 transition duration-300">
+        <div class="glass-card rounded-2xl p-5 sm:p-7 border border-white/10 relative group hover:border-purple-500/40 transition duration-300">
           <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
             <i data-lucide="monitor-play" class="w-6 h-6"></i>
           </div>
@@ -764,41 +796,41 @@
           <p class="text-xs text-zinc-400 mb-6">Primary creative suite used for cutting, keyframing, and reel styling.</p>
           
           <ul class="space-y-3">
-            <li class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10">
-              <div class="flex items-center gap-3">
-                <span class="w-2.5 h-2.5 rounded-full bg-pink-500 shadow-sm shadow-pink-500"></span>
-                <div>
+            <li class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/[0.03] border border-white/10">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-pink-500 shadow-sm shadow-pink-500"></span>
+                <div class="min-w-0">
                   <span class="text-sm font-bold text-white block">CapCut Desktop</span>
                   <span class="text-[11px] text-zinc-400">Multi-track timeline & speed curves</span>
                 </div>
               </div>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-pink-500/15 text-pink-300 border border-pink-500/25 font-semibold">Primary</span>
+              <span class="px-2 py-0.5 shrink-0 rounded text-[10px] font-mono bg-pink-500/15 text-pink-300 border border-pink-500/25 font-semibold">Primary</span>
             </li>
-            <li class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10">
-              <div class="flex items-center gap-3">
-                <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
-                <div>
+            <li class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/[0.03] border border-white/10">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-purple-400"></span>
+                <div class="min-w-0">
                   <span class="text-sm font-bold text-white block">CapCut Mobile</span>
                   <span class="text-[11px] text-zinc-400">Quick turnarounds & trending cuts</span>
                 </div>
               </div>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/15 text-purple-300 border border-purple-500/25">Mobile</span>
+              <span class="px-2 py-0.5 shrink-0 rounded text-[10px] font-mono bg-purple-500/15 text-purple-300 border border-purple-500/25">Mobile</span>
             </li>
-            <li class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10">
-              <div class="flex items-center gap-3">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                <div>
+            <li class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/[0.03] border border-white/10">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-amber-400"></span>
+                <div class="min-w-0">
                   <span class="text-sm font-bold text-white block">Keyframing & FX</span>
                   <span class="text-[11px] text-zinc-400">Smooth zoom, masking & audio sync</span>
                 </div>
               </div>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/25">Mastery</span>
+              <span class="px-2 py-0.5 shrink-0 rounded text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/25">Mastery</span>
             </li>
           </ul>
         </div>
 
         <!-- Category 2: Techniques -->
-        <div class="glass-card rounded-2xl p-6 sm:p-7 border border-white/10 relative group hover:border-pink-500/40 transition duration-300">
+        <div class="glass-card rounded-2xl p-5 sm:p-7 border border-white/10 relative group hover:border-pink-500/40 transition duration-300">
           <div class="w-12 h-12 rounded-xl bg-pink-500/15 border border-pink-500/30 text-pink-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
             <i data-lucide="sliders" class="w-6 h-6"></i>
           </div>
@@ -816,7 +848,7 @@
         </div>
 
         <!-- Category 3: Platforms & Formats -->
-        <div class="glass-card rounded-2xl p-6 sm:p-7 border border-white/10 relative group hover:border-amber-500/40 transition duration-300">
+        <div class="glass-card rounded-2xl p-5 sm:p-7 border border-white/10 relative group hover:border-amber-500/40 transition duration-300 md:col-span-2 lg:col-span-1">
           <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
             <i data-lucide="smartphone" class="w-6 h-6"></i>
           </div>
@@ -853,25 +885,25 @@
     </section>
 
     <!-- CONTACT / COLLABORATION SECTION -->
-    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
+    <section id="contact" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
       
-      <div class="relative rounded-3xl glass-card border border-white/10 p-8 sm:p-12 md:p-16 text-center overflow-hidden">
+      <div class="relative rounded-2xl sm:rounded-3xl glass-card border border-white/10 p-5 sm:p-10 md:p-14 text-center overflow-hidden">
         
         <!-- Ambient Backdrop Flare -->
-        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-gradient-to-br from-purple-600/30 via-pink-600/20 to-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-gradient-to-br from-purple-600/30 via-pink-600/20 to-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
         <span class="text-xs font-bold uppercase tracking-widest text-pink-400 mb-2 inline-block">Work Together</span>
         
-        <h2 class="font-display text-3xl sm:text-5xl font-black tracking-[-0.04em] text-white mb-4">
+        <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-black tracking-[-0.04em] text-white mb-4">
           Let's collaborate on your <span class="font-serif font-bold tracking-[-0.02em]">next reel.</span>
         </h2>
 
-        <p class="text-zinc-300 text-sm sm:text-base max-w-xl mx-auto mb-10 leading-relaxed">
+        <p class="text-zinc-300 text-sm sm:text-base max-w-xl mx-auto mb-8 sm:mb-10 leading-relaxed">
           Have raw travel clips, gaming highlights, fitness footage, or product reels that need professional cuts and rhythm? Send a message and let's craft something memorable.
         </p>
 
         <!-- Interactive Swipe to Action Button (Inspired by Akshara) -->
-        <div class="max-w-md mx-auto mb-6">
+        <div class="max-w-md mx-auto mb-5 sm:mb-6">
           <div class="swipe-button-container" id="swipeBtnContainer">
             <div class="swipe-button-track">
               <div class="swipe-button-thumb" id="swipeBtnThumb">
@@ -883,7 +915,7 @@
         </div>
 
         <!-- Main Action Buttons -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-10">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-md mx-auto mb-8 sm:mb-10">
           
           <!-- Instagram Direct Button -->
           <a href="https://www.instagram.com/somz.frames" target="_blank" rel="noopener noreferrer" 
@@ -903,17 +935,17 @@
         </div>
 
         <!-- Contact Placeholders -->
-        <div class="flex flex-wrap justify-center items-center gap-6 text-xs text-zinc-400 pt-6 border-t border-white/5">
+        <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 text-xs text-zinc-400 pt-6 border-t border-white/5">
           <div class="flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            <svg class="w-3.5 h-3.5 shrink-0 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
             <span>Instagram: <strong class="text-zinc-200">@somz.frames</strong></span>
           </div>
           <div class="flex items-center gap-1.5">
-            <i data-lucide="mail" class="w-3.5 h-3.5 text-purple-400"></i>
-            <span>Email: <span class="text-zinc-300 font-mono">somashekarys01@gmail.com</span></span>
+            <i data-lucide="mail" class="w-3.5 h-3.5 shrink-0 text-purple-400"></i>
+            <span>Email: <span class="text-zinc-300 font-mono break-all sm:break-normal">somashekarys01@gmail.com</span></span>
           </div>
           <div class="flex items-center gap-1.5">
-            <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0 text-emerald-400"></i>
             <span>WhatsApp: <span class="text-zinc-300">Available on request</span></span>
           </div>
         </div>
@@ -925,13 +957,13 @@
   </main>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2 px-4 py-3 rounded-xl bg-zinc-900 border border-purple-500/40 text-white text-sm shadow-2xl">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+  <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center justify-center sm:justify-start gap-2 px-4 py-3 rounded-xl bg-zinc-900 border border-purple-500/40 text-white text-sm shadow-2xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 text-emerald-400"></i>
     <span id="toast-message">Copied to clipboard!</span>
   </div>
 
   <!-- FOOTER -->
-  <footer class="border-t border-white/10 py-12 px-4 sm:px-6 lg:px-8 bg-[#06070a] relative z-10">
+  <footer class="border-t border-white/10 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#06070a] relative z-10 text-center sm:text-left">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
       
       <div class="flex items-center gap-3">
@@ -1388,15 +1420,16 @@
         const hasVideo = Boolean(item.videoUrl);
         const hasPoster = Boolean(item.posterUrl);
 
-        return `
-          <div class="edit-card group glass-card rounded-3xl overflow-hidden border border-white/10 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:border-pink-500/40 shadow-2xl">
+      return `
+          <div class="edit-card group glass-card rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 flex flex-col transition-all duration-300 md:hover:-translate-y-1 hover:border-pink-500/40 shadow-2xl">
             
             <!-- Clean Full-Bleed 16:9 Native Video Showcase Frame (Rovera Style) -->
-            <div class="reel-media-frame relative w-full aspect-[16/9] overflow-hidden bg-black rounded-t-3xl border-b border-white/5">
+            <div class="reel-media-frame relative w-full aspect-[16/9] overflow-hidden bg-black rounded-t-2xl sm:rounded-t-3xl border-b border-white/5">
               
               ${hasVideo ? `
-                <video class="reel-video w-full h-full object-cover object-center"
-                       loop muted playsinline preload="metadata"
+                <video class="reel-video w-full h-full object-cover object-center cursor-pointer"
+                       loop muted playsinline webkit-playsinline preload="metadata"
+                       onclick="if(this.paused){this.play().catch(()=>{})}"
                        ${hasPoster ? `poster="${item.posterUrl}"` : ''}>
                   <source src="${item.videoUrl}" type="video/mp4" />
                 </video>
@@ -1406,11 +1439,11 @@
                      loading="lazy"
                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
               ` : `
-                <div class="w-full h-full bg-gradient-to-br from-[#161224] via-[#0b0d14] to-[#1a0f1c] flex flex-col items-center justify-center p-6 text-center">
-                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 p-[2px] mb-4 shadow-xl shadow-pink-500/20">
-                    <div class="w-full h-full bg-[#090a0f] rounded-[14px] flex items-center justify-center font-display font-black text-2xl text-white">SZ</div>
+                <div class="w-full h-full bg-gradient-to-br from-[#161224] via-[#0b0d14] to-[#1a0f1c] flex flex-col items-center justify-center p-4 sm:p-6 text-center">
+                  <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 p-[2px] mb-3 sm:mb-4 shadow-xl shadow-pink-500/20">
+                    <div class="w-full h-full bg-[#090a0f] rounded-[14px] flex items-center justify-center font-display font-black text-xl sm:text-2xl text-white">SZ</div>
                   </div>
-                  <div class="font-display font-bold text-white text-base mb-1">${item.title}</div>
+                  <div class="font-display font-bold text-white text-sm sm:text-base mb-1 line-clamp-1">${item.title}</div>
                   <div class="font-mono text-[11px] text-zinc-400">@somz.frames</div>
                 </div>
               `}
@@ -1419,21 +1452,21 @@
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none"></div>
 
               <!-- Top-Right Glass Format Badge -->
-              <span class="absolute top-3.5 right-3.5 z-10 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] uppercase tracking-wider font-medium pointer-events-none">
+              <span class="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-10 px-2.5 sm:px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] uppercase tracking-wider font-medium pointer-events-none">
                 16:9 · ${item.category}
               </span>
 
               ${hasVideo ? `
-                <!-- Bottom-Right Circular Mute/Unmute Toggle (Rovera Style) -->
+                <!-- Bottom-Right Circular Mute/Unmute Toggle (Rovera Style, >=44px mobile touch target) -->
                 <button type="button"
                         onclick="toggleReelMute(this)"
                         aria-label="Unmute reel audio"
-                        class="reel-mute-btn absolute bottom-3.5 right-3.5 z-20 w-10 h-10 rounded-full flex items-center justify-center bg-black/60 hover:bg-black/85 backdrop-blur-md border border-white/20 text-amber-400 transition-all shadow-xl cursor-pointer hover:border-amber-400 hover:scale-105 active:scale-95">
+                        class="reel-mute-btn absolute bottom-3 right-3 sm:bottom-3.5 sm:right-3.5 z-20 w-11 h-11 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-black/65 hover:bg-black/85 backdrop-blur-md border border-white/20 text-amber-400 transition-all shadow-xl cursor-pointer hover:border-amber-400 hover:scale-105 active:scale-95">
                   ${ICON_MUTED}
                 </button>
               ` : `
                 <a href="${item.instagramUrl || item.reelUrl}" target="_blank" rel="noopener noreferrer"
-                   class="absolute bottom-3.5 right-3.5 z-20 px-3.5 py-1.5 rounded-full bg-black/65 hover:bg-black/90 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] uppercase tracking-wider transition-all hover:border-pink-400">
+                   class="absolute bottom-3 right-3 sm:bottom-3.5 sm:right-3.5 z-20 px-3.5 py-2 sm:py-1.5 rounded-full bg-black/65 hover:bg-black/90 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] uppercase tracking-wider transition-all hover:border-pink-400">
                   Play on IG ↗
                 </a>
               `}
@@ -1441,9 +1474,9 @@
             </div>
 
             <!-- Card Body Details (Clean & Minimal) -->
-            <div class="p-5 flex flex-col flex-grow justify-between bg-[#0a0b10]">
+            <div class="p-4 sm:p-5 flex flex-col flex-grow justify-between bg-[#0a0b10]">
               <div>
-                <h3 class="font-display font-bold text-lg text-white group-hover:text-orange-400 transition-colors">
+                <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-orange-400 transition-colors">
                   ${item.title}
                 </h3>
                 <p class="text-xs text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed">
@@ -1452,9 +1485,9 @@
               </div>
 
               <!-- Action Row -->
-              <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between gap-2">
-                <span class="text-[11px] font-mono text-zinc-500">${item.style}</span>
-                <div class="flex items-center gap-2">
+              <div class="pt-3.5 sm:pt-4 mt-3.5 sm:mt-4 border-t border-white/5 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-mono text-zinc-500 flex-1 min-w-0 truncate">${item.style}</span>
+                <div class="flex items-center gap-2 shrink-0">
                   <a href="${item.instagramUrl || item.reelUrl}" target="_blank" rel="noopener noreferrer" 
                      class="inline-flex items-center gap-1.5 py-2 px-4 rounded-full bg-white/10 hover:bg-white text-white hover:text-black text-xs font-semibold transition-all">
                     <span>Watch</span>
@@ -1476,6 +1509,10 @@
 
       lucide.createIcons();
       initReelVideoAutoplay();
+      requestAnimationFrame(() => {
+        if (window.__portfolioLenis) window.__portfolioLenis.resize();
+        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+      });
     }
 
     // Filter Buttons Interaction
@@ -1565,41 +1602,41 @@
     }
 
     /* =========================================================================
-       5. TIMELINE SCRUBBER PROGRESS BAR
+       5 & 6. UNIFIED SCROLL TIMELINE, PARALLAX, LENIS & VIEWPORT-ADAPTIVE BG MOTION
        ========================================================================= */
     function initScrollProgressTimeline() {
-      const timeline = document.getElementById('scrollProgressTimeline');
-      if (!timeline) return;
-
-      window.addEventListener('scroll', () => {
-        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-        if (totalHeight <= 0) return;
-        const progress = (window.pageYOffset / totalHeight) * 100;
-        timeline.style.width = Math.min(progress, 100) + '%';
-      }, { passive: true });
+      // Handled inside unified scroll loop (initSmoothLenisAndScrollBg)
     }
 
-    /* =========================================================================
-       6. HERO PARALLAX SCROLL (Zoom & Float)
-       ========================================================================= */
     function initHeroParallaxScroll() {
-      const hero = document.getElementById('hero');
-      const heroContent = document.getElementById('hero-content');
-      if (!hero || !heroContent) return;
-
-      window.addEventListener('scroll', () => {
-        const scrollY = window.pageYOffset;
-        if (scrollY < window.innerHeight) {
-          const progress = scrollY / window.innerHeight;
-          heroContent.style.transform = `translateY(${progress * 50}px)`;
-          heroContent.style.opacity = `${1 - progress * 0.5}`;
-        }
-      }, { passive: true });
+      // Handled inside unified scroll loop (initSmoothLenisAndScrollBg)
     }
 
-    /* =========================================================================
-       6B. LENIS SMOOTH INERTIA SCROLL + UNIFIED GPU PARALLAX
-       ========================================================================= */
+    function updateNavbarScrollspy(scrollY) {
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sectionIds = ['about', 'edits', 'skills', 'contact'];
+      let current = '';
+
+      for (const id of sectionIds) {
+        const section = document.getElementById(id);
+        if (!section) continue;
+        const sectionTop = section.offsetTop - 130;
+        const sectionHeight = section.offsetHeight;
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          current = id;
+        }
+      }
+
+      navLinks.forEach(link => {
+        link.classList.remove('text-white', 'bg-white/10');
+        link.classList.add('text-zinc-300');
+        if (link.getAttribute('data-section') === current) {
+          link.classList.add('text-white', 'bg-white/10');
+          link.classList.remove('text-zinc-300');
+        }
+      });
+    }
+
     function initSmoothLenisAndScrollBg() {
       const wrap = document.getElementById('bgEditingGraphicWrap');
       const redGlow = document.getElementById('ambientRedGlow');
@@ -1608,8 +1645,10 @@
       const grid = document.getElementById('bgGridParallax');
       const tlLeft = document.getElementById('bgTimelineLeft');
       const tlRight = document.getElementById('bgTimelineRight');
+      const timeline = document.getElementById('scrollProgressTimeline');
+      const heroContent = document.getElementById('hero-content');
 
-      // Initialize Lenis silky inertia scroll if loaded
+      // Initialize Lenis silky inertia scroll (native momentum on touch devices, smooth lerp on wheel)
       let lenis = null;
       if (typeof Lenis !== 'undefined') {
         lenis = new Lenis({
@@ -1617,8 +1656,9 @@
           smoothWheel: true,
           wheelMultiplier: 1.0
         });
+        window.__portfolioLenis = lenis;
 
-        // Anchor links use Lenis smooth scroll
+        // Anchor links use Lenis smooth scroll with dynamic navbar offset
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
           anchor.addEventListener('click', (e) => {
             const href = anchor.getAttribute('href');
@@ -1630,36 +1670,59 @@
             const target = document.querySelector(href);
             if (target) {
               e.preventDefault();
-              lenis.scrollTo(target, { offset: -20 });
+              const headerOffset = window.innerWidth < 640 ? -68 : -84;
+              lenis.scrollTo(target, { offset: headerOffset });
             }
           });
         });
       }
 
-      function applyBackgroundTransforms(scrollY) {
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      let lastSpyY = -999;
+
+      function applyScrollFrame(scrollY) {
+        const vw = window.innerWidth || 1200;
+        const vh = window.innerHeight || 800;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
         const p = Math.min(1, Math.max(0, scrollY / maxScroll));
+        // Scale horizontal travel proportionally on narrow phones/tablets so artwork stays centered cleanly
+        const vwScale = Math.min(1, Math.max(0.28, vw / 1200));
+
+        if (timeline) {
+          timeline.style.width = (p * 100).toFixed(2) + '%';
+        }
+
+        if (heroContent) {
+          if (scrollY < vh) {
+            const heroProg = scrollY / vh;
+            const shiftY = heroProg * (vw < 640 ? 22 : 46);
+            heroContent.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0)`;
+            heroContent.style.opacity = `${Math.max(0.35, 1 - heroProg * 0.5).toFixed(3)}`;
+          } else {
+            heroContent.style.transform = 'translate3d(0, 0px, 0)';
+            heroContent.style.opacity = '1';
+          }
+        }
 
         if (wrap) {
-          const wx = Math.sin(p * Math.PI * 2) * 120 + (p - 0.5) * 40;
-          const wy = (0.5 - p) * 140;
+          const wx = (Math.sin(p * Math.PI * 2) * 120 + (p - 0.5) * 40) * vwScale;
+          const wy = (0.5 - p) * (vw < 640 ? 90 : 140);
           const wrot = -4 + Math.sin(p * Math.PI * 1.5) * 8;
-          const wscale = 0.95 + Math.sin(p * Math.PI) * 0.20;
+          const wscale = 0.95 + Math.sin(p * Math.PI) * 0.18;
           wrap.style.transform = `translate3d(${wx.toFixed(1)}px, ${wy.toFixed(1)}px, 0) rotate(${wrot.toFixed(2)}deg) scale(${wscale.toFixed(3)})`;
         }
         if (redGlow) {
-          const rx = Math.sin(p * Math.PI * 1.4) * 200;
-          const ry = p * 280;
+          const rx = Math.sin(p * Math.PI * 1.4) * 200 * vwScale;
+          const ry = p * 280 * Math.max(0.6, vwScale);
           redGlow.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
         }
         if (purpleGlow) {
-          const px = -Math.sin(p * Math.PI * 1.3) * 180;
-          const py = (0.5 - p) * 240;
+          const px = -Math.sin(p * Math.PI * 1.3) * 180 * vwScale;
+          const py = (0.5 - p) * 240 * Math.max(0.6, vwScale);
           purpleGlow.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
         }
         if (amberGlow) {
-          const ax = Math.cos(p * Math.PI * 1.2) * 150;
-          const ay = -p * 220;
+          const ax = Math.cos(p * Math.PI * 1.2) * 150 * vwScale;
+          const ay = -p * 220 * Math.max(0.6, vwScale);
           amberGlow.style.transform = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 0)`;
         }
         if (grid) {
@@ -1671,11 +1734,16 @@
         if (tlRight) {
           tlRight.style.transform = `translate3d(0, ${(p * 65).toFixed(1)}px, 0)`;
         }
+
+        if (Math.abs(scrollY - lastSpyY) >= 24) {
+          lastSpyY = scrollY;
+          updateNavbarScrollspy(scrollY);
+        }
       }
 
       if (lenis) {
         lenis.on('scroll', (e) => {
-          applyBackgroundTransforms(e.scroll);
+          applyScrollFrame(e.scroll);
           if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.update();
         });
 
@@ -1691,13 +1759,27 @@
           }
           requestAnimationFrame(raf);
         }
-      } else {
-        window.addEventListener('scroll', () => {
-          applyBackgroundTransforms(window.pageYOffset || document.documentElement.scrollTop || 0);
-        }, { passive: true });
       }
 
-      applyBackgroundTransforms(window.pageYOffset || 0);
+      // Passive native scroll fallback (guarantees touch devices / browsers without Lenis wheel stay synced)
+      window.addEventListener('scroll', () => {
+        applyScrollFrame(window.pageYOffset || document.documentElement.scrollTop || 0);
+      }, { passive: true });
+
+      let resizeRaf = null;
+      const handleViewportChange = () => {
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(() => {
+          if (lenis) lenis.resize();
+          if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+          applyScrollFrame(window.pageYOffset || document.documentElement.scrollTop || 0);
+          if (window.innerWidth >= 768) closeMobileMenu();
+        });
+      };
+      window.addEventListener('resize', handleViewportChange, { passive: true });
+      window.addEventListener('orientationchange', handleViewportChange, { passive: true });
+
+      applyScrollFrame(window.pageYOffset || 0);
     }
 
     function initScrollBgMotion() {
@@ -1711,11 +1793,12 @@
       // Scrub the Manifesto ("TRUST the PROCESS") banner smoothly on scroll
       const manifestoImg = document.getElementById('manifestoParallaxImg');
       if (manifestoImg) {
+        const isSmallViewport = window.innerWidth < 640;
         gsap.fromTo(manifestoImg,
-          { scale: 1.28, yPercent: -10 },
+          { scale: isSmallViewport ? 1.12 : 1.24, yPercent: isSmallViewport ? -5 : -9 },
           {
             scale: 1.0,
-            yPercent: 6,
+            yPercent: isSmallViewport ? 3 : 6,
             ease: 'none',
             scrollTrigger: {
               trigger: '#manifesto',
@@ -1744,7 +1827,7 @@
     }
 
     /* =========================================================================
-       7. INTERACTIVE SWIPE BUTTON (Like Akshara Projects)
+       7. INTERACTIVE SWIPE BUTTON (Unified Pointer Events for Touch & Desktop)
        ========================================================================= */
     function initSwipeButton() {
       const container = document.getElementById('swipeBtnContainer');
@@ -1754,73 +1837,76 @@
 
       let isDragging = false;
       let startX = 0;
+      let currentX = 0;
+      let activePointerId = null;
 
       function getMaxDrag() {
-        return container.offsetWidth - thumb.offsetWidth - 8;
+        return Math.max(0, container.clientWidth - thumb.offsetWidth - 8);
       }
 
-      function onStart(e) {
+      function resetThumb() {
+        isDragging = false;
+        activePointerId = null;
+        thumb.style.transition = 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
+        thumb.style.transform = 'translate3d(0px, 0, 0)';
+        if (text) text.style.opacity = '1';
+      }
+
+      thumb.addEventListener('pointerdown', (e) => {
+        if (e.button && e.button !== 0) return;
         isDragging = true;
-        startX = (e.touches ? e.touches[0].clientX : e.clientX) - (thumb.offsetLeft - 4);
+        activePointerId = e.pointerId;
+        startX = e.clientX;
+        currentX = 0;
         thumb.style.transition = 'none';
-        document.addEventListener('mousemove', onMove);
-        document.addEventListener('mouseup', onEnd);
-        document.addEventListener('touchmove', onMove, { passive: false });
-        document.addEventListener('touchend', onEnd);
-      }
+        if (thumb.setPointerCapture) {
+          try { thumb.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
 
-      function onMove(e) {
-        if (!isDragging) return;
-        if (e.cancelable) e.preventDefault();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      thumb.addEventListener('pointermove', (e) => {
+        if (!isDragging || e.pointerId !== activePointerId) return;
         const maxDrag = getMaxDrag();
-        let x = clientX - startX;
-
+        let x = e.clientX - startX;
         if (x < 0) x = 0;
         if (x > maxDrag) x = maxDrag;
+        currentX = x;
 
-        thumb.style.transform = `translateX(${x}px)`;
-
-        // Fade text slightly as user swipes
-        if (text) {
-          text.style.opacity = Math.max(0.1, 1 - (x / maxDrag));
+        thumb.style.transform = `translate3d(${x}px, 0, 0)`;
+        if (text && maxDrag > 0) {
+          text.style.opacity = String(Math.max(0.1, 1 - (x / maxDrag)));
         }
 
-        // Trigger threshold (88%)
-        if (x >= maxDrag * 0.88) {
+        if (maxDrag > 0 && x >= maxDrag * 0.88) {
           isDragging = false;
+          activePointerId = null;
           thumb.style.transition = 'transform 0.2s ease';
-          thumb.style.transform = `translateX(${maxDrag}px)`;
+          thumb.style.transform = `translate3d(${maxDrag}px, 0, 0)`;
           if (text) {
             text.innerText = 'Opening Instagram ✓';
             text.style.opacity = '1';
           }
           showToast("Redirecting to @somz.frames...");
+          // Open synchronously during gesture so iOS/Android browsers do not block popup
+          const win = window.open('https://www.instagram.com/somz.frames', '_blank', 'noopener,noreferrer');
+          if (!win) {
+            window.location.href = 'https://www.instagram.com/somz.frames';
+          }
           setTimeout(() => {
-            window.open('https://www.instagram.com/somz.frames', '_blank');
-            // Reset button after 2.5s
-            setTimeout(() => {
-              thumb.style.transform = 'translateX(0px)';
-              if (text) text.innerText = 'Swipe to DM on Instagram →';
-            }, 2500);
-          }, 300);
+            thumb.style.transition = 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
+            thumb.style.transform = 'translate3d(0px, 0, 0)';
+            if (text) text.innerText = 'Swipe to DM on Instagram →';
+          }, 2200);
         }
-      }
+      });
 
-      function onEnd() {
-        if (!isDragging) return;
-        isDragging = false;
-        thumb.style.transition = 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
-        thumb.style.transform = 'translateX(0px)';
-        if (text) text.style.opacity = '1';
-        document.removeEventListener('mousemove', onMove);
-        document.removeEventListener('mouseup', onEnd);
-        document.removeEventListener('touchmove', onMove);
-        document.removeEventListener('touchend', onEnd);
-      }
+      thumb.addEventListener('pointerup', () => {
+        if (isDragging) resetThumb();
+      });
 
-      thumb.addEventListener('mousedown', onStart);
-      thumb.addEventListener('touchstart', onStart, { passive: true });
+      thumb.addEventListener('pointercancel', () => {
+        if (isDragging) resetThumb();
+      });
     }
 
     /* =========================================================================
@@ -1882,44 +1968,41 @@
     }
 
     /* =========================================================================
-       10. NAVBAR SCROLLSPY & MOBILE MENU
+       10. MOBILE MENU TOGGLE & ACCESSIBILITY
        ========================================================================= */
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sections = ['about', 'edits', 'skills', 'contact'].map(id => document.getElementById(id));
-
-    window.addEventListener('scroll', () => {
-      let current = '';
-      const scrollY = window.pageYOffset;
-
-      sections.forEach(section => {
-        if (!section) return;
-        const sectionTop = section.offsetTop - 120;
-        const sectionHeight = section.offsetHeight;
-        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-          current = section.getAttribute('id');
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.remove('text-white', 'bg-white/10');
-        link.classList.add('text-zinc-300');
-        if (link.getAttribute('data-section') === current) {
-          link.classList.add('text-white', 'bg-white/10');
-          link.classList.remove('text-zinc-300');
-        }
-      });
-    }, { passive: true });
-
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
 
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
+    function setMobileMenuState(isOpen) {
+      if (!mobileMenu || !mobileMenuBtn) return;
+      mobileMenu.classList.toggle('hidden', !isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (menuIconOpen) menuIconOpen.classList.toggle('hidden', isOpen);
+      if (menuIconClose) menuIconClose.classList.toggle('hidden', !isOpen);
+    }
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = mobileMenu && mobileMenu.classList.contains('hidden');
+        setMobileMenuState(Boolean(isOpen));
+      });
+    }
 
     function closeMobileMenu() {
-      mobileMenu.classList.add('hidden');
+      setMobileMenuState(false);
     }
+
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu || mobileMenu.classList.contains('hidden')) return;
+      if (mobileMenu.contains(e.target) || (mobileMenuBtn && mobileMenuBtn.contains(e.target))) return;
+      closeMobileMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
 
     /* =========================================================================
        11. SCROLL REVEAL OBSERVER
@@ -1942,9 +2025,9 @@
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toast-message');
       toastMsg.innerText = message;
-      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.remove('translate-y-24', 'opacity-0');
       setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.add('translate-y-24', 'opacity-0');
       }, 3000);
     }
 
